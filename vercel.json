@@ -4,7 +4,7 @@
   "redirects": [
     {
       "source": "/ielts-coaching/counselling",
-      "destination": "/ielts-coaching-online",
+      "destination": "/online-ielts-coaching-india",
       "permanent": false
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "source": "/ielts-coaching-comparison",
-      "destination": "/best-online-ielts-coaching-india",
+      "destination": "/online-ielts-coaching-india",
       "permanent": true
     },
     {
@@ -400,6 +400,16 @@
     {
       "source": "/ielts-exam-dates-2026",
       "destination": "/ielts-exam-dates",
+      "permanent": true
+    },
+    {
+      "source": "/best-online-ielts-coaching-india",
+      "destination": "/online-ielts-coaching-india",
+      "permanent": true
+    },
+    {
+      "source": "/ielts-coaching-online",
+      "destination": "/online-ielts-coaching-india",
       "permanent": true
     }
   ],
