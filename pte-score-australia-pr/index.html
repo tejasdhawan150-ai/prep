@@ -215,6 +215,8 @@
 .model{background:#fff;border-left:4px solid var(--blue);border-radius:var(--r);padding:14px 18px;margin:0 0 1em}
 .model p{margin:0 0 .8em}.model p:last-child{margin:0}
 #enquiry{scroll-margin-top:calc(var(--nav-h) + 16px)}</style>
+<script>(function(){var d=document.documentElement,u=navigator.userAgent||'';if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|gptbot|chatgpt|openai|claude|anthropic|perplexity|facebookexternalhit|lighthouse/i.test(u))return;var c=null;try{c=sessionStorage.getItem('pe-cc')}catch(e){}if(c==='IN'||c==='-')return;d.className+=' px-wait';setTimeout(function(){d.className=d.className.replace(' px-wait','')},1500)})();</script>
+<style>.px-wait .px,.px-wait [data-inr-only]{visibility:hidden}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -270,11 +272,9 @@
 <aside class="ptef" aria-labelledby="ptef-h">
 <h2 id="ptef-h">PTE coaching with PrepEve</h2>
 <p>1-on-1 online classes with your own trainer for PTE Academic and PTE Core, at times that fit your work.</p>
-<ul class="ptef-list"><li data-cad="CAD 115" data-aed="AED 270"><b>₹5,999</b><span>Self-Paced course</span></li><li data-cad="CAD 180" data-aed="AED 430"><b>₹9,500</b><span>10 sessions 1-on-1</span></li><li class="pop" data-cad="CAD 375" data-aed="AED 900"><b>₹19,999</b><span>22 sessions 1-on-1 + 2 official scored tests</span></li></ul>
-<p class="ptef-abroad">Outside India: Canada CAD 115 / 180 / 375 · UAE AED 270 / 430 / 900</p>
-<p class="ptef-foot"><span class="ptef-cur">GST included.</span> <a href="/pte-coaching#fees" data-cta="pte-score-australia-pr-ptef">See what each plan includes</a></p>
+<ul class="ptef-list"><li><b><span class="px" data-cad="CAD 115" data-aed="AED 270" data-usd="USD 80">₹5,999</span></b><span>Self-Paced course</span></li><li><b><span class="px" data-cad="CAD 180" data-aed="AED 430" data-usd="USD 125">₹9,500</span></b><span>10 sessions 1-on-1</span></li><li class="pop"><b><span class="px" data-cad="CAD 375" data-aed="AED 900" data-usd="USD 260">₹19,999</span></b><span>22 sessions 1-on-1 + 2 official scored tests</span></li></ul>
+<p class="ptef-foot"><span class="ptef-cur"><span data-inr-only>GST included.</span></span> <a href="/pte-coaching#fees" data-cta="pte-score-australia-pr-ptef">See what each plan includes</a></p>
 </aside>
-<script>(function(){var b=document.querySelector('.ptef');if(!b)return;function go(cc){var cur=cc==='CA'?'cad':cc==='AE'?'aed':null;if(!cur)return;var li=b.querySelectorAll('li[data-cad]');for(var i=0;i<li.length;i++){li[i].querySelector('b').textContent=li[i].getAttribute('data-'+cur);}b.querySelector('.ptef-cur').textContent=cur==='cad'?'Prices in Canadian dollars.':'Prices in UAE dirhams.';}var k=null;try{k=sessionStorage.getItem('pe-cc')}catch(x){}if(k){go(k);return;}if(!window.fetch)return;fetch('/api/geo',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){var cc=(j&&j.country)||'';try{sessionStorage.setItem('pe-cc',cc||'-')}catch(x){}go(cc);}).catch(function(){});})();</script>
 
 <h2 id="faq">Frequently asked questions</h2>
 <div class="faq"><details><summary>What PTE score do I need for Australia PR?</summary><div>At least Competent English: Listening 47, Reading 48, Writing 51 and Speaking 54 for tests taken from 7 August 2025. Proficient (58, 59, 69, 76) adds 10 points and Superior (69, 70, 85, 88) adds 20.</div></details><details><summary>What PTE score is Superior English for Australia?</summary><div>For tests taken on or after 7 August 2025: Listening 69, Reading 70, Writing 85 and Speaking 88.</div></details><details><summary>Is PTE 79 still Superior English?</summary><div>Only for results from tests taken before 7 August 2025, which may stay valid for up to 3 years depending on the visa. New tests use the new minimums.</div></details><details><summary>How many points is Proficient English?</summary><div>10 points. Superior English gives 20 points and Competent English gives none.</div></details><details><summary>Does the overall PTE score count?</summary><div>No. Each of the four skills must reach the minimum. Your lowest skill decides your level.</div></details><details><summary>What is the IELTS equivalent of Superior English?</summary><div>8.0 in each of Listening, Reading, Writing and Speaking.</div></details></div>
@@ -362,5 +362,6 @@
   </div>
 </footer>
 <script src="/assets/js/prepeve.js?v=6fc5c795" defer></script>
+<script>(function(){var d=document.documentElement,u=navigator.userAgent||'';function done(){d.className=d.className.replace(' px-wait','')}if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|gptbot|chatgpt|openai|claude|anthropic|perplexity|facebookexternalhit|lighthouse/i.test(u)){done();return;}function apply(cc){if(cc&&cc!=='-'&&cc!=='IN'){var cur=cc==='CA'?'cad':cc==='AE'?'aed':'usd';var e=document.querySelectorAll('.px[data-usd]');for(var i=0;i<e.length;i++){var v=e[i].getAttribute('data-'+cur);if(v)e[i].textContent=v;}var h=document.querySelectorAll('[data-inr-only]');for(var j=0;j<h.length;j++)h[j].style.display='none';}done();}var k=null;try{k=sessionStorage.getItem('pe-cc')}catch(x){}if(k){apply(k);return;}if(!window.fetch){done();return;}fetch('/api/geo',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){var cc=(j&&j.country)||'';try{sessionStorage.setItem('pe-cc',cc||'-')}catch(x){}apply(cc);}).catch(done);})();</script>
 </body>
 </html>
