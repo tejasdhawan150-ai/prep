@@ -12,11 +12,11 @@
 <meta property="og:title" content="IELTS Band Calculator: Overall Band & CLB | PrepEve"/>
 <meta property="og:description" content="Free IELTS band calculator. Add your Listening, Reading, Writing and Speaking bands to get your overall band (official rounding), plus CLB for Canada PR."/>
 <meta property="og:url" content="https://www.prepeve.com/ielts-band-calculator"/>
-<meta property="og:image" content="https://www.prepeve.com/og-image.jpg"/>
+<meta property="og:image" content="https://www.prepeve.com/assets/img/ielts-band-calculator-prepeve.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="IELTS Band Calculator: Overall Band & CLB | PrepEve"/>
 <meta name="twitter:description" content="Free IELTS band calculator. Add your Listening, Reading, Writing and Speaking bands to get your overall band (official rounding), plus CLB for Canada PR."/>
-<meta name="twitter:image" content="https://www.prepeve.com/og-image.jpg"/>
+<meta name="twitter:image" content="https://www.prepeve.com/assets/img/ielts-band-calculator-prepeve.jpg"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VR61XWFSW3"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -125,6 +125,8 @@
 .lead-grid{display:grid;gap:0 14px}
 @media(min-width:720px){.lead-grid{grid-template-columns:1fr 1fr 1fr}}
 .field.has-err input{border-color:var(--err)}
+.city-banner{margin:0 0 1.2em;max-width:none}
+.city-banner img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
 </style><style>
 .calc{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh);padding:22px;margin:24px 0}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
@@ -174,6 +176,7 @@
 
 
 <section class="calc" aria-labelledby="calc-h">
+<p class="city-banner"><img src="/assets/img/ielts-band-calculator-prepeve.jpg" alt="IELTS band calculator for overall band score and CLB for Canada PR - PrepEve" width="1500" height="844" decoding="async"></p>
 <h2 id="calc-h" style="margin-top:0">Enter your four bands</h2>
 <form id="bandCalc" novalidate onsubmit="return false">
 <div class="calc-grid"><div class="field"><label for="b-l">Listening band</label><select id="b-l" name="l"><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5" selected>6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></div><div class="field"><label for="b-r">Reading band</label><select id="b-r" name="r"><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5" selected>6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></div><div class="field"><label for="b-w">Writing band</label><select id="b-w" name="w"><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5" selected>6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></div><div class="field"><label for="b-sp">Speaking band</label><select id="b-sp" name="sp"><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5" selected>6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></div></div>
