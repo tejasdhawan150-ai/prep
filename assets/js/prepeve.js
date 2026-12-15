@@ -77,9 +77,10 @@ var PV_META_PIXEL_ID = '';   // e.g. '123456789012345'
     if (mcta.classList.contains('mcta-wa')) document.body.classList.add('has-mcta-wa');
     var hide = document.querySelectorAll('[data-hide-mcta]');
     var visible = new Set();
-    // On computers the WhatsApp bar (.mcta-wa) shows as soon as the page opens; on phones it waits for a scroll
+    // The bar shows as soon as the page opens. On computers the WhatsApp bar (.mcta-wa) always stays;
+    // on phones, once the visitor has scrolled, it steps aside while a lead form is on screen so it doesn't cover the form
     var deskWa = mcta.classList.contains('mcta-wa') && window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
-    var update = function () { mcta.classList.toggle('show', (deskWa && deskWa.matches) || (window.scrollY > 420 && visible.size === 0)); };
+    var update = function () { mcta.classList.toggle('show', (deskWa && deskWa.matches) || window.scrollY < 40 || visible.size === 0); };
     if (deskWa) { if (deskWa.addEventListener) deskWa.addEventListener('change', update); else if (deskWa.addListener) deskWa.addListener(update); }
     if (hide.length && 'IntersectionObserver' in window) {
       var hio = new IntersectionObserver(function (es) {
