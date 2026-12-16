@@ -432,3 +432,15 @@ document.querySelectorAll('.rv-wall').forEach(function (w) {
     });
   });
 })();
+
+/* Microsoft Clarity heatmaps and session recordings (project ztuco7x1ys). Every form is masked first, so names
+   and phone numbers typed into lead forms are never recorded. */
+(function () {
+  if (navigator.webdriver) return;
+  [].forEach.call(document.querySelectorAll('form, input, select, textarea'), function (el) { el.setAttribute('data-clarity-mask', 'true'); });
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', 'ztuco7x1ys');
+})();
