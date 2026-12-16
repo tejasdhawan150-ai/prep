@@ -82,9 +82,9 @@ var PV_META_PIXEL_ID = '';   // e.g. '123456789012345'
     var deskWa = mcta.classList.contains('mcta-wa') && window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
     // The homepage keeps its bar hidden until the visitor scrolls down
     var home = location.pathname === '/' || location.pathname === '/index.html';
-    var update = home
-      ? function () { mcta.classList.toggle('show', window.scrollY > 420 && visible.size === 0); }
-      : function () { mcta.classList.toggle('show', (deskWa && deskWa.matches) || window.scrollY < 40 || visible.size === 0); };
+    // Every page now keeps the bar hidden until the visitor scrolls, and hides it while a lead form is on screen (owner's request)
+    var update = function () { mcta.classList.toggle('show', window.scrollY > 420 && visible.size === 0); };
+    void home;
     if (deskWa) { if (deskWa.addEventListener) deskWa.addEventListener('change', update); else if (deskWa.addListener) deskWa.addListener(update); }
     if (hide.length && 'IntersectionObserver' in window) {
       var hio = new IntersectionObserver(function (es) {
