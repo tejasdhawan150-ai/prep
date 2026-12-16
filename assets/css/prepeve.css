@@ -502,6 +502,12 @@ body.has-mcta-wa{padding-bottom:84px}
 .lead-box .lb-ok{color:#16A34A;font-weight:800}
 .lead-box .lb-star{color:#F59E0B}
 .lead-box .lb-alt{margin:0;max-width:none;font-size:.92rem;color:var(--ink-2)}
+.lead-box .lb-safe{margin:6px 0 0;max-width:none;font-size:.82rem;line-height:1.4;color:#15803D;font-weight:600}.lead-box .lb-safe:before{content:"✓ "}
+.lead-box .lb-or{margin:-2px 0;max-width:none;text-align:center;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.lead-box .lb-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:12px;background:#25D366;color:#fff;font:800 1.02rem var(--f-head);text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.28)}
+.lead-box .lb-wa:hover{background:#1EBE5B;color:#fff}
+.hx-form .lb-wa{min-height:56px;border-radius:999px;font-size:1.08rem;box-shadow:none}.hx-form .lb-safe,.hx-form .lb-or{text-align:center}
+@media(max-width:640px){.hx-form .lb-wa{min-height:50px;font-size:1rem}}
 .lead-box .lb-alt a{color:#128C4A;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .lead-box .lb-nw{white-space:nowrap}
 .lead-box .lb-done{padding:22px 20px 24px}

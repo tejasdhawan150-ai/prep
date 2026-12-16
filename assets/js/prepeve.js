@@ -364,6 +364,22 @@ document.querySelectorAll('.rv-wall').forEach(function (w) {
     var hint = document.createElement('p');
     hint.className = 'lb-hint'; hint.textContent = 'Using an Indian WhatsApp number? Tap the flag and choose India.';
     ph.parentNode.parentNode.insertBefore(hint, ph.parentNode.nextSibling);
+    /* Most people who start a form never finish it, often for fear of sales calls. Say plainly that we only
+       message on WhatsApp, and offer WhatsApp in one tap as an equal choice next to the form button. */
+    var safe = document.createElement('p');
+    safe.className = 'lb-safe'; safe.textContent = 'No calls, no spam. We reply only on WhatsApp.';
+    hint.parentNode.insertBefore(safe, hint.nextSibling);
+    var wa = document.createElement('a');
+    wa.className = 'lb-wa'; wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = WA + enc(box.getAttribute('data-intro') || 'Hi PrepEve!');
+    wa.setAttribute('data-cta', (box.getAttribute('data-src') || 'page') + '-form-wa');
+    wa.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Book on WhatsApp in one tap';
+    var or = document.createElement('p');
+    or.className = 'lb-or'; or.textContent = 'or';
+    btn.parentNode.insertBefore(or, btn.nextSibling);
+    or.parentNode.insertBefore(wa, or.nextSibling);
+    var alt = box.querySelector('.lb-alt');
+    if (alt) alt.hidden = true;
     function sync() { var c = find(cc.value) || C[0]; flag.textContent = c[1]; code.textContent = '+' + c[3]; ph.placeholder = c[4]; hint.hidden = c[0] === 'IN'; }
     function err(el, on) { el.setAttribute('aria-invalid', on ? 'true' : 'false'); var p = el.closest('.lb-f').querySelector('.lb-err'); if (p) p.hidden = !on; }
     sync();
