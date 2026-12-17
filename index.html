@@ -453,12 +453,24 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
 .nc-s{display:none}
 @media(max-width:959px){.nav-right .nav-cta{display:inline-flex!important;min-height:36px;padding:8px 12px;font-size:.8rem}.nc-l{display:none}.nc-s{display:inline}}
 .mpair{display:none}
-@media(max-width:999px){.hx-stage{display:none!important}.mpair{display:flex;justify-content:center;gap:12px;margin:6px 0 16px}.mp{width:45%;margin:0;text-align:left;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:7px;box-shadow:0 10px 24px rgba(15,23,42,.14)}.mp-l{transform:rotate(-4deg)}.mp-r{transform:rotate(4deg)}.mp img{width:100%;height:96px;object-fit:cover;object-position:center 30%;border-radius:6px;display:block}.mp-hd{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;margin:0 2px 5px;color:#0B1B33}.mp-hd span{background:#DCFCE7;color:#15803D;font-weight:800;padding:0 6px;border-radius:6px}.mp small{display:block;text-align:left;padding-left:4px;font-size:.64rem;color:#8A8A86;margin-top:4px}}
+@media(max-width:999px){.mpair{display:flex;justify-content:center;gap:12px;margin:6px 0 16px}.mp{width:45%;margin:0;text-align:left;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:7px;box-shadow:0 10px 24px rgba(15,23,42,.14)}.mp-l{transform:rotate(-4deg)}.mp-r{transform:rotate(4deg)}.mp img{width:100%;height:96px;object-fit:cover;object-position:center 30%;border-radius:6px;display:block}.mp-hd{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;margin:0 2px 5px;color:#0B1B33}.mp-hd span{background:#DCFCE7;color:#15803D;font-weight:800;padding:0 6px;border-radius:6px}.mp small{display:block;text-align:left;padding-left:4px;font-size:.64rem;color:#8A8A86;margin-top:4px}}
 @media(min-width:1000px){.hx-sides{display:block!important}.hx-stage{display:none!important}.sd{width:300px!important;height:auto!important;top:190px!important}.sd-l{left:max(20px,calc(50% - 680px))!important}.sd-r{right:max(20px,calc(50% - 680px))!important;top:240px!important}.sd-card img{height:215px!important}}
 @media(min-width:1000px) and (max-width:1339px){.sd{width:210px!important;top:260px!important}.sd-r{top:300px!important}.sd-card img{height:150px!important}.sd-l{left:14px!important}.sd-r{right:14px!important}}
 .hx-more{position:relative;z-index:5}
 .no-flag .lb-flag{display:none!important}
 @media(max-width:480px){.hx-chip{font-size:.74rem;padding:5px 10px;white-space:nowrap}.hx-stars{letter-spacing:0}}
+</style>
+<style>
+.pt-tabs{display:flex;gap:6px;justify-content:center;margin:0 auto 18px}
+.pt-tabs button{font:inherit;font-weight:600;font-size:14px;padding:8px 12px;white-space:nowrap;min-height:44px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.pt-tabs button.on{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.wc-grid{display:grid;grid-template-columns:1fr;gap:10px;max-width:880px;margin:0 auto}
+@media(min-width:700px){.wc-grid{grid-template-columns:1fr 1fr 1fr}}
+.wc-t{position:relative;display:block;padding:16px 40px 16px 16px;border:1px solid #E2E8F0;border-radius:14px;background:#fff;color:#0F172A;text-decoration:none;text-align:left}
+.wc-t b{display:block;font-size:17px}.wc-t span{display:block;color:#475569;font-size:14px;margin-top:2px}
+.wc-t i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:#1D4ED8;font-weight:700}
+.wc-t:hover{border-color:#1D4ED8}
+#faq .faq details:nth-child(n+7){display:none}#faq .faq.all details{display:block}
 </style>
 </head>
 <body>
@@ -496,8 +508,7 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
     <p class="hx-chip"><span class="hx-stars" aria-hidden="true">★★★★★</span> <b>4.7</b> on Google · <b>15,000+</b> students trained</p>
     <h1 class="hx-h"><span class="hx-kick">Online IELTS coaching, 1-on-1</span>Get the IELTS band you need. <em>Start with a free 1-on-1 class.</em></h1>
     <p class="hx-sub">Your trainer finds the exact mistakes holding your band back and gives you a plan to fix them, at a time that suits you. <a href="/online-ielts-coaching-india" data-cta="hero-online-ielts">See how it works</a>.</p>
-    <div class="mpair" aria-label="Real student scorecards"><figure class="mp mp-l"><div class="mp-hd"><b>IELTS GT</b><span>8.5</span></div><img src="/assets/img/results/f10-v2.jpg" alt="IELTS General Training score report, overall 8.5, shared by a PrepEve student" loading="eager" width="720" height="500"><small>Shared by a student</small></figure><figure class="mp mp-r"><div class="mp-hd"><b>CELPIP</b><span>8</span></div><img src="/assets/img/results/f02-v2.jpg" alt="CELPIP-General score report, CLB 8, shared by a PrepEve student" loading="eager" width="720" height="500"><small>Shared by a student</small></figure></div>
-    <aside class="lead-box hx-form" aria-label="Free assessment class" data-kind="ielts" data-src="home-hero" data-intro="Hi PrepEve! I&#x27;d like to book a free IELTS assessment class.">
+    <aside id="top-form" class="lead-box hx-form" aria-label="Free assessment class" data-kind="ielts" data-src="home-hero" data-intro="Hi PrepEve! I&#x27;d like to book a free IELTS assessment class.">
     <form class="lb-form" novalidate>
       <div class="lb-f"><label for="hx-name" class="sr-only">Your name</label><input id="hx-name" name="name" autocomplete="name" placeholder="Your name" required><p class="lb-err" hidden>Please enter your name.</p></div>
       <div class="lb-f"><label for="hx-phone" class="sr-only">WhatsApp number</label><div class="lb-phone"><span class="lb-cc"><span class="lb-flag" aria-hidden="true">🇮🇳</span><span class="lb-code">+91</span><select name="cc" aria-label="Country code"></select></span><input id="hx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Your WhatsApp number" required></div><p class="lb-err" hidden>Please enter a valid WhatsApp number.</p></div>
@@ -519,6 +530,69 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
       <div class="ptile"><span class="k">Writing feedback</span><span class="v">Every essay</span><span class="w">Marked by a trainer, not software</span></div>
       <div class="ptile"><span class="k">Speaking practice</span><span class="v">1-on-1</span><span class="w">Mock interviews that feel like the real test</span></div>
     </div>
+  </div>
+</section>
+<!-- PROOF (tabs) -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Proof, not promises</span>
+      <h2>Real scorecards, real reviews, real students</h2>
+      <p>Names, ID numbers and dates are hidden to protect students' privacy.</p>
+    </div>
+    <div class="pt-tabs" role="tablist" aria-label="Proof">
+      <button type="button" role="tab" class="on" aria-selected="true" data-pt="scorecards">Scorecards</button>
+      <button type="button" role="tab" aria-selected="false" data-pt="google-reviews">Google reviews</button>
+      <button type="button" role="tab" aria-selected="false" data-pt="results">Student stories</button>
+    </div>
+    <div class="pt-panel" id="scorecards" role="tabpanel">
+        <span class="rv-hint" aria-hidden="true">Swipe to see more →</span>
+    <div class="sc-wall rv-wall sc-car">
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f13-v2.webp" type="image/webp"><img src="/assets/img/results/f13-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.0 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="883"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f10-v2.webp" type="image/webp"><img src="/assets/img/results/f10-v2.jpg" alt="IELTS General Training Test Report Form, overall 8.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="868"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f09-v2.webp" type="image/webp"><img src="/assets/img/results/f09-v2.jpg" alt="IELTS General Training Test Report Form, overall 8.0 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="874"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f02-v2.webp" type="image/webp"><img src="/assets/img/results/f02-v2.jpg" alt="CELPIP-General score report, average 8 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="802"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f04-v2.webp" type="image/webp"><img src="/assets/img/results/f04-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="720" height="907"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f11-v2.webp" type="image/webp"><img src="/assets/img/results/f11-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="868"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f12-v2.webp" type="image/webp"><img src="/assets/img/results/f12-v2.jpg" alt="IELTS General Training Test Report Form, overall 7.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="868"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/f03-v2.webp" type="image/webp"><img src="/assets/img/results/f03-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.0 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="886"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/s05-v2.webp" type="image/webp"><img src="/assets/img/results/s05-v2.jpg" alt="IELTS result shared by a PrepEve student: Overall 8 (L 8, R 9, S 7, W 7) with thank-you message. Personal details hidden." loading="lazy" width="591" height="776"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/s18.webp" type="image/webp"><img src="/assets/img/results/s18.jpg" alt="IELTS result shared by a PrepEve student: Overall 8.0 (L 8.5, R 9, W 7, S 7) with student's message. Personal details hidden." loading="lazy" width="475" height="686"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/s20-v2.webp" type="image/webp"><img src="/assets/img/results/s20-v2.jpg" alt="IELTS result shared by a PrepEve student: L 8.5, R 7.5, W 7.5, S 8, with thank-you message. Personal details hidden." loading="lazy" width="591" height="456"></picture></figure>
+      <figure class="sc-item"><picture><source srcset="/assets/img/results/s19-v2.webp" type="image/webp"><img src="/assets/img/results/s19-v2.jpg" alt="Thank-you message from a PrepEve student after an overall 7.0 in IELTS Academic. Personal details hidden." loading="lazy" width="591" height="441"></picture></figure>
+    </div>
+  </div>
+    <div class="pt-panel" id="google-reviews" role="tabpanel" hidden>
+        <div class="ss-wall">
+      <div class="ss-item ss-pair"><figure class="sc-item"><picture><source srcset="/assets/img/reviews/siddharth.webp" type="image/webp"><img src="/assets/img/reviews/siddharth.jpg" alt="5-star Google review of PrepEve by Siddharth Ashta" loading="lazy" width="817" height="282"></picture></figure><figure class="sc-item"><picture><source srcset="/assets/img/reviews/anooj.webp" type="image/webp"><img src="/assets/img/reviews/anooj.jpg" alt="5-star Google review of PrepEve by Anooj Motghare" loading="lazy" width="675" height="280"></picture></figure></div>
+      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/meera.webp" type="image/webp"><img src="/assets/img/reviews/meera.jpg" alt="5-star Google review of PrepEve by Meera Bhatia" loading="lazy" width="652" height="437"></picture></figure>
+      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/rajesh.webp" type="image/webp"><img src="/assets/img/reviews/rajesh.jpg" alt="5-star Google review of PrepEve by Rajesh R" loading="lazy" width="647" height="430"></picture></figure>
+      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/shashikanth.webp" type="image/webp"><img src="/assets/img/reviews/shashikanth.jpg" alt="5-star Google review of PrepEve by Shashikanth Revelly" loading="lazy" width="649" height="412"></picture></figure>
+      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/anchal.webp" type="image/webp"><img src="/assets/img/reviews/anchal.jpg" alt="5-star Google review of PrepEve by Anchal Sharma" loading="lazy" width="680" height="476"></picture></figure>
+      <div class="ss-item ss-pair"><figure class="sc-item"><picture><source srcset="/assets/img/reviews/kirni.webp" type="image/webp"><img src="/assets/img/reviews/kirni.jpg" alt="5-star Google review of PrepEve by Kirni Kaur" loading="lazy" width="687" height="174"></picture></figure><figure class="sc-item"><picture><source srcset="/assets/img/reviews/bhunesh.webp" type="image/webp"><img src="/assets/img/reviews/bhunesh.jpg" alt="5-star Google review of PrepEve by Bhunesh Sharma" loading="lazy" width="687" height="151"></picture></figure></div>
+      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/shvi.webp" type="image/webp"><img src="/assets/img/reviews/shvi.jpg" alt="5-star Google review of PrepEve by Shvi Pruthi" loading="lazy" width="675" height="157"></picture></figure>
+      <div class="ss-item ss-pair"><figure class="sc-item"><picture><source srcset="/assets/img/reviews/melfin.webp" type="image/webp"><img src="/assets/img/reviews/melfin.jpg" alt="5-star Google review of PrepEve by Melfin Aruldhas" loading="lazy" width="657" height="257"></picture></figure><figure class="sc-item"><picture><source srcset="/assets/img/reviews/abhishek.webp" type="image/webp"><img src="/assets/img/reviews/abhishek.jpg" alt="5-star Google review of PrepEve by Abhishek Pandey" loading="lazy" width="655" height="164"></picture></figure></div>
+    </div>
+  </div>
+    <div class="pt-panel" id="results" role="tabpanel" hidden>
+        <span class="m-hint m-only" aria-hidden="true">Swipe for more →</span>
+    <div class="grid g3 m-scroll" tabindex="0" role="region" aria-label="Student video stories, scroll sideways">
+      <div class="rv">
+        <button class="vcard" data-vid="8agy5ojp36I" aria-label="Play Taranjeet's story"><img src="https://img.youtube.com/vi/8agy5ojp36I/hqdefault.jpg" alt="Student story: Taranjeet" width="480" height="360" loading="lazy"/><span class="vbadge">6.5 → 8.5</span><span class="play"></span></button>
+        <div class="vcap"><b>Taranjeet · Canada PR</b><span class="res">Band 6.5 → 8.5 in 30 days</span></div>
+      </div>
+      <div class="rv">
+        <button class="vcard" data-vid="5FbjLsycE2k" aria-label="Play Pratishtha's story"><img src="https://img.youtube.com/vi/5FbjLsycE2k/hqdefault.jpg" alt="Student story: Pratishtha" width="480" height="360" loading="lazy"/><span class="vbadge">6.0 → 8.0</span><span class="play"></span></button>
+        <div class="vcap"><b>Pratishtha · UCL, UK</b><span class="res">Band 6.0 → 8.0</span></div>
+      </div>
+      <div class="rv">
+        <button class="vcard" data-vid="2f9jwGWIREI" aria-label="Play Deepanshu's story"><img src="https://img.youtube.com/vi/2f9jwGWIREI/hqdefault.jpg" alt="Student story: Deepanshu" width="480" height="360" loading="lazy"/><span class="vbadge">6.5 → 7.5</span><span class="play"></span></button>
+        <div class="vcap"><b>Deepanshu</b><span class="res">Band 6.5 → 7.5</span></div>
+      </div>
+    </div>
+
+    <div class="rv-rate"><span class="stars">★★★★★</span><span><b>4.7</b> from 300+ reviews on Google</span><a href="https://www.youtube.com/@prepeveclasses" class="src" data-cta="results-youtube" target="_blank" rel="noopener">More student stories on YouTube →</a></div>
+  </div>
   </div>
 </section>
 <section class="sec sec-alt" id="trainers">
@@ -562,95 +636,8 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
   </div>
 </section>
 
-<!-- SCORECARDS -->
-<section class="sec" id="scorecards">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Scorecards from our students</span>
-      <h2>Our students' scorecards (updated December 2026)</h2>
-      <p>Score reports and thank-you messages students sent us. Names, ID numbers and dates are hidden to protect their privacy.</p>
-    </div>
-    <span class="rv-hint" aria-hidden="true">Swipe to see more →</span>
-    <div class="sc-wall rv-wall sc-car">
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f13-v2.webp" type="image/webp"><img src="/assets/img/results/f13-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.0 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="883"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f10-v2.webp" type="image/webp"><img src="/assets/img/results/f10-v2.jpg" alt="IELTS General Training Test Report Form, overall 8.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="868"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f09-v2.webp" type="image/webp"><img src="/assets/img/results/f09-v2.jpg" alt="IELTS General Training Test Report Form, overall 8.0 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="874"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f02-v2.webp" type="image/webp"><img src="/assets/img/results/f02-v2.jpg" alt="CELPIP-General score report, average 8 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="802"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f04-v2.webp" type="image/webp"><img src="/assets/img/results/f04-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="720" height="907"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f11-v2.webp" type="image/webp"><img src="/assets/img/results/f11-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="868"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f12-v2.webp" type="image/webp"><img src="/assets/img/results/f12-v2.jpg" alt="IELTS General Training Test Report Form, overall 7.5 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="868"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/f03-v2.webp" type="image/webp"><img src="/assets/img/results/f03-v2.jpg" alt="IELTS Academic Test Report Form, overall 7.0 shared by a PrepEve student. Personal details hidden." loading="lazy" width="591" height="886"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/s05-v2.webp" type="image/webp"><img src="/assets/img/results/s05-v2.jpg" alt="IELTS result shared by a PrepEve student: Overall 8 (L 8, R 9, S 7, W 7) with thank-you message. Personal details hidden." loading="lazy" width="591" height="776"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/s18.webp" type="image/webp"><img src="/assets/img/results/s18.jpg" alt="IELTS result shared by a PrepEve student: Overall 8.0 (L 8.5, R 9, W 7, S 7) with student's message. Personal details hidden." loading="lazy" width="475" height="686"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/s20-v2.webp" type="image/webp"><img src="/assets/img/results/s20-v2.jpg" alt="IELTS result shared by a PrepEve student: L 8.5, R 7.5, W 7.5, S 8, with thank-you message. Personal details hidden." loading="lazy" width="591" height="456"></picture></figure>
-      <figure class="sc-item"><picture><source srcset="/assets/img/results/s19-v2.webp" type="image/webp"><img src="/assets/img/results/s19-v2.jpg" alt="Thank-you message from a PrepEve student after an overall 7.0 in IELTS Academic. Personal details hidden." loading="lazy" width="591" height="441"></picture></figure>
-    </div>
-  </div>
-</section>
 
-<!-- GOOGLE REVIEWS -->
-<section class="sec sec-alt" id="google-reviews">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Google reviews</span>
-      <h2>4.7★ from 300+ reviews on Google</h2>
-      <p>Screenshots of real reviews from our Google profile. Use the arrows or swipe to read each one.</p>
-    </div>
-    <div class="ss-wall">
-      <div class="ss-item ss-pair"><figure class="sc-item"><picture><source srcset="/assets/img/reviews/siddharth.webp" type="image/webp"><img src="/assets/img/reviews/siddharth.jpg" alt="5-star Google review of PrepEve by Siddharth Ashta" loading="lazy" width="817" height="282"></picture></figure><figure class="sc-item"><picture><source srcset="/assets/img/reviews/anooj.webp" type="image/webp"><img src="/assets/img/reviews/anooj.jpg" alt="5-star Google review of PrepEve by Anooj Motghare" loading="lazy" width="675" height="280"></picture></figure></div>
-      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/meera.webp" type="image/webp"><img src="/assets/img/reviews/meera.jpg" alt="5-star Google review of PrepEve by Meera Bhatia" loading="lazy" width="652" height="437"></picture></figure>
-      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/rajesh.webp" type="image/webp"><img src="/assets/img/reviews/rajesh.jpg" alt="5-star Google review of PrepEve by Rajesh R" loading="lazy" width="647" height="430"></picture></figure>
-      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/shashikanth.webp" type="image/webp"><img src="/assets/img/reviews/shashikanth.jpg" alt="5-star Google review of PrepEve by Shashikanth Revelly" loading="lazy" width="649" height="412"></picture></figure>
-      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/anchal.webp" type="image/webp"><img src="/assets/img/reviews/anchal.jpg" alt="5-star Google review of PrepEve by Anchal Sharma" loading="lazy" width="680" height="476"></picture></figure>
-      <div class="ss-item ss-pair"><figure class="sc-item"><picture><source srcset="/assets/img/reviews/kirni.webp" type="image/webp"><img src="/assets/img/reviews/kirni.jpg" alt="5-star Google review of PrepEve by Kirni Kaur" loading="lazy" width="687" height="174"></picture></figure><figure class="sc-item"><picture><source srcset="/assets/img/reviews/bhunesh.webp" type="image/webp"><img src="/assets/img/reviews/bhunesh.jpg" alt="5-star Google review of PrepEve by Bhunesh Sharma" loading="lazy" width="687" height="151"></picture></figure></div>
-      <figure class="sc-item ss-item"><picture><source srcset="/assets/img/reviews/shvi.webp" type="image/webp"><img src="/assets/img/reviews/shvi.jpg" alt="5-star Google review of PrepEve by Shvi Pruthi" loading="lazy" width="675" height="157"></picture></figure>
-      <div class="ss-item ss-pair"><figure class="sc-item"><picture><source srcset="/assets/img/reviews/melfin.webp" type="image/webp"><img src="/assets/img/reviews/melfin.jpg" alt="5-star Google review of PrepEve by Melfin Aruldhas" loading="lazy" width="657" height="257"></picture></figure><figure class="sc-item"><picture><source srcset="/assets/img/reviews/abhishek.webp" type="image/webp"><img src="/assets/img/reviews/abhishek.jpg" alt="5-star Google review of PrepEve by Abhishek Pandey" loading="lazy" width="655" height="164"></picture></figure></div>
-    </div>
-  </div>
-</section>
 
-<!-- 6. RESULTS -->
-<section class="sec" id="results">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Student results</span>
-      <h2>Real students. Real scores.</h2>
-      <p class="m-hide">Overall IELTS bands before and after, in the students' own words.</p>
-    </div>
-    <span class="m-hint m-only" aria-hidden="true">Swipe for more →</span>
-    <div class="grid g3 m-scroll" tabindex="0" role="region" aria-label="Student video stories, scroll sideways">
-      <div class="rv">
-        <button class="vcard" data-vid="8agy5ojp36I" aria-label="Play Taranjeet's story"><img src="https://img.youtube.com/vi/8agy5ojp36I/hqdefault.jpg" alt="Student story: Taranjeet" width="480" height="360" loading="lazy"/><span class="vbadge">6.5 → 8.5</span><span class="play"></span></button>
-        <div class="vcap"><b>Taranjeet · Canada PR</b><span class="res">Band 6.5 → 8.5 in 30 days</span></div>
-      </div>
-      <div class="rv">
-        <button class="vcard" data-vid="5FbjLsycE2k" aria-label="Play Pratishtha's story"><img src="https://img.youtube.com/vi/5FbjLsycE2k/hqdefault.jpg" alt="Student story: Pratishtha" width="480" height="360" loading="lazy"/><span class="vbadge">6.0 → 8.0</span><span class="play"></span></button>
-        <div class="vcap"><b>Pratishtha · UCL, UK</b><span class="res">Band 6.0 → 8.0</span></div>
-      </div>
-      <div class="rv">
-        <button class="vcard" data-vid="2f9jwGWIREI" aria-label="Play Deepanshu's story"><img src="https://img.youtube.com/vi/2f9jwGWIREI/hqdefault.jpg" alt="Student story: Deepanshu" width="480" height="360" loading="lazy"/><span class="vbadge">6.5 → 7.5</span><span class="play"></span></button>
-        <div class="vcap"><b>Deepanshu</b><span class="res">Band 6.5 → 7.5</span></div>
-      </div>
-    </div>
-
-    <div class="rv-rate"><span class="stars">★★★★★</span><span><b>4.7</b> from 300+ reviews on Google</span><a href="https://www.youtube.com/@prepeveclasses" class="src" data-cta="results-youtube" target="_blank" rel="noopener">More student stories on YouTube →</a></div>
-  </div>
-</section>
-<section class="sec sec-alt" id="free-class">
-  <div class="wrap" style="max-width:640px">
-<aside class="lead-box" id="enquiry" aria-label="Free assessment class" data-hide-mcta data-kind="ielts" data-src="home" data-intro="Hi PrepEve! I&#x27;d like to book a free IELTS assessment class." data-ml="Target band">
-<div class="lb-head"><span class="lb-eye">Free assessment class</span><h3>Find out exactly where you're losing marks</h3><p class="lb-sub">Book a free IELTS assessment class. A trainer checks your level and tells you what to fix first.</p></div>
-<form class="lb-form" id="leadbox" novalidate>
-<div class="lb-f"><label for="lb-name">Your name</label><input id="lb-name" name="name" autocomplete="name" placeholder="Your name" required><p class="lb-err" hidden>Please enter your name.</p></div>
-<div class="lb-f"><label for="lb-phone">WhatsApp number</label><div class="lb-phone"><span class="lb-cc"><span class="lb-flag" aria-hidden="true">🇮🇳</span><span class="lb-code">+91</span><select name="cc" aria-label="Country code"></select></span><input id="lb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" required></div><p class="lb-err" hidden>Please enter a valid WhatsApp number. Outside India? Choose your country first.</p></div>
-<div class="lb-f"><label for="lb-q">Your target band</label><select id="lb-q" name="q"><option value="">Choose one</option><option>Band 6-6.5</option><option>Band 7-7.5</option><option>Band 8+</option><option>Not sure yet</option></select></div>
-<button type="submit" class="lb-btn">Book my free class</button>
-<p class="lb-trust"><span class="lb-ok">✓</span> <b>We usually reply on WhatsApp in <span class="lb-nw">5–15 minutes</span></b><br><span class="lb-star">★</span> 4.7 on Google · 15,000+ students trained</p>
-<p class="lb-alt">Prefer to chat? <a href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27d%20like%20to%20know%20more%20about%20IELTS%20coaching." target="_blank" rel="noopener" data-cta="home-mid-wa">Message us on WhatsApp</a></p>
-</form>
-</aside>
-  </div>
-</section>
 
 
 
@@ -683,48 +670,16 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
 
 <!-- 5. WHAT YOU GET -->
 
-<!-- EVERY EXAM, BAND AND FORMAT -->
+<!-- WHAT WE COACH -->
 <section class="sec" id="options">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Every exam, band and format</span>
-      <h2>IELTS coaching for every exam, band and format</h2>
-      <p>Academic or General Training. Band 6 to 8 and above. Live classes, one-to-one or recorded. Every combination is available.</p>
+    <div class="sec-head center">
+      <span class="eyebrow">What we coach</span>
+      <h2>One trainer team for every test you need</h2>
+      <p>One-to-one online classes, at a time that suits you. Every course starts with a free class.</p>
     </div>
-    <div class="grid g3 pick">
-      <div class="card rv">
-        <span class="num">ACADEMIC OR GENERAL?</span>
-        <h3>We coach both IELTS exams</h3>
-        <ul class="ticks">
-          <li><b>IELTS Academic</b> for study abroad and professional registration</li>
-          <li><b>IELTS General Training</b> for Canada PR, migration and work visas</li>
-          <li><b>Not sure yet?</b> We help you pick in the free assessment class</li>
-        </ul>
-      </div>
-      <div class="card rv">
-        <span class="num">WHICH TARGET BAND?</span>
-        <h3>Every band, from 6 to 8+</h3>
-        <ul class="chips" aria-label="Target bands we coach for">
-          <li>Band 6</li><li>Band 6.5</li><li>Band 7</li><li>Band 7.5</li><li>Band 8 or above</li>
-        </ul>
-        <p class="pick-note">Your plan starts from where you lose marks today. For Canada PR, CLB 9 is <a href="/ielts-8777-canada-pr">8777</a>.</p>
-      </div>
-      <div class="card rv">
-        <span class="num">LIVE, ONE-TO-ONE OR RECORDED?</span>
-        <h3>All three formats</h3>
-        <ul class="ticks">
-          <li><b>Live online classes with a teacher:</b> Live Coaching</li>
-          <li><b>One-to-one personal coaching:</b> <span class="nw">1-on-1 Mentorship</span></li>
-          <li><b>Recorded classes:</b> Self-Paced</li>
-        </ul>
-        <p class="pick-note">Not sure? A trainer suggests one in your free class.</p>
-      </div>
-    </div>
-    <p class="pick-combo"><strong>Every combination works.</strong> For example: General Training at Band 7 for Canada PR in live classes, Academic at Band 8 with <span class="nw">one-to-one</span> coaching, or Academic at Band 6.5 with recorded classes.</p>
-    <div class="btn-row pick-cta">
-      <a href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20preparing%20for%20IELTS.%0AExam%3A%20Academic%20%2F%20General%20Training%20%2F%20Not%20sure%0ATarget%20band%3A%20%0AFormat%3A%20live%20classes%20%2F%20one-to-one%20%2F%20recorded" class="btn btn-wa" data-cta="options-wa" target="_blank" rel="noopener">Send My Choices on WhatsApp</a>
-      <a href="#courses" class="btn btn-ghost" data-cta="options-plans">Compare the 3 Plans</a>
-    </div>
+    <div class="wc-grid"><a class="wc-t" href="/online-ielts-coaching-india" data-cta="coach-ielts-ac"><b>IELTS Academic</b><span>Study abroad and professional registration</span><i aria-hidden="true">→</i></a><a class="wc-t" href="/ielts-canada-pr" data-cta="coach-ielts-gt"><b>IELTS General Training</b><span>Canada PR, migration and work visas</span><i aria-hidden="true">→</i></a><a class="wc-t" href="/pte-coaching" data-cta="coach-pte"><b>PTE Academic &amp; Core</b><span>For Australia, UK and Canada PR</span><i aria-hidden="true">→</i></a><a class="wc-t" href="/celpip" data-cta="coach-celpip"><b>CELPIP</b><span>English test for Canada PR</span><i aria-hidden="true">→</i></a><a class="wc-t" href="/french-for-canada-pr" data-cta="coach-french"><b>French: TEF &amp; TCF</b><span>Up to 50 extra CRS points for Canada PR</span><i aria-hidden="true">→</i></a><a class="wc-t" href="/canada-pr-consultant-india" data-cta="coach-pr"><b>Canada PR advice</b><span>From a licensed consultant (RCIC)</span><i aria-hidden="true">→</i></a></div>
+    <p class="center mt"><a href="#top-form" class="btn btn-primary" data-cta="coach-book">Book my free class</a></p>
   </div>
 </section>
 
@@ -734,15 +689,14 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
     <div class="sec-head" id="pricing">
       <span class="eyebrow">Courses &amp; plans</span>
       <h2>Choose how much trainer feedback you need</h2>
-      <p>Every plan follows the PrepEve Method. Plans differ in how much a trainer works on your mistakes. Ask a counsellor for Live Coaching and Mentorship fees. Unsure? <a href="https://wa.me/919877714284?text=Hi!%20Help%20me%20choose%20the%20right%20IELTS%20plan" data-cta="pricing-help" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Tell us your goal on WhatsApp</a> and we'll recommend one.</p>
+      <p>Every plan follows the PrepEve Method. Plans differ in how much a trainer works on your mistakes. Ask on WhatsApp for fees. Unsure? <a href="https://wa.me/919877714284?text=Hi!%20Help%20me%20choose%20the%20right%20IELTS%20plan" data-cta="pricing-help" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Tell us your goal on WhatsApp</a> and we'll recommend one.</p>
     </div>
     <span class="m-hint m-only" aria-hidden="true">Swipe for more →</span>
     <div class="grid g3 m-scroll" style="align-items:stretch" tabindex="0" role="region" aria-label="Pricing plans, scroll sideways">
       <div class="card price rv">
         <h3>Self-Paced</h3>
         <p class="for"><b>For:</b> disciplined learners who mainly need structure and the exam pattern.</p>
-        <div class="amt">₹4,999</div>
-        <span class="per">30-day access · One-time payment</span>
+                <span class="per">30-day access · One-time payment</span>
         <p class="fb"><b>Trainer feedback:</b> answers to your questions on WhatsApp.</p>
         <ul class="ticks">
           <li>30 recorded video lectures</li>
@@ -751,7 +705,7 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
           <li>Study notes &amp; module guides</li>
           <li>WhatsApp support for queries</li>
         </ul>
-        <a href="https://wa.me/919877714284?text=Hi!%20I%20want%20to%20join%20Self-Paced%20program%20at%20Rs.4999" class="btn btn-ghost btn-block" data-cta="pricing-selfpaced" target="_blank" rel="noopener">Start Self-Paced on WhatsApp</a>
+        <a href="https://wa.me/919877714284?text=Hi!%20I%20want%20to%20know%20the%20fees%20for%20Self-Paced" class="btn btn-ghost btn-block" data-cta="pricing-selfpaced" target="_blank" rel="noopener">Start Self-Paced on WhatsApp</a>
       </div>
       <div class="card price pop rv">
         <span class="badge tag" style="background:var(--blue);color:#fff">Most popular</span>
@@ -786,20 +740,6 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
   </div>
 </section>
 
-<!-- FRENCH -->
-<section class="sec sec-dark fr" id="french">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Also for Canada PR · 6,000+ students taught French</span>
-      <h2>CRS score too low? French can add up to 50 points.</h2>
-      <p style="color:#CBD5E1">NCLC 7 in all four French skills adds up to 50 extra CRS points (IRCC rule).<span class="m-hide"> We coach TEF Canada, TCF and DELF/DALF live, from A1 upwards, with the same assess-and-correct approach.</span></p>
-    </div>
-    <div class="btn-row" style="justify-content:center">
-      <a href="/book-demo-french" class="btn btn-primary btn-lg" data-cta="french-card-1">Book My Free French Class</a>
-    </div>
-    <p style="color:#CBD5E1;text-align:center;margin:14px auto 0">See the <a href="/french-for-canada-pr" style="color:#fff;text-decoration:underline" data-cta="french-more">French for Canada PR course</a></p>
-  </div>
-</section>
 
 <!-- BAND QUIZ -->
 
@@ -828,7 +768,7 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
       <details><summary>Do you have recorded IELTS classes?</summary><div>Yes. Self-Paced is the recorded option, for Academic or General Training: 30 recorded video lectures covering all 4 modules, 2 full-length mock tests, study notes and WhatsApp support for queries, with 30-day access. Live Coaching classes are recorded too, so a missed class is never lost, but trainer-marked writing and 1-on-1 speaking mocks come only with the live plans.</div></details>
       <details><summary>Which target bands do you coach for?</summary><div>Every target: Band 6, 6.5, 7, 7.5, and 8 or above, for Academic and General Training, in live classes, one-to-one or recorded. Your plan starts from where you lose marks today. Students aiming for 7 or more usually choose live or one-to-one coaching, because Writing and Speaking need a trainer's corrections. For Canada PR, CLB 9 means 8 in Listening and 7 in Reading, Writing and Speaking (8777).</div></details>
     </div>
-    <button type="button" class="btn btn-ghost faq-more m-only" aria-expanded="false">More questions (9)</button>
+    <button type="button" class="btn btn-ghost faq-more" aria-expanded="false">More questions (9)</button>
     <p class="center mt"><a href="https://wa.me/919877714284?text=Hi!%20I%20have%20a%20question%20about%20IELTS%20coaching" class="btn btn-wa" data-cta="faq" target="_blank" rel="noopener">Talk to a Trainer on WhatsApp</a></p>
   </div>
 </section>
@@ -985,7 +925,7 @@ section.hero.hx .hx-form .lb-btn:hover{background:#1240A8!important}
   var fb=document.querySelector('.faq-more'), fq=document.querySelector('#faq .faq');
   if(fb&&fq) fb.addEventListener('click',function(){
     var on=fq.classList.toggle('all'); fb.setAttribute('aria-expanded',on?'true':'false');
-    fb.textContent=on?'Show fewer questions':'More questions (8)';
+    fb.textContent=on?'Show fewer questions':'More questions (9)';
   });
 })();
 </script>
@@ -998,5 +938,9 @@ setInterval(function(){var top=c[i];top.style.transform='translateX('+(dir*115)+
 function lay(){c.forEach(function(el,k){var d=(k-i+n)%n;el.style.zIndex=n-d;el.style.opacity=d<2?1:0;el.style.transform='translateY('+(d*14)+'px) scale('+(1-d*.05)+')';});}
 lay();if(red)return;setTimeout(function(){setInterval(function(){var t=c[i];t.style.transform='translateX('+(dir*110)+'%) rotate('+(dir*10)+'deg)';t.style.opacity=0;setTimeout(function(){i=(i+1)%n;lay();},320);},1800);},wi*900);});})();</script>
 <script>(function(){if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add('no-flag');var i=document.getElementById('hx-phone');if(!i)return;function f(){var v=i.getAttribute('placeholder')||'';if(v&&v.indexOf('e.g.')!==0&&/\d/.test(v))i.setAttribute('placeholder','e.g. '+v)}f();new MutationObserver(f).observe(i,{attributes:true,attributeFilter:['placeholder']});function w(){var a=document.querySelector('.hx-form .lb-wa');if(!a)return false;if(a.textContent.trim()==='Chat on WhatsApp')return true;var g=a.querySelector('svg');a.textContent=' Chat on WhatsApp';if(g)a.insertBefore(g,a.firstChild);return true}var hf=document.querySelector('.hx-form');if(hf&&window.MutationObserver)new MutationObserver(w).observe(hf,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',w);window.addEventListener('load',w);setTimeout(w,1500);})();</script>
+<script>(function(){var b=[].slice.call(document.querySelectorAll('.pt-tabs button'));function show(id){b.forEach(function(x){var on=x.getAttribute('data-pt')===id;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('data-pt')).hidden=!on;});window.dispatchEvent(new Event('resize'));}
+b.forEach(function(x){x.addEventListener('click',function(){show(x.getAttribute('data-pt'))})});
+function h(){var id=location.hash.slice(1);if(['scorecards','google-reviews','results'].indexOf(id)>-1)show(id)}window.addEventListener('hashchange',h);h();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){var id=a.getAttribute('href').slice(1);if(['scorecards','google-reviews','results'].indexOf(id)>-1)show(id)}},true);})();</script>
 </body>
 </html>
