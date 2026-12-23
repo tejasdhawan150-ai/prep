@@ -4,6 +4,7 @@ id: 1,
 title: 'PrepEve IELTS Mock Test 1',
 full: true,
 audio: '/assets/mock/audio/t1/',
+video: { path: '/assets/mock/video/t1/', clips: ['x0', 'x1_1', 'x1_2', 'x1_3', 'x1_4', 'x1_5', 'x1_6', 'x1_7', 'x1_8', 'x1_9', 'x2c', 'x2g', 'x2f', 'x3i', 'x3_1', 'x3_2', 'x3_3', 'x3_4', 'x3_5', 'xt', 'x9'] },
 
 /* ============================ LISTENING ============================ */
 listening: { parts: [

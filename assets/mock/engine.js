@@ -135,21 +135,24 @@ function play(name, fallbackText, g) {
   });
 }
 /* on-screen AI examiner: T.video = { path, clips: [names with a video] }. Any clip without a video plays as sound over the listening loop. */
-var VID = {};
-function stage() { return !T.video ? '' : '<div class="pm-ex"><video id="exi" muted loop autoplay playsinline preload="auto" poster="' + T.video.path + 'poster.jpg" src="' + T.video.path + 'idle.mp4"></video><video id="ext" playsinline preload="auto"></video><span class="pm-ex-tag">AI examiner</span><span class="pm-ex-st" id="exst"></span></div>'; }
+var VID = {}, VURL = {};
+function stage() { return !T.video ? '' : '<div class="pm-ex"><video id="exi" muted loop autoplay playsinline preload="auto" aria-hidden="true" poster="' + T.video.path + 'poster.jpg" src="' + T.video.path + 'idle.mp4"></video><video id="ext" playsinline preload="auto" aria-hidden="true"></video><span class="pm-ex-tag">AI examiner</span><span class="pm-ex-st" id="exst"></span></div>'; }
 function exState(t) { var e = $('#exst'); if (e) e.textContent = t; }
-function fetchVid(n) { if (T.video && T.video.clips.indexOf(n) >= 0 && !VID[n]) VID[n] = fetch(T.video.path + n + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return ''; }); return VID[n]; }
-function unlockVideo() { var v = $('#ext'), i = $('#exi'); if (i) { var q = i.play(); if (q) q.catch(function () {}); } if (v) { v.muted = true; v.src = T.video.path + 'idle.mp4'; var p = v.play(); if (p) p.then(function () { v.pause(); }, function () {}); } }
+function hasVid(n) { return !!T.video && T.video.clips.indexOf(n) >= 0; }
+/* load a clip in advance, so she answers without a delay */
+function fetchVid(n) { if (hasVid(n) && !VID[n]) VID[n] = fetch(T.video.path + n + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { VURL[n] = URL.createObjectURL(b); }).catch(function () { VID[n] = null; }); }
+/* must reach v.play() without waiting: iPhones only allow sound that starts directly from the tap */
 function speakEx(name, text) {
-  var v = $('#ext'), src = fetchVid(name); exState('Speaking');
-  if (!v || !src) return play(name, text, 'F').then(function () { exState(''); });
-  return src.then(function (u) {
-    if (!u) return play(name, text, 'F');
-    return new Promise(function (res) {
-      var done = false, off = function () { v.onended = v.onerror = v.onplaying = null; v.classList.remove('on'); }, bad = function () { if (done) return; done = true; off(); play(name, text, 'F').then(res); };
-      v.onplaying = function () { v.classList.add('on'); }; v.onended = function () { if (done) return; done = true; off(); res(); }; v.onerror = bad;
-      v.muted = false; v.src = u; var p = v.play(); if (p) p.catch(bad);
-    });
+  var v = $('#ext'), i = $('#exi'); exState('Speaking'); if (i && i.paused) { var q = i.play(); if (q) q.catch(function () {}); }
+  function sound() { return play(name, text, 'F'); }
+  if (!v || !hasVid(name)) return sound().then(function () { exState(''); });
+  return new Promise(function (res) {
+    var done = false, slow;
+    function off() { clearTimeout(slow); v.onended = v.onerror = v.onplaying = null; v.classList.remove('on'); }
+    function bad() { if (done) return; done = true; off(); try { v.pause(); } catch (e) {} sound().then(res); }
+    v.onplaying = function () { clearTimeout(slow); v.classList.add('on'); }; v.onended = function () { if (done) return; done = true; off(); res(); }; v.onerror = bad;
+    slow = setTimeout(bad, 8000);
+    v.muted = false; v.src = VURL[name] || T.video.path + name + '.mp4'; var p = v.play(); if (p) p.catch(bad);
   }).then(function () { exState(''); });
 }
 var CL = T.full ? { start: 's0', intro: function (i) { return 'p' + i + 'i'; }, part: function (i, h) { return 'p' + i + (h || 'a'); }, mid: function (i) { return 'p' + i + 'm'; }, end: function (i) { return 'p' + i + 'e'; }, fin: 's9',
@@ -404,7 +407,7 @@ function speaking() {
   function info(t) { var b = $('#sqt'); $('#sq').textContent = t; $('#sq').classList.toggle('pm-hide', !t); if (b) b.classList.add('pm-hide'); }
   if (T.video) { fetchVid(CL.x0); fetchVid(CL.x1(0)); }
   $('#sstart').onclick = async function () {
-    this.remove(); unlockAudio(); unlockVideo();
+    this.remove(); unlockAudio();
     var order = [CL.x0].concat(SP.part1.map(function (q, i) { return CL.x1(i); }), [CL.card, CL.go, CL.follow, CL.x3], SP.part3.map(function (q, i) { return CL.q3(i); }), [CL.bye]);
     function ahead(n) { var i = order.indexOf(n); if (CL.next) fetchVid(CL.next); order.slice(i + 1, i + 3).forEach(function (x) { if (x) fetchVid(x); }); }
     function hear() { $('#srec').className = 'pm-rec off'; $('#srec').innerHTML = '<span class="pm-note">Listen to the examiner\u2026</span>'; }
