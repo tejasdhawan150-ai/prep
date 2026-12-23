@@ -279,6 +279,9 @@ speaking: [
 ]
 };
 
+/* What the picture shows, for the AI marker only. */
+window.PE_TEST.sceneText = "An outdoor market in a park with three stalls: Fresh Apples, Hot Dogs and Honey. Dark clouds and rain are coming from the left while the sun is still out on the right. On the left a musician plays a guitar beside an open case with a few coins. A woman in purple takes a photo of the apple stall with her phone. An apple box is tipping over and apples are falling and rolling on the path. A man in a green cap holds the lead of a brown dog that is running away from him towards the hot dog stall, where a cook in a red cap is grilling. A person carrying three tall boxes cannot see over them and is walking near the dog and the lead. On the right a woman holding a jar of honey stands with a small child who is reaching for a red balloon tied to the honey stall.";
+
 /* Picture for Speaking Tasks 3 and 4 (a market in a park; drawn in code so it needs no image file). */
 (function () {
   function P(x, y, s, o) {

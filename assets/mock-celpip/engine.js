@@ -495,7 +495,7 @@ function results() {
     .catch(function () { S.results.W = null; fail('#wfb', 'Writing'); });
   var hasS = S.done.S && S.speak.some(function (x) { return x && wc(x.a) > 0; });
   var sP = !S.done.S ? Promise.resolve() : !hasS ? Promise.resolve().then(function () { S.results.S = 0; fill('#sfb', '<div class="pm-fb"><h3>Speaking</h3><p>No words were captured, so this is reported as M (minimal). Use Google Chrome for live transcription, or type your answers when asked.</p></div>'); }) :
-    (S.results.sfb ? Promise.resolve(S.results.sfb) : aiScore('speaking', 'CELPIP-General Speaking Tasks 1 to 4', speakSummary()))
+    (S.results.sfb ? Promise.resolve(S.results.sfb) : aiScore('speaking', 'CELPIP-General Speaking Tasks 1 to 4' + (T.sceneText ? '\n\nWhat the picture for Tasks 3 and 4 shows (use this to judge whether the description and predictions fit the picture): ' + T.sceneText : ''), speakSummary()))
     .then(function (a) { if (!a) return; S.results.sfb = a; S.results.S = a.level; save();
       fill('#sfb', '<div class="pm-fb"><h3>Speaking: level ' + lvTxt(a.level) + '</h3>' + crit(a) + '<p class="pm-note">This estimate is made from the transcript and the timing of your recordings. It cannot fully judge pronunciation or tone, which count towards Listenability in the real test.</p></div>'); })
     .catch(function () { S.results.S = null; fail('#sfb', 'Speaking'); });
