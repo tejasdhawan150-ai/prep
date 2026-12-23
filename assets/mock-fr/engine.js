@@ -428,7 +428,7 @@ function results() {
     '<p class="pm-note">Nothing is sent to PrepEve unless you send it. If you want a trainer to look at your writing or speaking, this WhatsApp message includes your writing and your speaking transcript.</p></div>' +
     '<div id="eqt"></div><div id="brk"></div><div id="wfb"></div><div id="sfb"></div><div id="ans"></div></div>');
   $('#again', scr).onclick = home;
-  $('#wa', scr).href = WA + encodeURIComponent('Hi PrepEve! I took the free French practice test (TEF/TCF Canada, Test 1).');
+  $('#wa', scr).href = WA + encodeURIComponent('Hi PrepEve! I took the free French practice test (TEF/TCF Canada, Test ' + String(T.id).replace(/\D/g, '') + ').');
 
   /* breakdown and explained answers for Listening and Reading */
   var brk = '';
@@ -501,7 +501,7 @@ function results() {
     }
     var sum = SK.map(function (k) { return NAME[k] + ' ' + (est[k] != null ? 'NCLC ' + nclcTxt(est[k]) : S.done[k] ? 'not marked' : '-'); }).join(', ');
     if (!S.results.sent) { track('done', 'French mock ' + T.id + ': ' + sum); S.results.sent = 1; save(); }
-    var msg = 'Hi PrepEve! I ' + (all4 ? 'finished' : 'practised part of') + ' the free French practice test (TEF/TCF Canada, Test 1).\nEstimated NCLC (not official): ' + sum +
+    var msg = 'Hi PrepEve! I ' + (all4 ? 'finished' : 'practised part of') + ' the free French practice test (TEF/TCF Canada, Test ' + String(T.id).replace(/\D/g, '') + ').\nEstimated NCLC (not official): ' + sum +
       (S.done.CO ? '\nListening ' + co.c + '/15' : '') + (S.done.CE ? (S.done.CO ? ', ' : '\n') + 'Reading ' + ce.c + '/15' : '') +
       (S.done.EE ? '\n\nWriting Task 1:\n' + (S.writing.t1 || '(empty)').slice(0, 1000) + '\n\nWriting Task 2:\n' + (S.writing.t2 || '(empty)').slice(0, 1400) : '') +
       (S.done.EO ? '\n\nSpeaking transcript:\n' + S.speak.map(function (x) { return x.label + ': ' + (x.a || '(nothing captured)').slice(0, 800); }).join('\n') : '');

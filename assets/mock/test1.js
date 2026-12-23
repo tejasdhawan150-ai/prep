@@ -21,7 +21,7 @@ listening: { parts: [
       instructions: 'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',
       html: '<h4>Information about the course</h4><ul><li>Price for people who live in Northfield: &pound;[[6]]</li><li>Students should bring a camera and a [[7]]</li><li>Place: Room 6, on the first floor, next to the [[8]]</li><li>Free parking in the evening: behind the [[9]]</li><li>At the end of the course: [[10]] of students&rsquo; photographs</li></ul>' }
   ],
-  answers: {1:['okafor'],2:['orchard'],3:['bh7 2lp','bh72lp','b h 7 2 l p'],4:['thursday','thursdays'],5:['10','10th','tenth','the 10th'],6:['84','84.00'],7:['notebook'],8:['kitchen'],9:['museum'],10:['exhibition']},
+  answers: {1:['Okafor'],2:['Orchard'],3:['BH7 2LP','BH72LP','B H 7 2 L P','BH 7 2LP','BH 72LP','BH7 2 LP','BH 7 2 LP','B H 7 2LP'],4:['Thursday','Thursdays'],5:['10th','10','tenth','ten','10 th','10 October','10th October','tenth October','October 10','October 10th'],6:['84','84.00','84 pounds','eighty four','eighty four pounds'],7:['notebook'],8:['kitchen'],9:['museum'],10:['exhibition']},
   explain: {
     1: 'Daniel spells his surname: O, K, A, F, O, R. The woman repeats it.',
     2: 'He starts to say Mill Lane, but that is his old address. The new one is 47 Orchard Road.',
@@ -212,9 +212,9 @@ listening: { parts: [
   groups: [{
     type: 'gap', from: 31, to: 40,
     instructions: 'Complete the notes below. Write ONE WORD ONLY for each answer.',
-    html: '<h4>Salt marshes</h4><p><b>Location</b></p><ul><li>form on coasts that are low and [[31]]</li><li>mostly found in cooler parts of the world</li></ul><p><b>Plants</b></p><ul><li>cordgrass: removes salt through its [[32]]</li><li>samphire: ash from this plant was once used in the production of [[33]]</li></ul><p><b>Benefits</b></p><ul><li>carbon: dead plants break down slowly because the mud contains very little [[34]]</li><li>protection from storms: in a German experiment, waves damaged the plants but not the [[35]]</li><li>farming: in parts of Wales, marshes provide food for [[36]]</li></ul><p><b>Threats</b></p><ul><li>in the past: marshes were turned into fields</li><li>today: marshes are trapped between the rising sea and a wall (known as &lsquo;coastal [[37]]&rsquo;)</li></ul><p><b>Making new marshes</b></p><ul><li>problem: old fields are often too [[38]] for marsh plants to grow</li><li>one solution: a site in the east of England used earth from the construction of a new [[39]]</li><li>new marshes have fewer plant species, so engineers now dig [[40]] to take water away</li></ul>'
+    html: '<h4>Salt marshes</h4><p><b>Location</b></p><ul><li>form on coasts that are low and [[31]]</li><li>mostly found in cooler parts of the world</li></ul><p><b>Plants</b></p><ul><li>cordgrass: removes salt through its [[32]]</li><li>samphire: ash from this plant was once used in the production of [[33]]</li></ul><p><b>Benefits</b></p><ul><li>carbon: dead plants break down slowly because the mud contains very little [[34]]</li><li>protection from storms: in a German experiment, waves damaged the plants but not the [[35]]</li><li>farming: in parts of Wales, marshes provide food for [[36]]</li></ul><p><b>Threats</b></p><ul><li>in the past: marshes were turned into fields</li><li>today: marshes are trapped between the rising sea and a wall (known as &lsquo;coastal [[37]]&rsquo;)</li></ul><p><b>Making new marshes</b></p><ul><li>problem: old fields are often too [[38]] for marsh plants to grow</li><li>one solution: a site in the east of England used earth from tunnels dug for a new [[39]]</li><li>new marshes have fewer plant species, so engineers now dig [[40]] to take water away</li></ul>'
   }],
-  answers: {31:['sheltered'],32:['leaves','leaf'],33:['glass'],34:['oxygen'],35:['soil'],36:['sheep'],37:['squeeze'],38:['low'],39:['railway','tunnel'],40:['creeks','creek']},
+  answers: {31:['sheltered'],32:['leaves'],33:['glass'],34:['oxygen'],35:['soil'],36:['sheep'],37:['squeeze'],38:['low'],39:['railway'],40:['creeks']},
   explain: {
     31: 'The lecturer says they form on “low, sheltered coasts”, where the water is calm.',
     32: 'Cordgrass takes in salt water through its roots, but it gets rid of the salt through its leaves.',
@@ -224,7 +224,7 @@ listening: { parts: [
     36: 'Cattle are mentioned for other places. In parts of Wales it is sheep that feed on the marsh.',
     37: 'The marsh has no room to move because of a wall or road behind it. Scientists call this coastal squeeze.',
     38: 'Without new mud, the dry ground sinks, so the field ends up too low and plants cannot grow.',
-    39: 'Three million tonnes of earth came from tunnels for a new railway under London. “Tunnel” is accepted too, because the earth came out of the tunnels.',
+    39: 'Three million tonnes of earth came from tunnels that were being dug under London for a new railway.',
     40: 'New marshes do not drain well, so engineers dig creeks before they let the sea in.'
   },
   script: [
@@ -281,7 +281,7 @@ readingA: { passages: [
     { type: 'multi', from: 21, to: 22, instructions: 'Choose TWO letters, A\u2013E.', q: 'Which TWO of the following statements does the writer make about the Great Trigonometrical Survey of India?',
       o: ['It was the first survey to use triangulation.','An important piece of equipment was mended by the man in charge.','It was completed more quickly than people had expected.','Its surveyors climbed Peak XV in order to measure it.','It produced a figure that is close to a modern measurement.'] },
     { type: 'gap', from: 23, to: 26, instructions: 'Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.',
-      html: '<h4>How surveyors avoided mistakes</h4><p>Surveyors went to great lengths to make their measurements exact. Because heat changed the length of the chains they used, these were protected from the sun, and in later years surveyors used [[23]] that contained two different metals. Rising warm air was another problem, since it made objects in the distance appear to move. Many observations were therefore carried out at night, when surveyors aimed their instruments at [[24]]. In northern India, the [[25]] of the mountains had a small effect on the hanging [[26]] which was used to make sure that an instrument was level.</p>' }
+      html: '<h4>How surveyors avoided mistakes</h4><p>Surveyors went to great lengths to make their measurements exact. Because heat changed the length of the chains they used, these were protected from the sun, and in later years surveyors used [[23]] that contained two different metals. Rising warm air was another problem, since it made objects in the distance appear to move. Many observations were therefore carried out at night, when surveyors pointed their instruments at the light of [[24]]. In northern India, the [[25]] of the mountains had a small effect on the hanging [[26]] which was used to make sure that an instrument was level.</p>' }
   ]
 },
 {
@@ -314,7 +314,7 @@ readingA: { passages: [
   ]
 }
 ],
-answers: {1:'FALSE',2:'TRUE',3:'NOT GIVEN',4:'FALSE',5:'TRUE',6:'TRUE',7:'NOT GIVEN',8:['solitary'],9:['viruses','virus'],10:['native'],11:['soil'],12:['week'],13:['swarm'],
+answers: {1:'FALSE',2:'TRUE',3:'NOT GIVEN',4:'FALSE',5:'TRUE',6:'TRUE',7:'NOT GIVEN',8:['solitary'],9:['viruses'],10:['native'],11:['soil'],12:['week'],13:['swarm'],
 14:'v',15:'iii',16:'viii',17:'x',18:'vii',19:'i',20:'iv',21:'B',22:'E',23:['bars'],24:['lamps'],25:['gravity'],26:['weight'],
 27:'A',28:'C',29:'B',30:'D',31:'NO',32:'YES',33:'NOT GIVEN',34:'YES',35:'NO',36:'D',37:'E',38:'A',39:'B',40:'F'},
 explain: {
