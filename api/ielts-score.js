@@ -2,6 +2,7 @@
 // Needs ANTHROPIC_API_KEY set in the Vercel project's environment variables.
 const mod = require('@anthropic-ai/sdk');
 const Anthropic = mod.default || mod;
+const allowed = require('./_mockkey');
 const client = new Anthropic();
 
 const CRITERIA = {
@@ -34,12 +35,14 @@ module.exports = async (req, res) => {
   const origin = String(req.headers.origin || req.headers.referer || '');
   if (origin && !/^https?:\/\/([a-z0-9-]+\.)*(prepeve\.com|vercel\.app)(\/|:|$)|^https?:\/\/localhost(:|\/|$)/i.test(origin)) { res.statusCode = 403; return res.end('{"error":"forbidden"}'); }
 
+  if (!allowed(req)) { res.statusCode = 403; return res.end('{"error":"forbidden"}'); }
+
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   const kind = body && body.kind;
   if (!CRITERIA[kind]) { res.statusCode = 400; return res.end('{"error":"bad kind"}'); }
   const text = String(body.text || '').slice(0, 12000).trim();
-  const prompt = String(body.prompt || '').slice(0, 3000);
+  const prompt = String(body.prompt || '').slice(0, 5000);
   const words = (text.match(/\S+/g) || []).length;
   const names = CRITERIA[kind];
   const metrics = kind === 'speaking' ? String(body.metrics || '').slice(0, 1500) : '';
@@ -50,8 +53,8 @@ module.exports = async (req, res) => {
   }
 
   const task = kind === 'speaking'
-    ? 'Mark this IELTS Speaking test from its transcript (made by speech recognition, so ignore small transcription errors and do not mark spelling or punctuation). Use the measured timing data from the recording, if given, as evidence for Fluency and Coherence: speech rate, how often and how long the candidate paused, and whether the Part 2 long turn reached at least one minute. Estimate Pronunciation only from what the transcript shows, and say in the feedback that a trainer will confirm it from the recording.' + (metrics ? '\n\nMeasured from the recording: ' + metrics : '')
-    : 'Mark this IELTS ' + (body.module === 'G' ? 'General Training' : 'Academic') + ' Writing ' + (kind === 'writing_task1' ? 'Task 1' : 'Task 2') + ' response. It has ' + words + ' words.';
+    ? 'Mark this IELTS Speaking test from its transcript (made by speech recognition, so ignore small transcription errors and do not mark spelling or punctuation). Use the measured timing data from the recording, if given, as evidence for Fluency and Coherence: speech rate, how often and how long the candidate paused, and whether the Part 2 long turn reached at least one minute. Estimate Pronunciation only from what the transcript shows, and say in the feedback that this one criterion is a rough estimate because the audio itself was not heard. Never say that a trainer will check it.' + (metrics ? '\n\nMeasured from the recording: ' + metrics : '')
+    : 'Mark this IELTS ' + (body.module === 'G' ? 'General Training' : 'Academic') + ' Writing ' + (kind === 'writing_task1' ? 'Task 1' : 'Task 2') + ' response. It has ' + words + ' words. If the task includes chart, table or process data, check the figures and features the candidate reports against it.';
 
   try {
     const msg = await client.beta.messages.create({
