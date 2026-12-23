@@ -1,0 +1,7 @@
+{
+  "name": "prepeve-site",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.22.0"
+  }
+}
