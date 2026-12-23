@@ -84,7 +84,9 @@ module.exports = async (req, res) => {
     return res.end(JSON.stringify({ band, criteria: crit, feedback: (out.feedback || []).slice(0, 5).map(f => String(f).slice(0, 600)) }));
   } catch (err) {
     console.error('ielts-score failed', err && err.status, err && err.message);
+    // A short reason code only (no details), so the cause can be seen without the server logs.
+    const m = String((err && err.message) || ''), why = /credit balance|billing/i.test(m) ? 'credit' : /spend|usage limit/i.test(m) ? 'spend-limit' : /auth|api key|apiKey/i.test(m) ? 'key' : err && err.status ? 'http' : 'setup';
     res.statusCode = 502;
-    return res.end('{"error":"scoring unavailable"}');
+    return res.end(JSON.stringify({ error: 'scoring unavailable', why, code: (err && err.status) || 0 }));
   }
 };
