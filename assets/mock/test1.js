@@ -2,106 +2,207 @@
 window.PE_TEST = {
 id: 1,
 title: 'PrepEve IELTS Mock Test 1',
+full: true,
 audio: '/assets/mock/audio/t1/',
 
 /* ============================ LISTENING ============================ */
 listening: { parts: [
 {
   title: 'Part 1',
-  intro: 'You will hear a man phoning a community centre to book a course. First, you have some time to look at questions 1 to 10.',
-  groups: [{
-    type: 'gap', from: 1, to: 10,
-    instructions: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.',
-    html: '<h4>Riverside Community Centre &ndash; Course booking form</h4><table class="pe-form"><tr><td>Course:</td><td>Beginners&rsquo; photography</td></tr><tr><td>Surname:</td><td>Daniel [[1]]</td></tr><tr><td>Address:</td><td>47 [[2]] Street, Northfield</td></tr><tr><td>Postcode:</td><td>[[3]]</td></tr><tr><td>Day of class:</td><td>[[4]] morning</td></tr><tr><td>Start date:</td><td>[[5]] March</td></tr><tr><td>Cost for residents:</td><td>&pound;[[6]]</td></tr><tr><td>Must bring:</td><td>a camera and a [[7]]</td></tr><tr><td>Room:</td><td>Studio [[8]]</td></tr><tr><td>Free parking:</td><td>behind the [[9]]</td></tr><tr><td>Heard about course in:</td><td>a [[10]]</td></tr></table>'
-  }],
-  answers: {1:['okafor'],2:['wellington'],3:['bh7 2lp','bh72lp'],4:['saturday'],5:['14','14th','fourteenth'],6:['85','85.00'],7:['tripod'],8:['3','three'],9:['library'],10:['newspaper','local newspaper']},
+  intro: 'You will hear a man phoning a community centre to book a place on a course. First, you have some time to look at questions 1 to 5.',
+  intro2: 'Before you hear the rest of the conversation, you have some time to look at questions 6 to 10.',
+  split: 24,
+  groups: [
+    { type: 'gap', from: 1, to: 5,
+      instructions: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.',
+      html: '<h4>Riverside Community Centre &ndash; Course booking form</h4><table class="pe-form"><tr><td>Course:</td><td>Photography (beginners)</td></tr><tr><td>Name:</td><td>Daniel [[1]]</td></tr><tr><td>Address:</td><td>47 [[2]] Road, Northfield</td></tr><tr><td>Postcode:</td><td>[[3]]</td></tr><tr><td>Experience:</td><td>none (only uses a phone)</td></tr><tr><td>Evening chosen:</td><td>[[4]], 7&ndash;9 p.m.</td></tr><tr><td>Date of first class:</td><td>[[5]] October</td></tr></table>' },
+    { type: 'gap', from: 6, to: 10,
+      instructions: 'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',
+      html: '<h4>Information about the course</h4><ul><li>Price for people who live in Northfield: &pound;[[6]]</li><li>Students should bring a camera and a [[7]]</li><li>Place: Room 6, on the first floor, next to the [[8]]</li><li>Free parking in the evening: behind the [[9]]</li><li>At the end of the course: [[10]] of students&rsquo; photographs</li></ul>' }
+  ],
+  answers: {1:['okafor'],2:['orchard'],3:['bh7 2lp','bh72lp','b h 7 2 l p'],4:['thursday','thursdays'],5:['10','10th','tenth','the 10th'],6:['84','84.00'],7:['notebook'],8:['kitchen'],9:['museum'],10:['exhibition']},
+  explain: {
+    1: 'Daniel spells his surname: O, K, A, F, O, R. The woman repeats it.',
+    2: 'He starts to say Mill Lane, but that is his old address. The new one is 47 Orchard Road.',
+    3: 'The postcode is BH7 2LP. The woman hears B at the end, but he corrects her: it is P, as in Paris.',
+    4: 'He would prefer Tuesday, but that class is full, so he takes Thursday.',
+    5: 'The leaflet says the 3rd, but the tutor is away that week. The first class is now on the 10th.',
+    6: '95 pounds is the full price and 78 pounds was last year\u2019s local price. Local people now pay 84 pounds.',
+    7: 'The centre lends tripods and memory cards. The woman tells him to bring a notebook to write down the settings.',
+    8: 'Room 6 is next to the kitchen. The studio beside the gallery is now used by the advanced group.',
+    9: 'The car park in front of the centre is not free. Most people park behind the museum, which is free after six.',
+    10: 'There used to be a competition, but now there is an exhibition of everyone\u2019s pictures instead.'
+  },
   script: [
-    ['F','Good morning, Riverside Community Centre. How can I help?'],
-    ['M','Hi. I saw that you run photography courses, and I wanted to book a place on the one for beginners.'],
-    ['F','Of course. The beginners\u2019 photography course. Can I take your name, please?'],
-    ['M','Yes, it\u2019s Daniel. Daniel Okafor.'],
-    ['F','Could you spell your surname for me?'],
-    ['M','Sure. O, K, A, F, O, R.'],
-    ['F','Thank you. And your address?'],
-    ['M','It\u2019s 47 Wellington Street. That\u2019s W, E, L, L, I, N, G, T, O, N. In Northfield.'],
-    ['F','And the postcode?'],
-    ['M','B H 7, 2 L P.'],
-    ['F','Lovely. Now, we run the course twice a week. There\u2019s a Wednesday evening group, but I\u2019m afraid that one is full. There are still places on Saturday morning.'],
-    ['M','Saturday morning is actually better for me, so that\u2019s fine.'],
-    ['F','Great. The Saturday group was meant to start on the 7th of March, but the tutor is away that week, so the first class will now be on the 14th of March.'],
-    ['M','The 14th. OK.'],
-    ['F','The full price is 95 pounds for the eight weeks, but as you live in Northfield, you get the residents\u2019 price, which is 85 pounds.'],
-    ['M','That\u2019s good. Do I need to buy any equipment?'],
-    ['F','You\u2019ll need your own camera, of course. It doesn\u2019t have to be expensive, and some people even use their phones. But the tutor does ask everyone to bring a tripod, because you\u2019ll be taking photos in low light. We have a few to borrow, but not enough for everyone.'],
-    ['M','OK, I\u2019ll get one. Which room is it in?'],
-    ['F','It was going to be Studio 1, but that\u2019s being painted, so you\u2019ll be in Studio 3, on the first floor.'],
-    ['M','And is there parking?'],
-    ['F','The car park at the front is pay and display, but if you go round the back, there\u2019s free parking behind the library.'],
-    ['M','Perfect.'],
-    ['F','Just one last question. Where did you hear about the course? We like to know which advertising works.'],
-    ['M','My sister mentioned it, but I first saw it in the newspaper, the local one.'],
-    ['F','Thank you, Mr Okafor. You\u2019re booked in.']
+    ['F','Good morning, Riverside Community Centre. This is Helen speaking. How can I help?'],
+    ['M','Oh, hi. I’m calling about your evening courses. I’ve been looking at your leaflet, and I’d like to book a place on one of them, if there’s still room.'],
+    ['F','Of course. Which one are you interested in?'],
+    ['M','It’s the photography course. Um, the one for beginners, not the advanced one.'],
+    ['F','Lovely. Let me just open a booking form. Right. Can I start with your full name, please?'],
+    ['M','Yes, it’s Daniel Okafor.'],
+    ['F','Sorry, could you spell your surname for me?'],
+    ['M','Sure. It’s O, K, A, F, O, R.'],
+    ['F','O, K, A, F, O, R. Thank you. And what’s your address, Daniel?'],
+    ['M','It’s 12 Mill Lane. Oh, no, sorry, that’s my old address! We only moved last month. It’s 47 Orchard Road, in Northfield.'],
+    ['F','Orchard Road. And have you learned your new postcode yet?'],
+    ['M','I think so. It’s B H 7, 2 L P.'],
+    ['F','B H 7, 2 L B?'],
+    ['M','No, P at the end. P, as in Paris.'],
+    ['F','Got it, thanks. Now, have you done any photography before?'],
+    ['M','Not really. I take lots of pictures on my phone, but I was given a proper camera for my birthday, and I’ve got no idea what all the buttons do.'],
+    ['F','Then you’re exactly the sort of person this course is for. OK, the class runs twice a week. It’s the same lesson each time, so you just choose one evening, either Tuesday or Thursday.'],
+    ['M','Tuesday would be better for me, actually.'],
+    ['F','Ah. Hang on, I’m just looking at the numbers. I’m afraid Tuesday filled up yesterday. I could put you on the waiting list, if you like?'],
+    ['M','Hmm. No, I’d rather be sure of a place. I normally play football on Thursdays, but I can move that. So yes, let’s go for Thursday.'],
+    ['F','Great, I’ll put you down for that one. It’s from seven till nine, and it lasts for eight weeks.'],
+    ['M','Good. And when does it begin? The leaflet says the 3rd of October.'],
+    ['F','Yes, that was the plan, but the tutor’s going to be away that week, so we’ve had to move everything back. The first class is now on the 10th.'],
+    ['M','The 10th of October. OK, I’ve made a note of that.'],
+    ['F','Now, is there anything you’d like to ask me about the course?'],
+    ['M','Yes, a few things. First of all, how much is it? I couldn’t see a price anywhere.'],
+    ['F','Well, the full price is 95 pounds, but there’s a lower price for people who live in Northfield, so that’s you. Last year it was 78 pounds. It’s gone up a little since then, I’m afraid. It’s 84 pounds now.'],
+    ['M','84. That’s still less than I expected. Do I have to pay today?'],
+    ['F','No, you can pay by card on your first evening.'],
+    ['M','Perfect. And what do I need to bring? I’ve got the camera, of course, but I haven’t got a tripod or anything like that.'],
+    ['F','Oh, please don’t go and buy one. We’ve got a whole cupboard full of tripods, and the tutor gives everybody a memory card to use in class. But do bring a notebook. He goes through the settings quite quickly, and people always wish they’d written them down.'],
+    ['M','A notebook. Right, that’s easy enough. And which room is it in? I’ve only been to the centre once, for a concert, so I just know the main hall.'],
+    ['F','It’s not in there. The beginners used to have the studio beside the gallery, but the advanced group are using that this year. You’ll be in Room 6, up on the first floor. It’s next to the kitchen, so it’s very handy for making a cup of tea in the break.'],
+    ['M','Sounds good! What about parking? I’ll be coming straight from work.'],
+    ['F','Well, there’s a car park right in front of us, but you have to pay there until ten at night. Most of our students leave their cars behind the museum. It’s only two minutes’ walk away, and it’s free after six o’clock.'],
+    ['M','Oh, that’s really useful. And, um, is there some kind of test at the end? I’m terrible at exams.'],
+    ['F','No, nothing like that! We used to have a competition on the last evening, with a prize, but some people found it a bit stressful. So now we have an exhibition instead. Everyone chooses two or three of their favourite pictures, and we put them up in the entrance hall for a month.'],
+    ['M','That sounds fun. I’m not sure mine will be good enough, though.'],
+    ['F','Everybody says that, and they’re always fine. Right, I think that’s everything. I’ll send you an email this afternoon to confirm your place.'],
+    ['M','Great. Thanks very much for your help.'],
+    ['F','You’re welcome, Daniel. See you in October. Goodbye.']
   ]
 },
 {
   title: 'Part 2',
-  intro: 'You will hear the manager of a nature reserve talking on local radio about its volunteer programme. First, you have some time to look at questions 11 to 20.',
+  intro: 'You will hear the manager of a nature reserve talking to a group of new volunteers. First, you have some time to look at questions 11 to 15.',
+  intro2: 'Before you hear the rest of the talk, you have some time to look at questions 16 to 20.',
+  split: 8,
   groups: [
-    { type: 'mcq', from: 11, to: 15, instructions: 'Choose the correct letter, A, B or C.', items: [
-      {n:11, q:'Before it became a nature reserve, Greenhill was', o:['farmland.','a quarry.','a military site.']},
-      {n:12, q:'How many volunteers does the reserve have at present?', o:['40','60','120']},
-      {n:13, q:'In winter, volunteers mainly work on', o:['planting trees.','clearing ponds.','repairing paths.']},
-      {n:14, q:'Volunteers must', o:['be over 16.','have some experience.','be able to come every week.']},
-      {n:15, q:'What do new volunteers receive?', o:['a first-aid certificate','a discount in the caf\u00e9','free parking']}
+    { type: 'mcq', from: 11, to: 13, instructions: 'Choose the correct letter, A, B or C.', items: [
+      {n:11, q:'Before it became a nature reserve, the land was used as', o:['a farm.','a quarry.','an army training area.']},
+      {n:12, q:'Most of the reserve’s money now comes from', o:['the city council.','the gift shop.','people who pay a yearly fee.']},
+      {n:13, q:'What must every new volunteer do?', o:['attend a day of training','provide their own tools','come at the same time every week']}
     ]},
-    { type: 'match', from: 16, to: 20, instructions: 'Where will each activity take place? Choose FIVE answers from the box and write the correct letter, A\u2013E, next to questions 16\u201320.',
-      box: ['A  Visitor Centre','B  Lakeside','C  Woodland Trail','D  Meadow','E  Bird Hide'], letters:'ABCDE',
-      items: [{n:16,q:'bat watching'},{n:17,q:'children\u2019s pond dipping'},{n:18,q:'photography exhibition'},{n:19,q:'wildflower survey'},{n:20,q:'early-morning bird count'}] }
+    { type: 'multi', from: 14, to: 15, instructions: 'Choose TWO letters, A–E.', q: 'Which TWO improvements have already been made at the reserve?', o: ['A café has opened.','The car park has been made bigger.','Guided walks have become free.','The reserve stays open later.','The path around the lake has been completed.'] },
+    { type: 'match', from: 16, to: 20, instructions: 'Label the map below. Write the correct letter, A–H, next to questions 16–20.',
+      svg: '<svg viewBox="0 0 380 456" role="img" aria-label="Map of Greenhill Nature Reserve with places marked A to H" style="display:block;width:100%;max-width:460px;height:auto;margin:0 0 14px;font-family:Inter,system-ui,Arial,sans-serif"><rect x="2" y="2" width="376" height="452" rx="12" fill="#F3FAEF" stroke="#64748B" stroke-width="2"/><rect x="296" y="48" width="78" height="208" rx="12" fill="#BFE3B4"/><path d="M3 152 C40 144 70 158 150 152" fill="none" stroke="#7DB4EE" stroke-width="8"/><ellipse cx="184" cy="205" rx="56" ry="74" fill="#BBDDFB" stroke="#7DB4EE" stroke-width="2"/><g fill="none" stroke="#C9A46A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M184 428 V346"/><path d="M184 333 H92 V92 L184 62 L280 92 V333 H184"/><path d="M280 124 H326" stroke-width="6" stroke-dasharray="7 8"/></g><rect x="80" y="141" width="24" height="22" fill="#8A5A2B"/><rect x="124" y="317" width="120" height="32" rx="4" fill="#fff" stroke="#0F172A" stroke-width="2"/><rect x="212" y="373" width="104" height="44" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/><g fill="#0F172A" font-size="14" text-anchor="middle"><text x="184" y="338" font-weight="600">Visitor centre</text><text x="264" y="400">Car park</text><text x="184" y="446" font-weight="600">Entrance</text><text x="184" y="210">Lake</text><text x="335" y="240">Woodland</text><text x="38" y="139">Stream</text><text x="130" y="140">Bridge</text></g><g stroke="#0F172A" stroke-width="2" fill="none"><path d="M30 60 V28 M24 37 L30 27 L36 37"/></g><text x="30" y="76" font-size="14" font-weight="700" text-anchor="middle" fill="#0F172A">N</text><g fill="#fff" stroke="#0F172A" stroke-width="2"><circle cx="122" cy="395" r="14"/><circle cx="48" cy="216" r="14"/><circle cx="48" cy="105" r="14"/><circle cx="184" cy="32" r="14"/><circle cx="342" cy="124" r="14"/><circle cx="254" cy="205" r="14"/><circle cx="318" cy="333" r="14"/><circle cx="184" cy="298" r="14"/></g><g fill="#0F172A" font-size="16" font-weight="700" text-anchor="middle"><text x="122" y="401">A</text><text x="48" y="222">B</text><text x="48" y="111">C</text><text x="184" y="38">D</text><text x="342" y="130">E</text><text x="254" y="211">F</text><text x="318" y="339">G</text><text x="184" y="304">H</text></g></svg>',
+      letters: 'ABCDEFGH',
+      items: [{n:16,q:'tool store'},{n:17,q:'volunteers’ cabin'},{n:18,q:'bird hide'},{n:19,q:'wildflower meadow'},{n:20,q:'outdoor classroom'}] }
   ],
-  answers: {11:'B',12:'B',13:'C',14:'A',15:'A',16:'C',17:'B',18:'A',19:'D',20:'E'},
+  answers: {11:'B',12:'C',13:'A',14:'C',15:'E',16:'A',17:'G',18:'F',19:'C',20:'E'},
+  explain: {
+    11: 'She says stone was cut out of the ground here for nearly ninety years. The farms are only around the site, and the army chose another place.',
+    12: 'The council’s money ended four years ago and the shop only covers its own costs. The two thousand members, who pay thirty pounds a year, keep the reserve going.',
+    13: 'The one thing they are not flexible about is a one-day training session. Volunteers choose their own hours and must not bring tools.',
+    14: 'Guided walks used to cost four pounds, but there has been no charge since January. The café will not open until next spring.',
+    15: 'The last section of the lakeside path has been finished, so you can walk all the way round. The council refused a bigger car park, and the gates still close when it gets dark.',
+    16: 'The tool store is on the left as you walk in, straight across the main path from the car park. H is where it used to be.',
+    17: 'Take the right-hand path from the visitor centre. The cabin is on the outside of the corner where the path turns north.',
+    18: 'The bird hide is halfway up the right-hand side, at the edge of the water, not on the woodland side of the path.',
+    19: 'Take the left-hand path, cross the bridge and look left. B is the wet area before the bridge, which they do not use.',
+    20: 'A short track goes from the right-hand path into the woodland, and the classroom is at the end of it. At D, where the paths meet, there is only a bench.'
+  },
   script: [
-    ['M','Thanks for having me on the programme. I\u2019m Peter Lang, and I manage Greenhill Nature Reserve. Many listeners think Greenhill has always been countryside, and it\u2019s true there were farms around it, and during the war the army used the road next to it. But the reserve itself was a quarry. Stone was taken from it for nearly a hundred years before it closed and slowly filled with water and plants.'],
-    ['M','Our volunteers are the heart of the place. Last year we had about 40 of them. Thanks to a recruitment drive in the spring we now have 60, and our long-term aim is to reach 120.'],
-    ['M','People often ask what volunteers actually do. In spring we plant trees, and in late summer some of the ponds need clearing. But in winter, when the ground is wet and visitors wear the surface away, nearly all the work is repairing paths.'],
-    ['M','Who can volunteer? You don\u2019t need any experience; we train everyone. And we know people are busy, so you can come once a month or whenever suits you. The only rule is age: for insurance reasons, volunteers have to be over 16.'],
-    ['M','As for what you get in return, I\u2019d love to say free parking, but the car park belongs to the council. The caf\u00e9 is run separately, so no discounts there either, I\u2019m afraid. What every new volunteer does get is a day\u2019s training that ends with a first-aid certificate.'],
-    ['M','Now, we have a busy summer of events. Bat watching takes place at dusk along the Woodland Trail, where the bats feed under the trees. Many people expect it at the lake, but the bats there are too far away to see. The lake is where the children\u2019s pond dipping happens, with nets and trays provided. If it rains, the photography exhibition will still go ahead, because it\u2019s indoors in the Visitor Centre. In July we need help with a wildflower survey in the Meadow; no plant knowledge needed. And finally, the early-morning bird count starts at five a.m. from the Bird Hide, so bring a flask of coffee!']
+    ['F','Good morning, everyone, and welcome to Greenhill Nature Reserve. My name’s Alison and I’m the manager here. It’s lovely to see so many of you. I’m going to tell you a bit about the place first, and then we’ll look at the map together, so that nobody gets lost on their first day.'],
+    ['F','People often tell me how natural it all looks here, and they’re surprised when I explain how it began. There are farms on every side of us, but this piece of land was never good enough for crops. The army did look at it once, as a place to train soldiers, but they went somewhere else in the end.'],
+    ['F','No, for nearly ninety years, stone was cut out of the ground here. When that stopped, the hole slowly filled up with rainwater, and that’s our lake.'],
+    ['F','Now, who pays for it all? Well, when we first opened, the city council did, but that money came to an end four years ago. We’ve got our little gift shop, of course, but it only just covers its own costs. What really keeps us going is our members. There are just over two thousand of them now, and they each give us thirty pounds a year.'],
+    ['F','So, what do we expect from you? You can choose your own hours. Some of our volunteers are here every Saturday, and others we only see once a month. And please leave your own tools at home, because we can only use ones that have been safety-checked. But there’s one thing we can’t be flexible about. Before you start, you have to come to a one-day training session. The next one’s on the 15th.'],
+    ['F','If you’ve visited us before, you may notice some differences. Our guided walks used to cost four pounds, and we found that was putting families off, so since January there’s been no charge. You’ll also find that you can walk all the way round the lake now. The path on the east side used to just stop, but that last section’s finally been finished.'],
+    ['F','Some things haven’t changed, though. We asked if we could make the car park bigger, but the council said no, so it still fills up quickly at weekends. We still lock the gates as soon as it gets dark, although I know some of you would love to stay longer.'],
+    ['F','And the question I’m asked most often is about the café. Well, we’ve got the money, and we’ve got the plans, but it won’t be ready until next spring. So for now, bring a flask!'],
+    ['F','Right, if you look at the map I’ve given you, I’ll show you where the important places are. We’re at the entrance now, at the bottom of the map. The main path goes straight up from here to the visitor centre. There it divides, and you can go round the lake on the left-hand side or on the right-hand side.'],
+    ['F','The first place you’ll need is the tool store, because that’s where you sign in and collect your equipment. It used to be behind the visitor centre, between the building and the lake, but we’ve moved it. As you walk in from the entrance, you’ll see the car park on your right, and the tool store is straight across the path from it, on your left.'],
+    ['F','Next, if you want somewhere to leave your lunch, or a dry pair of socks, there’s the volunteers’ cabin. From the visitor centre, take the right-hand path. After a short walk, it turns sharply and starts going north, up the side of the lake. The cabin’s just there, on the outside of that corner.'],
+    ['F','Carry on up that same side of the lake and you’ll come to the bird hide, where we count the ducks and geese every month. It’s about halfway up, and it’s easy to miss, because everyone looks for it among the trees. In fact, it’s on the other side of the path, right at the edge of the water.'],
+    ['F','Now, let’s go back to the visitor centre and take the left-hand path instead. After a few minutes, you’ll cross a stream by a small bridge. We don’t use the area just before the bridge, because the ground’s too wet. But as soon as you’re on the other side, look to your left, and there’s our wildflower meadow.'],
+    ['F','And finally, the outdoor classroom, where school groups have their lessons. You might expect it to be right at the top of the map, where the two paths meet, but all you’ll find there is a bench with a very nice view.'],
+    ['F','In fact, there’s a short track that leaves the right-hand path and goes into the woodland, and the classroom’s at the end of that. OK, let’s go and have a look round.']
   ]
 },
 {
   title: 'Part 3',
-  intro: 'You will hear two students, Maya and Tom, discussing a presentation about food waste. First, you have some time to look at questions 21 to 30.',
+  intro: 'You will hear two students called Maya and Tom discussing a presentation they are preparing about food waste. First, you have some time to look at questions 21 to 25.',
+  intro2: 'Before you hear the rest of the discussion, you have some time to look at questions 26 to 30.',
+  split: 27,
   groups: [
     { type: 'mcq', from: 21, to: 25, instructions: 'Choose the correct letter, A, B or C.', items: [
-      {n:21, q:'Why did the students choose food waste as their topic?', o:['Their tutor suggested it.','Maya saw the problem at her part-time job.','There was a lot of research available.']},
-      {n:22, q:'Their survey showed that most food waste came from', o:['households.','restaurants.','supermarkets.']},
-      {n:23, q:'Tom thinks the main weakness of their survey is that', o:['too few people answered it.','some questions were unclear.','only students took part.']},
-      {n:24, q:'What visual aid do they decide to use?', o:['a short video','an infographic','a live demonstration']},
-      {n:25, q:'They agree that their conclusion should', o:['recommend a food-sharing app.','call for action by the government.','summarise the main statistics.']}
+      {n:21, q:'Maya first became interested in food waste as a topic', o:['when a visitor gave a talk.','while reading for another course.','because of something at her workplace.']},
+      {n:22, q:'Which result of their survey did both students find surprising?', o:['how much money people thought they were wasting','which food was thrown away most often','how honest people were in their answers']},
+      {n:23, q:'What does Tom think is the biggest weakness of the survey?', o:['The people who took part were too similar.','Not enough people answered it.','One question was not clearly written.']},
+      {n:24, q:'How do the students decide to begin their presentation?', o:['by showing a short film','by showing a photograph','by asking the audience a question']},
+      {n:25, q:'What will the students recommend at the end?', o:['selling food in smaller packets','using an app to share food','deciding on meals before shopping']}
     ]},
-    { type: 'match', from: 26, to: 30, instructions: 'Who will do each task? Write the correct letter, A, B or C, next to questions 26\u201330.',
-      box: ['A  Maya','B  Tom','C  both Maya and Tom'], letters:'ABC',
-      items: [{n:26,q:'contact the local council'},{n:27,q:'design the slides'},{n:28,q:'practise the timing'},{n:29,q:'write the handout'},{n:30,q:'prepare answers to likely questions'}] }
+    { type: 'match', from: 26, to: 30, instructions: 'What do the students decide to do about each of the following parts of their presentation? Choose FIVE answers from the box and write the correct letter, A–G, next to questions 26–30.',
+      box: ['A  add another chart','B  ask their tutor about it','C  check the numbers','D  leave it as it is','E  make it shorter','F  move it to a different place','G  use simpler language'], letters:'ABCDEFG',
+      items: [{n:26,q:'background'},{n:27,q:'survey method'},{n:28,q:'results'},{n:29,q:'example of the university canteen'},{n:30,q:'list of sources'}] }
   ],
-  answers: {21:'B',22:'A',23:'C',24:'B',25:'A',26:'B',27:'A',28:'C',29:'A',30:'B'},
+  answers: {21:'C',22:'B',23:'A',24:'B',25:'C',26:'E',27:'G',28:'C',29:'F',30:'B'},
+  explain: {
+    21: 'Maya got the idea at the café where she works, when she saw a full bin at closing time. The article came later, and Tom only guessed that it was the visiting speaker.',
+    22: 'Both expected bread to be first, but it was salad. Only Tom was surprised that people were honest, and only Maya was surprised about the money.',
+    23: 'Tom says almost everyone was a first-year living in the same kind of building. Their tutor said the number was enough, and the unclear question can be left out.',
+    24: 'They agree to open with Maya’s picture of the bin. The film is too long, and nobody might answer a question.',
+    25: 'They choose planning a week’s meals before going shopping. The audience cannot change what shops sell, and hardly anyone used the apps.',
+    26: 'The background should take two minutes, but it takes about five, so Tom will cut it in half.',
+    27: 'Maya says the length is fine, but there are too many technical words. Tom agrees to say it in ordinary words.',
+    28: 'The percentages add up to a hundred and seven, so Maya will work them out again. They decide that one chart is enough.',
+    29: 'Tom likes it, but it comes too late, after the recommendations. They will put it straight after the results.',
+    30: 'They are not sure if websites should be included, so Maya will ask Dr Price, their tutor, on Thursday.'
+  },
   script: [
-    ['M','So, Maya, we should start planning the presentation. Remind me why we picked food waste? I know Dr Price gave us a list of topics.'],
-    ['F','She did, but it wasn\u2019t on her list. It was really because of the caf\u00e9 where I work on Saturdays. I couldn\u2019t believe how much we threw away at closing time. And actually, finding good research has been harder than I expected.'],
-    ['M','Right. And our survey results were a surprise. I assumed restaurants and supermarkets would be the worst.'],
-    ['F','Me too, but over half of the waste people described came from their own homes, from food they bought and never ate.'],
-    ['M','I\u2019m a bit worried about the survey though. We got over two hundred responses, which is plenty, and I think the questions were clear enough. The problem is everyone who answered was a student at this university. That\u2019s not exactly typical of the whole population.'],
-    ['F','That\u2019s fair. We should mention it as a limitation. What about visuals? I thought about a video, but it would take ages to make.'],
-    ['M','And a live demonstration might go wrong. I think one clear infographic showing where the waste comes from would work best.'],
-    ['F','Agreed. And for the conclusion, I don\u2019t want to just repeat statistics.'],
-    ['M','We could say the government should do more.'],
-    ['F','Everyone says that. I\u2019d rather end with something practical, like recommending a food-sharing app that people can use tomorrow.'],
-    ['M','OK, I\u2019m happy with that. So, who does what? Someone needs to contact the local council for their recycling figures.'],
-    ['F','You\u2019re better on the phone than me, Tom.'],
-    ['M','Fine, I\u2019ll call them. Can you design the slides? You\u2019re much better at that.'],
-    ['F','Sure. We\u2019ll both need to practise the timing together, though, because we only have fifteen minutes.'],
-    ['M','Definitely. And the handout?'],
-    ['F','I\u2019ll write it, since I\u2019m doing the slides anyway and they should match.'],
-    ['M','Then I\u2019ll prepare answers to the questions people are likely to ask at the end.']
+    ['M','Hi, Maya. So, we’ve got just over a week until the presentation. Shall we go through what we’ve got so far?'],
+    ['F','Yes, good idea. I’m glad we chose food waste.'],
+    ['M','Well, it was your idea. Was it that visiting speaker who made you think of it? The one from the recycling company?'],
+    ['F','No, I missed that talk, actually. I did read an article about it for my economics course, but I only looked for that afterwards, once I’d had the idea. It was the café, where I work on Saturdays. One night I had to empty the bin at closing time, and I could hardly lift it. It was all perfectly good food.'],
+    ['M','That’s terrible. Well, the survey went better than I expected, anyway. I was amazed how honest people were. I thought they’d all say they never threw anything away.'],
+    ['F','Really? They didn’t have to give their names, so I wasn’t worried about that. What I couldn’t believe was that salad came first. I was certain it would be bread.'],
+    ['M','Oh, so was I! Everything I’d read said bread. I checked it twice.'],
+    ['F','And they thought they were only wasting two or three pounds a week. I found that really strange.'],
+    ['M','Hmm, that’s more or less what I would have guessed, to be honest.'],
+    ['F','OK. Now, the weaknesses of the survey. I suppose the obvious one is the numbers. We only got eighty-six replies.'],
+    ['M','I’m not too concerned about that. Dr Price said anything over fifty was fine for a project like this.'],
+    ['F','And question four wasn’t very clear. Half of them didn’t understand it.'],
+    ['M','True, but we can just leave that one out. No, what really bothers me is who they were. Nearly all of them were first-years, living in the same kind of student building and cooking in the same kind of kitchen. We can’t really say that’s what students in general do.'],
+    ['F','No, you’re right. We’ll have to be open about that. So, how do we start? I thought we could ask everyone what they threw away last week.'],
+    ['M','It’s a bit risky, isn’t it? If nobody answers, we’ll just be standing there. What about that film on the council’s website?'],
+    ['F','I like it, but it’s six minutes long, and we’ve only got fifteen altogether.'],
+    ['M','Oh. No, then. Well, didn’t you take a picture of that bin at the café?'],
+    ['F','I did, yes. We could put that up on the screen, and not say anything for a few seconds.'],
+    ['M','I love that. Let’s do it.'],
+    ['F','Great. And then the ending. We need to recommend something.'],
+    ['M','I’d say the shops are the problem. Those huge bags of salad, for example. Nobody can finish one. They should sell smaller ones.'],
+    ['F','I agree, but nobody in that room can change what the shops do. I’d rather suggest something they can do themselves.'],
+    ['M','Like one of those apps, where you give your extra food to the neighbours?'],
+    ['F','We asked about those, remember? Only two people had ever used one.'],
+    ['M','Oh, yes. So what did work? It was planning, wasn’t it? The people who planned a week’s meals before they went shopping wasted about half as much.'],
+    ['F','Exactly. It’s not very exciting, but it’s simple, and we’ve got the evidence for it.'],
+    ['M','OK. That’s what we’ll tell them to do, then.'],
+    ['F','Right, let’s look at the different parts, one at a time. The background’s first. That’s yours.'],
+    ['M','Yes. What did you think?'],
+    ['F','Well, it’s really interesting. But it’s supposed to take two minutes, and when I read it aloud, it was nearly five.'],
+    ['M','Oh dear. I got a bit carried away with the history. OK, I’ll cut it in half.'],
+    ['F','Then there’s the part where you explain how we did the survey.'],
+    ['M','Don’t tell me. That’s too long as well.'],
+    ['F','No, the length’s fine. It’s just that, well, some of the people listening will be from other departments, and it’s full of technical words. I had to look one of them up myself!'],
+    ['M','Fair enough. I’ll say it in ordinary words, then. Now, the results. I really like your chart.'],
+    ['F','Thanks. I was wondering whether we needed a second one.'],
+    ['M','No, I think one’s enough. It’s very clear. There’s just one thing. I added up the percentages, and I got a hundred and seven.'],
+    ['F','What? Oh, no. That can’t be right. I’ll go back to the original answers and work them all out again.'],
+    ['M','OK. After that, we’ve got the recommendations, and then the example of the university canteen, where they stopped giving people trays.'],
+    ['F','And people took less food, so less was wasted. Do you think we should drop it?'],
+    ['M','No, not at all. It’s my favourite part. But by then we’ll have told people what to do, and they’ll think we’ve finished.'],
+    ['F','So it should come before the recommendations. Straight after the results, maybe?'],
+    ['M','Yes, that would be much better. And what about the list of sources? Have you put it on the last slide?'],
+    ['F','Yes, it’s all there. But I wasn’t sure if we were supposed to include websites, or only books and articles.'],
+    ['M','I’ve no idea. I don’t think it says anything in the instructions.'],
+    ['F','No, it doesn’t. Well, I’ve got a tutorial with Dr Price on Thursday, so I can find out then.'],
+    ['M','Perfect. Thanks, Maya.']
   ]
 },
 {
@@ -110,16 +211,40 @@ listening: { parts: [
   groups: [{
     type: 'gap', from: 31, to: 40,
     instructions: 'Complete the notes below. Write ONE WORD ONLY for each answer.',
-    html: '<h4>Salt marshes</h4><p><b>What they are</b></p><ul><li>coastal areas that are regularly flooded by the [[31]]</li><li>plants must be able to survive high levels of [[32]]</li><li>grasses trap [[33]], which slowly raises the height of the marsh</li></ul><p><b>Why they matter</b></p><ul><li>store carbon up to four times faster than tropical [[34]]</li><li>protect the coast by reducing the energy of [[35]]</li><li>act as a nursery for young [[36]]</li></ul><p><b>Threats</b></p><ul><li>in the past, many were lost to [[37]] for farmland</li><li>rising sea levels cause &ldquo;coastal [[38]]&rdquo;</li></ul><p><b>Restoration</b></p><ul><li>&ldquo;managed realignment&rdquo;: old sea [[39]] are removed</li><li>progress is monitored using [[40]]</li></ul>'
+    html: '<h4>Salt marshes</h4><p><b>Location</b></p><ul><li>form on coasts that are low and [[31]]</li><li>mostly found in cooler parts of the world</li></ul><p><b>Plants</b></p><ul><li>cordgrass: removes salt through its [[32]]</li><li>samphire: ash from this plant was once used in the production of [[33]]</li></ul><p><b>Benefits</b></p><ul><li>carbon: dead plants break down slowly because the mud contains very little [[34]]</li><li>protection from storms: in a German experiment, waves damaged the plants but not the [[35]]</li><li>farming: in parts of Wales, marshes provide food for [[36]]</li></ul><p><b>Threats</b></p><ul><li>in the past: marshes were turned into fields</li><li>today: marshes are trapped between the rising sea and a wall (known as &lsquo;coastal [[37]]&rsquo;)</li></ul><p><b>Making new marshes</b></p><ul><li>problem: old fields are often too [[38]] for marsh plants to grow</li><li>one solution: a site in the east of England used earth from the construction of a new [[39]]</li><li>new marshes have fewer plant species, so engineers now dig [[40]] to take water away</li></ul>'
   }],
-  answers: {31:['tide','tides','sea'],32:['salt','salinity'],33:['sediment','mud'],34:['forests','forest','rainforests'],35:['waves'],36:['fish'],37:['drainage'],38:['squeeze'],39:['walls'],40:['drones']},
+  answers: {31:['sheltered'],32:['leaves','leaf'],33:['glass'],34:['oxygen'],35:['soil'],36:['sheep'],37:['squeeze'],38:['low'],39:['railway','tunnel'],40:['creeks','creek']},
+  explain: {
+    31: 'The lecturer says they form on “low, sheltered coasts”, where the water is calm.',
+    32: 'Cordgrass takes in salt water through its roots, but it gets rid of the salt through its leaves.',
+    33: 'People burned samphire because the ash was needed for making glass. Restaurants are where you find it today.',
+    34: 'The mud is full of water, so there is almost no oxygen in it, and dead plants decay very slowly.',
+    35: 'Many plants were flattened or broken, but the soil under them hardly moved.',
+    36: 'Cattle are mentioned for other places. In parts of Wales it is sheep that feed on the marsh.',
+    37: 'The marsh has no room to move because of a wall or road behind it. Scientists call this coastal squeeze.',
+    38: 'Without new mud, the dry ground sinks, so the field ends up too low and plants cannot grow.',
+    39: 'Three million tonnes of earth came from tunnels for a new railway under London. “Tunnel” is accepted too, because the earth came out of the tunnels.',
+    40: 'New marshes do not drain well, so engineers dig creeks before they let the sea in.'
+  },
   script: [
-    ['M','Today we\u2019re looking at salt marshes, which are some of the most productive habitats on Earth, and also some of the least appreciated.'],
-    ['M','A salt marsh is an area of coastal land that is covered by the tide, usually twice a day. This means the plants there face a challenge most plants could never survive: high levels of salt. Species such as cordgrass have special glands that push salt back out through their leaves.'],
-    ['M','These grasses do something else that is important. As the tide comes in, it carries mud and fine particles. The grass slows the water down, so this sediment drops and is trapped among the stems. Over many years, this slowly raises the height of the marsh.'],
-    ['M','Why should we care? First, carbon. Salt marshes lock carbon into their soils very efficiently, up to four times faster than tropical forests, which surprises many people. Second, they are natural sea defences. A wide marsh reduces the energy of waves before they reach the coast, which means sea walls behind them can be smaller and cheaper. Third, they are nurseries. Young fish shelter in the marsh channels, safe from larger predators, before moving out to sea.'],
-    ['M','Unfortunately, we have lost a great deal of this habitat. Historically, the biggest cause was drainage, to create new farmland. Today, the main threat is rising sea levels. Normally a marsh would move inland as the sea rises, but where there are roads or buildings behind it, it is trapped and gradually disappears. Scientists call this coastal squeeze.'],
-    ['M','The good news is that marshes can be restored. The most common method is called managed realignment. Engineers deliberately remove old sea walls and let the sea flood low-lying fields, and a new marsh forms within a few years. To check how the new marsh is developing, researchers now use drones, which can photograph a whole site in an afternoon.']
+    ['M','Good afternoon. In these lectures we’ve been looking at the places where land and sea meet, and today I’d like to talk about one that most people walk straight past. Salt marshes aren’t as dramatic as cliffs or coral reefs. Many visitors see nothing but mud and grass. But I hope to persuade you that they’re among the most valuable places on the coast.'],
+    ['M','Let’s begin with where you find them. Salt marshes develop on low, sheltered coasts, for example at the mouths of rivers, where the water is calm enough for mud to sink to the bottom and stay there. They’re mainly a feature of the cooler parts of the world. If you go to the tropics, the same kind of shore is usually covered by mangrove trees instead.'],
+    ['M','It’s not an easy place to live. The lowest part of a marsh is covered by the sea twice a day, and very few plants can survive so much salt. The ones that do have had to find their own solutions.'],
+    ['M','Take cordgrass, for example. It takes in salt water through its roots, but then it gets rid of the salt through its leaves. On a dry day, you can actually see the white crystals.'],
+    ['M','Another plant, marsh samphire, has thick green stems, and it stores water in them, which makes the salt weaker.'],
+    ['M','These days you’re most likely to meet samphire on a plate in an expensive restaurant. But for hundreds of years, people collected it for a completely different reason. They burned it, because the ash contained a substance that was needed for making glass.'],
+    ['M','So why should we care about these places? Well, the first reason is carbon. Like all plants, marsh plants take carbon out of the air as they grow.'],
+    ['M','In a forest, when leaves fall, most of that carbon soon returns to the air, because the leaves rot. In a marsh, the mud is full of water, so there’s almost no oxygen in it, and dead plants decay extremely slowly. The carbon stays in the ground, sometimes for thousands of years.'],
+    ['M','The second reason is protection from storms. It was always believed that marshes make waves smaller, but nobody knew if this was true in really bad weather. So in Germany, researchers dug up blocks of real marsh and rebuilt them inside a water tank three hundred metres long. Then they sent storm waves down it.'],
+    ['M','The waves became clearly smaller after only forty metres of marsh. Many of the plants were flattened, or even broken, but the soil underneath them hardly moved.'],
+    ['M','Thirdly, marshes are useful to farmers. In some places, you’ll see cattle on them in the summer. But in parts of Wales, it’s sheep that feed on the marsh, and the meat is sold at a higher price, because people say that the salty plants give it a special flavour.'],
+    ['M','In spite of all this, many marshes have disappeared. In the past, the main reason was agriculture. People built walls to keep the sea out, and turned the marsh behind them into fields.'],
+    ['M','Today, the problem is a different one. As the level of the sea rises, a marsh would naturally move inland. But if there’s a wall or a road behind it, it can’t. It’s caught between the two, and it gets narrower every year. Scientists have a name for this. They call it coastal squeeze.'],
+    ['M','The good news is that we can make new marshes. The basic idea is simple. You make a gap in the old sea wall, and you let the water back in. But it doesn’t always work, and there are two main difficulties.'],
+    ['M','The first is height. When a field has been cut off from the sea for a century or more, it doesn’t get any new mud, and as the ground dries out, it sinks. So when the sea returns, the field is simply too low. It’s under water for most of the day, and nothing can grow.'],
+    ['M','One project on the east coast of England found a clever answer to this. At the time, tunnels were being dug under London for a new railway, and the builders needed somewhere to put all the earth. So three million tonnes of it was taken down the river by ship and used to raise the level of the land before the sea was let in.'],
+    ['M','The second difficulty is that new marshes usually have fewer kinds of plant than old ones, even after several decades. The reason seems to be that they don’t drain properly.'],
+    ['M','If you look at an old marsh from the air, you’ll see hundreds of little creeks, like the branches of a tree, which carry the water away when the tide goes out. In a new marsh, there are hardly any. So before they open the wall, engineers now dig creeks themselves. Next week, we’ll look at a very different kind of coast, sand dunes.']
   ]
 }
 ]},
@@ -129,137 +254,218 @@ readingA: { passages: [
 {
   title: 'Reading Passage 1',
   heading: 'Bees on the rooftops',
-  text: '<p>Twenty years ago, a beehive on a city rooftop would have been seen as an eccentric hobby. Today, hives sit on top of office blocks, hotels and even opera houses in cities from London to Tokyo. Urban beekeeping has grown so quickly that in some districts there are now more hives per square kilometre than in the surrounding countryside.</p><p>Part of the attraction is that cities can be surprisingly good places for bees. Gardens, parks, street trees and window boxes provide a wide variety of flowers, and they bloom over a longer season than many farm crops. Urban areas also tend to be a few degrees warmer than rural ones, which allows colonies to remain active later in the year. Perhaps most importantly, city plants are rarely sprayed with the pesticides that are widely used in agriculture.</p><p>Honey from city hives has gained a reputation for quality. Because bees collect nectar from hundreds of different plant species, urban honey often has a complex flavour that changes from month to month. Tests carried out in Paris found no harmful levels of pollution in honey from city hives, as bees appear to filter out many contaminants before the nectar is stored.</p><p>However, some scientists have begun to question whether the boom is good for wildlife. The honeybee is just one of more than 250 bee species found in Britain, and most of the others are solitary bees that do not live in hives or produce honey. A study in London concluded that the number of honeybee colonies in the city had grown faster than the supply of flowers. Where there are too many hives, honeybees may take nectar and pollen that wild bees need, and diseases can spread more easily between colonies.</p><p>For this reason, several cities now advise people who want to help bees to plant flowers rather than install hives. In Zurich, the authorities have published maps showing where hive numbers are already high. Some experienced beekeepers also argue that a hive should not be treated as a decoration: a colony needs regular inspections, and a neglected hive can produce swarms that alarm the public.</p><p>Supporters of urban beekeeping accept these concerns but point to its educational value. Schools that keep bees report that pupils become more interested in nature, and companies say hives on their roofs encourage staff to think about the environment. The challenge, they say, is not to stop urban beekeeping but to make sure it grows no faster than the flowers it depends on.</p>',
+  text: '<p>In the 1980s, a member of staff at the Paris opera house bought a beehive, which he planned to keep at his house in the countryside. He needed somewhere to put it for a short time, so he carried it up to the roof of the theatre. When he went back to check on the bees, he was surprised to find that they had already filled the hive with honey. The insects never left, and honey from the opera house roof was soon being sold to visitors.</p><p>What was then an unusual experiment has since become a worldwide trend. New York, which had banned beekeeping, made it legal in 2010. In Tokyo, hives were placed on top of an office building in the Ginza shopping district in 2006, and local cake shops now use the honey that is produced there. Several German airports keep colonies of bees not far from their runways. The honey is a welcome extra, but the real purpose is scientific: by testing it in a laboratory, the airports can find out how clean the surrounding air is.</p><p>It may seem odd that an insect we connect with fields and orchards should do so well among concrete and traffic. In fact, cities offer bees several advantages. Large farms often grow a single crop, which provides an enormous amount of food for two or three weeks and then almost nothing. Parks, gardens, balconies and street trees, by contrast, contain a mixture of plants that flower one after another from early spring until late autumn. Cities are also usually a few degrees warmer than the land around them, so bees can start work earlier in the year. And although city gardeners do use chemicals to kill insects, they generally use far fewer of them than commercial farmers do.</p><p>Many people wonder whether honey made beside busy roads is safe to eat. Researchers in Canada who analysed honey from hives in and around Vancouver did find slightly more lead and other metals in samples from the city centre than in those from the suburbs. However, the amounts were extremely small, and well below the level that would cause concern. As for the taste, beekeepers often claim that urban honey is more interesting than the kind made from a single crop, because the bees have visited so many different plants.</p><p>In recent years, however, scientists have begun to ask whether cities can have too much of a good thing. The honeybee is only one of roughly 270 species of bee found in Britain. Most of the others are solitary: each female builds a small nest of her own, often below the surface of the earth or inside a hollow stem, and no honey is made. Unlike honeybees, which are looked after by people, these wild species receive very little attention. And while honeybees can fly several kilometres to find food, many small wild bees travel no more than a few hundred metres. If the flowers close to their nests have already been emptied, they have nowhere else to go.</p><p>The evidence suggests that this is a real risk. A study of fourteen Swiss cities found that the number of hives rose sharply between 2012 and 2018, although the area of green space did not grow to match. In Paris, researchers noticed that wild insects visited flowers less often in places where there were many hives nearby. There is also the question of health. Honeybees live close together in very large numbers, and viruses can be passed to wild bumblebees when different species feed on the same flower.</p><p>For these reasons, many conservationists now say that installing a hive is the wrong way to help bees in general. Honeybees are farm animals, they point out, and keeping them in order to save bees is rather like keeping chickens in order to save wild birds. Their advice is to plant flowers instead, particularly native ones, and to leave a patch of bare soil where wild bees can dig. They also ask gardeners not to cut back dead plants until the spring, since some insects spend the winter inside the stems.</p><p>Beekeepers themselves are often worried by the fashion for rooftop hives. Experienced members of local associations complain that some companies order them as a kind of decoration, to show that they care about the environment, and then lose interest. In spring and summer, a colony needs to be checked about once a week. If this is not done, it may become overcrowded, and thousands of bees will then leave together in a swarm, which can alarm people in the street below. Responsible beekeepers take a training course before they buy any bees at all, and they find out how many hives there are already in the area. Where the answer is \u201ctoo many\u201d, the most useful thing they can do may be to hand out packets of seeds.</p>',
   groups: [
-    { type: 'tfng', from: 1, to: 6, instructions: 'Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.', items: [
-      {n:1,q:'Some city districts have more hives per square kilometre than nearby rural areas.'},
-      {n:2,q:'Flowers in cities bloom for a shorter period than most farm crops.'},
-      {n:3,q:'Bee colonies in cities can stay active later in the year because of higher temperatures.'},
-      {n:4,q:'Honey from city hives in Paris was found to contain dangerous levels of pollution.'},
-      {n:5,q:'Most bee species in Britain live in hives.'},
-      {n:6,q:'Urban beekeepers in London earn more from honey than rural beekeepers.'}
+    { type: 'tfng', from: 1, to: 7, instructions: 'Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.', items: [
+      {n:1,q:'The man who took the first beehive to the Paris opera house intended to leave it there permanently.'},
+      {n:2,q:'At one time, people in New York were not allowed to keep bees.'},
+      {n:3,q:'The hives in Ginza produce more honey than the hives on the Paris opera house.'},
+      {n:4,q:'The main reason for keeping bees at German airports is to make honey.'},
+      {n:5,q:'Bees can find food for a greater part of the year in cities than on large farms with one crop.'},
+      {n:6,q:'Honey from the centre of Vancouver contained more metal than honey from the edges of the city.'},
+      {n:7,q:'Shops usually charge more for urban honey than for other kinds of honey.'}
     ]},
-    { type: 'gap', from: 7, to: 13, instructions: 'Complete the notes below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
-      html: '<h4>Concerns about urban beekeeping</h4><ul><li>A London study found that colonies increased faster than the supply of [[7]].</li><li>Too many hives: honeybees may take food needed by [[8]]; [[9]] can spread between colonies.</li><li>Advice in several cities: plant flowers instead of installing [[10]].</li><li>Zurich has published [[11]] showing where hive numbers are high.</li><li>A neglected hive may produce [[12]] that frighten people.</li><li>Supporters stress the [[13]] value of keeping bees.</li></ul>' }
+    { type: 'gap', from: 8, to: 13, instructions: 'Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.',
+      html: '<h4>Urban beekeeping: problems and advice</h4><p><b>Wild bees in Britain</b></p><ul><li>the majority of species are [[8]] and do not make honey</li><li>many cannot travel far to look for food</li></ul><p><b>Effects of having too many hives</b></p><ul><li>wild insects make fewer visits to flowers</li><li>[[9]] may spread from honeybees to bumblebees</li></ul><p><b>What conservationists recommend</b></p><ul><li>grow flowers, especially those which are [[10]]</li><li>keep an area of [[11]] uncovered for nests</li><li>leave dead plants standing during the winter</li></ul><p><b>What beekeepers should do</b></p><ul><li>inspect the bees about once every [[12]] in the warmer months</li><li>prevent overcrowding, which can lead to a [[13]]</li></ul>' }
   ]
 },
 {
   title: 'Reading Passage 2',
   heading: 'Mapping the world before satellites',
-  text: '<p><b>A</b> Today almost anyone can see a detailed map of any place on Earth on a phone. It is easy to forget that, until the twentieth century, accurate maps were rare, expensive and often secret. Producing them required years of patient fieldwork, careful mathematics and, frequently, considerable personal risk.</p><p><b>B</b> The most important technique was triangulation. Surveyors measured one straight line on the ground, called a baseline, with great accuracy, often using metal chains laid end to end. From each end of the baseline they measured the angle to a distant landmark. With one known length and two angles, the other sides of the triangle could be calculated, and each new side became the base of the next triangle. In this way, a network of triangles could be extended across an entire country.</p><p><b>C</b> The Great Trigonometrical Survey of India, begun in 1802, is perhaps the most ambitious example. Over seven decades, teams carried instruments weighing half a tonne across deserts, jungles and mountains. To see over trees and hills, they built towers up to 15 metres high. One of the survey\u2019s by-products was the measurement of the world\u2019s highest peak, later named Everest, whose height was calculated to within a few metres of today\u2019s figure.</p><p><b>D</b> Accuracy depended on more than mathematics. Temperature changed the length of measuring chains, so they had to be kept in the shade and checked repeatedly. Light bends as it passes through air of different temperatures, which could distort angle measurements, so surveyors often worked at night, using bright lamps as targets. Even the curvature of the Earth had to be included in the calculations once distances became large.</p><p><b>E</b> Governments had strong reasons to pay for this work. Accurate maps allowed taxes on land to be assessed fairly, helped engineers plan roads, canals and railways, and gave armies a clear advantage. For this last reason, many national surveys were run by the military, and their maps were not sold to the public for decades.</p><p><b>F</b> In the twentieth century, aerial photography began to replace much of this ground work. Photographs taken from aircraft flying in straight lines could be overlapped and measured, a technique called photogrammetry. However, ground surveys did not disappear: every aerial map still needed a set of precisely known points on the ground to fix the photographs in the right place.</p><p><b>G</b> Satellite systems such as GPS have now made positioning almost effortless, yet the old surveys remain valuable. Historians use them to study how landscapes, coastlines and cities have changed, and some modern height measurements are still connected to stone markers placed by surveyors more than a century ago.</p>',
+  text: '<p><b>A</b> In the 1680s, French astronomers used new methods to work out the exact position of their country\u2019s coastline. The results were not welcome. Compared with the best maps then available, much of the west coast had to be moved many kilometres to the east, and France turned out to be considerably smaller than everybody had thought. King Louis XIV is said to have complained that his astronomers had cost him more land than his enemies. The story shows how little was really known. Maps of the period were often beautiful objects, but they had been put together from travellers\u2019 reports, sailors\u2019 notes and older maps, and nobody could say how wrong they were.</p><p><b>B</b> The solution was a technique called triangulation. Surveyors chose a flat piece of ground and measured a straight line across it, several kilometres long, with extreme care. This was the baseline. From each end of it, they then measured the angle to a distant point, such as a church tower. If one side and two angles of a triangle are known, simple mathematics gives the length of the other two sides, and nobody needs to walk along them. Each of these sides could then be used as the starting line for another triangle. In this way, a chain of triangles could be stretched across a whole country, although only the first line had actually been measured on the ground.</p><p><b>C</b> The first country to be covered in this manner was France, and the work became something of a family business. Four generations of the Cassini family, beginning with an astronomer who had been invited from Italy by Louis XIV, were involved in measuring the country. When royal funding came to an end in 1756, the third of them kept the project alive by persuading wealthy individuals to invest in it. His surveyors were not always welcomed by villagers, who could not understand why strangers were pointing instruments at their church. He did not live to see the map finished; it was left to his son to complete the task.</p><p><b>D</b> Even this achievement looks modest beside the Great Trigonometrical Survey of India, which began in 1802 and continued for most of the century. Its first leader, William Lambton, used an instrument for measuring angles that weighed about half a tonne and needed a team of men to carry it. When it was badly damaged while being pulled up the side of a temple, Lambton spent several weeks repairing it himself. Where the land was flat and covered with trees, his successors had to build towers of brick or stone simply in order to see from one point to the next. In the 1850s, from observations made more than 150 kilometres away, the survey calculated the height of a mountain then known only as Peak XV. The figure was within ten metres of the one accepted today for Mount Everest.</p><p><b>E</b> Such results were possible only because surveyors were almost obsessively careful. Metal expands when it is warm, so the chains used to measure baselines were kept in the shade and their temperature was constantly recorded. Later, chains were replaced by bars made from two metals, arranged so that the expansion of one cancelled out the expansion of the other. Hot air rising from the ground makes distant objects seem to shake, and for this reason many angles were measured at night, with lamps as targets. Even the landscape interfered. Instruments were made level with the help of a weight hanging on a string, and near the Himalayas the weight was pulled very slightly to one side by the gravity of the mountains themselves.</p><p><b>F</b> All this was extremely expensive, and the governments that paid for it were not motivated by scientific curiosity alone. A state that knew exactly who owned which piece of land, and how large it was, could tax it more efficiently. Engineers needed reliable maps before they could plan roads, canals and, later, railways. Above all, there was defence. Britain\u2019s national mapping agency, the Ordnance Survey, takes its name from the government department that supplied the army with guns, and it was created at the end of the eighteenth century, when the country was afraid of an invasion from France. The south coast was among the first areas to be mapped.</p><p><b>G</b> Photographs taken from aircraft, and later signals from satellites, have since made the old methods unnecessary. A walker with a mobile phone can now fix a position in seconds that would once have taken a team of surveyors several days. Yet their work has not lost all its value. Because the measurements were so accurate and were so carefully written down, they can be compared with modern ones, and scientists have used them to discover how far a cliff has retreated or how the ground has moved after an earthquake. On hilltops across Britain, meanwhile, the concrete pillars on which surveyors once placed their instruments still stand. Few of them have any official purpose now, but for walkers they mark the summit, and are an excellent place to put down a sandwich.</p>',
   groups: [
-    { type: 'headings', from: 14, to: 19, instructions: 'Reading Passage 2 has seven paragraphs, A\u2013G. Choose the correct heading for paragraphs B\u2013G from the list of headings below.',
-      list: ['i  Why states funded map-making','ii  A method built from one careful measurement','iii  The dangers faced by early surveyors','iv  Overcoming natural sources of error','v  A long project with a famous result','vi  How old work still has uses today','vii  A new view from above','viii  The high cost of modern maps'],
-      items: [{n:14,q:'Paragraph B'},{n:15,q:'Paragraph C'},{n:16,q:'Paragraph D'},{n:17,q:'Paragraph E'},{n:18,q:'Paragraph F'},{n:19,q:'Paragraph G'}] },
-    { type: 'mcq', from: 20, to: 22, instructions: 'Choose the correct letter, A, B, C or D.', items: [
-      {n:20, q:'Surveyors in India built towers in order to', o:['store heavy instruments.','see over obstacles.','measure the height of mountains.','protect their teams at night.']},
-      {n:21, q:'Why did surveyors often take measurements at night?', o:['Chains were easier to see.','Daytime heat could change the path of light.','They needed to avoid soldiers.','Lamps were cheaper than daytime assistants.']},
-      {n:22, q:'Many military maps were not sold to the public because', o:['they were too expensive to print.','they contained mistakes.','they gave an advantage in war.','the public had no interest in them.']}
-    ]},
+    { type: 'headings', from: 14, to: 20, instructions: 'Reading Passage 2 has seven paragraphs, A\u2013G. Choose the correct heading for each paragraph from the list of headings below.',
+      list: ['i  Practical reasons for paying for maps','ii  A disagreement between two map-makers','iii  Building a network from one known distance','iv  Old information that can still be useful','v  Proof that existing maps were unreliable','vi  The search for a cheaper method','vii  Dealing with errors caused by nature','viii  A national project handed down from parent to child','ix  Why early maps were kept secret','x  Overcoming physical difficulties on a huge scale'],
+      items: [{n:14,q:'Paragraph A'},{n:15,q:'Paragraph B'},{n:16,q:'Paragraph C'},{n:17,q:'Paragraph D'},{n:18,q:'Paragraph E'},{n:19,q:'Paragraph F'},{n:20,q:'Paragraph G'}] },
+    { type: 'multi', from: 21, to: 22, instructions: 'Choose TWO letters, A\u2013E.', q: 'Which TWO of the following statements does the writer make about the Great Trigonometrical Survey of India?',
+      o: ['It was the first survey to use triangulation.','An important piece of equipment was mended by the man in charge.','It was completed more quickly than people had expected.','Its surveyors climbed Peak XV in order to measure it.','It produced a figure that is close to a modern measurement.'] },
     { type: 'gap', from: 23, to: 26, instructions: 'Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.',
-      html: '<p>In the twentieth century, [[23]] taken from aircraft began to replace much of the work done on the ground. This technique is known as [[24]]. Even so, precisely known [[25]] on the ground were still needed. Today, [[26]] use the old surveys to study how places have changed over time.</p>' }
+      html: '<h4>How surveyors avoided mistakes</h4><p>Surveyors went to great lengths to make their measurements exact. Because heat changed the length of the chains they used, these were protected from the sun, and in later years surveyors used [[23]] that contained two different metals. Rising warm air was another problem, since it made objects in the distance appear to move. Many observations were therefore carried out at night, when surveyors aimed their instruments at [[24]]. In northern India, the [[25]] of the mountains had a small effect on the hanging [[26]] which was used to make sure that an instrument was level.</p>' }
   ]
 },
 {
   title: 'Reading Passage 3',
   heading: 'Is handwriting worth saving?',
-  text: '<p>In many classrooms around the world, the pencil is losing ground to the keyboard. Several education systems have reduced the time spent teaching joined-up handwriting, arguing that typing is the skill young people will actually need at work. Some commentators have gone further, suggesting that teaching handwriting is now as outdated as teaching children to use a slide rule.</p><p>Yet a growing body of research suggests that the act of forming letters by hand may have benefits that typing does not. In one widely discussed experiment, university students were asked to take notes during a lecture, either on a laptop or with pen and paper. Those using laptops wrote more words, but they tended to copy the lecturer\u2019s sentences almost exactly. Students writing by hand could not keep up, so they had to decide what was important and put it into their own words. When tested later, the handwriting group performed better on questions that required understanding rather than simple recall.</p><p>Studies of young children point in a similar direction. Brain scans of five-year-olds who had practised writing letters by hand showed more activity in areas linked to reading than in children who had practised by typing or tracing. Researchers suggest that the slight variation in each handwritten letter forces the brain to recognise what different versions of a letter have in common, which may strengthen early reading skills.</p><p>I find these results persuasive, but I think they are sometimes misused. They do not show that keyboards damage learning; they show that the way we use a tool matters. A student who types notes thoughtfully, summarising rather than copying, may well do as well as one using a pen. Nor do the studies prove that the beautiful joined-up script taught to earlier generations has any special value. Much of the benefit seems to come from producing letters by hand at all, whatever they look like.</p><p>There are also practical arguments that are rarely mentioned. Handwriting needs no battery, no software update and no internet connection, and in many countries important exams are still written on paper. A child who cannot write quickly and legibly by hand is at a real disadvantage in these settings, however good their typing may be.</p><p>The sensible conclusion, in my view, is not a battle between pen and keyboard. Children should learn to write fluently by hand in their early years, when it appears to support reading, and should then learn to type well. What schools should avoid is dropping handwriting simply because it seems old-fashioned, before the evidence is fully understood.</p>',
+  text: '<p>Few debates in education generate so much feeling from so little evidence as the one about handwriting. When Finland announced that, from 2016, its schools would no longer be obliged to teach joined-up writing, newspapers abroad reported that a nation famous for its schools was giving up the pen. It was doing nothing of the kind. Finnish children would still learn to form letters by hand; only the requirement to join them together was being dropped. The mistake is a revealing one. We tend to speak of \u201chandwriting\u201d as though it were a single thing, when it is at least three: the physical act of forming letters, the particular style in which they are formed, and the habit of composing our thoughts with a pen rather than a keyboard. An argument in favour of one is regularly presented as an argument in favour of all.</p><p>The first of these has the strongest scientific support. In one study, children of about five who could not yet read practised letters by writing them freehand, by tracing over them or by finding them on a keyboard. When they were later shown letters while their brains were being scanned, it was the freehand writing that had produced activity in the areas adults use for reading. The explanation offered by the researchers is an attractive one. A child who writes the letter \u201ca\u201d ten times produces ten slightly different and usually rather ugly versions, and must therefore work out what they all have in common; a key produces the same perfect shape every time. Untidiness, in other words, may be precisely what makes the exercise worthwhile, a conclusion that generations of teachers who insisted on neatness might find uncomfortable.</p><p>The evidence about note-taking is another matter. A much-quoted American study published in 2014 found that students who typed their lecture notes tended to record the speaker\u2019s words almost exactly, whereas those using pens, unable to keep up, had to select and rephrase; and when they were tested on ideas rather than facts, the pen users did better. The finding was reported all over the world, no doubt because it told many readers what they already wanted to hear. Far less attention was given to what happened next. When other researchers repeated the experiment, they too found that laptop users copied more, but the difference in understanding had largely vanished. This does not prove that the original study was wrong. It does mean that a professor who bans laptops from the lecture hall should have a better reason than \u201cscience says so\u201d.</p><p>What, then, of the elegant joined-up script our grandparents were taught? Here the case is weaker still. Its defenders claim that it is faster than separate letters, that it teaches discipline, and that without it the young will be unable to read old family letters. On the question of speed, research suggests that the quickest writers are those who join some letters and not others, a habit most adults develop without any instruction. As for discipline, the same claim could be made for almost any repetitive task, and nobody proposes that schoolchildren should spend their mornings ironing shirts. The point about family letters is at least an honest one, but it is an argument for a few lessons in reading the old script, not for devoting hundreds of hours to producing it.</p><p>I suspect that what is really being defended is something less easily measured. Every generation believes that the tools of its own childhood were the ones that formed the mind. In one of Plato\u2019s dialogues, Socrates tells the story of a king who objects to the invention of writing itself, on the grounds that it will weaken people\u2019s memories. The king was not altogether mistaken, since hardly anybody today can recite a long poem, but few of us would exchange our libraries for better recall. A change of tools always involves some loss. The sensible question is not whether anything is lost but whether what replaces it is worth more, and that is not a question nostalgia can settle.</p><p>None of this means that schools can safely abandon the pen. Quite apart from its role in learning to read, handwriting needs no power supply, and in many countries the examinations that decide a young person\u2019s future are still completed on paper. Pupils who write slowly must give to the letters the attention that ought to be given to the ideas, and this is a disadvantage that falls most heavily on those who receive least help at home. But the same reasoning applies to the keyboard. Many schools assume that children who have grown up with screens will pick up typing for themselves. Most of them do: badly, and with two fingers. Automatic typing, like automatic handwriting, frees the mind for thought, and it has to be taught.</p><p>A reasonable policy, then, would be an unexciting one. Teach every young child to write by hand, legibly and without effort; stop worrying about whether the letters are joined; introduce proper typing lessons a few years later; and then let older students decide for themselves which tool suits the task. This is unlikely to satisfy those who see the pen as a symbol of civilisation, or those who regard it as a relic. It has the advantage, however, of following the evidence as far as the evidence goes, and of admitting where it stops.</p>',
   groups: [
     { type: 'mcq', from: 27, to: 30, instructions: 'Choose the correct letter, A, B, C or D.', items: [
-      {n:27, q:'In the lecture experiment, students using laptops', o:['wrote fewer words than other students.','understood the lecture better.','tended to copy what the lecturer said.','were unable to keep up with the lecture.']},
-      {n:28, q:'Students who wrote by hand did better on questions that tested', o:['memory of facts.','understanding.','spelling.','speed of writing.']},
-      {n:29, q:'According to researchers, variation in handwritten letters may', o:['confuse young readers.','help children recognise letters.','slow down early reading.','make writing harder to read.']},
-      {n:30, q:'The writer mentions exams to show that', o:['paper exams will soon disappear.','typing is a more important skill.','handwriting still has practical importance.','children write too slowly.']}
+      {n:27, q:'What point does the writer make by discussing the change in Finnish schools?', o:['People often fail to separate different meanings of \u201chandwriting\u201d.','Finland was wrong to stop teaching children to write by hand.','Other countries are likely to follow the example of Finland.','The Finnish authorities explained their decision badly.']},
+      {n:28, q:'According to the second paragraph, writing letters freehand may help young children because', o:['it teaches them to take care over their work.','it takes them longer than using a keyboard.','the letters they produce are not all the same.','the activity is similar to tracing.']},
+      {n:29, q:'What does the writer suggest about the 2014 study of note-taking?', o:['Its results have been shown to be false.','It became well known partly because people liked its message.','It did not test how well students understood the lecture.','Its authors wanted laptops to be banned from lectures.']},
+      {n:30, q:'The writer mentions ironing shirts in order to', o:['suggest that practical skills are missing from schools.','explain how children can learn to be more careful.','complain about the number of dull tasks in schools.','show that one reason for teaching joined-up writing is weak.']}
     ]},
-    { type: 'tfng', yn: true, from: 31, to: 35, instructions: 'Do the following statements agree with the views of the writer in Reading Passage 3? Choose YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.', items: [
-      {n:31,q:'The research on handwriting is often interpreted incorrectly.'},
-      {n:32,q:'Using a keyboard harms students\u2019 learning.'},
-      {n:33,q:'Joined-up handwriting has special benefits that other handwriting does not.'},
-      {n:34,q:'Teachers find handwriting lessons more enjoyable than typing lessons.'},
-      {n:35,q:'Schools should not stop teaching handwriting only because it seems old-fashioned.'}
+    { type: 'tfng', yn: true, from: 31, to: 35, instructions: 'Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.', items: [
+      {n:31,q:'The people who write fastest are those who join all of their letters.'},
+      {n:32,q:'There was some truth in what the king in Plato\u2019s story said about writing.'},
+      {n:33,q:'Schools should ask children to learn poems by heart.'},
+      {n:34,q:'Slow handwriting is a particular problem for children who get little support from their families.'},
+      {n:35,q:'Children who are used to screens do not need to be taught how to type.'}
     ]},
-    { type: 'match', from: 36, to: 40, instructions: 'Complete each sentence with the correct ending, A\u2013G.',
-      box: ['A  because exams in many countries are still on paper.','B  if they summarise rather than copy.','C  before the evidence is fully understood.','D  because typing is needed at work.','E  when they practised writing letters by hand.','F  because they could not write fast enough to copy.','G  as long as they use expensive equipment.'], letters:'ABCDEFG',
+    { type: 'match', from: 36, to: 40, instructions: 'Complete each sentence with the correct ending, A\u2013G, below.',
+      box: ['A  could be dealt with in a small number of lessons.','B  may depend partly on how fast they can write by hand.','C  would lead to better results in all school subjects.','D  might not like what one study seems to show.','E  failed to confirm part of an earlier result.','F  would probably disappoint people on both sides of the debate.','G  proved that typing has a harmful effect on learning.'], letters:'ABCDEFG',
       items: [
-        {n:36,q:'Some education systems have reduced handwriting lessons'},
-        {n:37,q:'Students writing by hand had to choose what was important'},
-        {n:38,q:'Young children showed more brain activity linked to reading'},
-        {n:39,q:'Students taking notes on a laptop may still do well'},
-        {n:40,q:'The writer warns against dropping handwriting'}
+        {n:36,q:'Teachers who have always demanded tidy writing'},
+        {n:37,q:'Later experiments on taking notes in lectures'},
+        {n:38,q:'The wish to understand letters written by older relatives'},
+        {n:39,q:'In many countries, the success of young people in examinations'},
+        {n:40,q:'The policy which the writer recommends'}
       ] }
   ]
 }
 ],
-answers: {1:'TRUE',2:'FALSE',3:'TRUE',4:'FALSE',5:'FALSE',6:'NOT GIVEN',7:['flowers'],8:['wild bees'],9:['diseases','disease'],10:['hives'],11:['maps'],12:['swarms'],13:['educational'],
-14:'ii',15:'v',16:'iv',17:'i',18:'vii',19:'vi',20:'B',21:'B',22:'C',23:['photographs','photos'],24:['photogrammetry'],25:['points'],26:['historians'],
-27:'C',28:'B',29:'B',30:'C',31:'YES',32:'NO',33:'NO',34:'NOT GIVEN',35:'YES',36:'D',37:'F',38:'E',39:'B',40:'C'}
+answers: {1:'FALSE',2:'TRUE',3:'NOT GIVEN',4:'FALSE',5:'TRUE',6:'TRUE',7:'NOT GIVEN',8:['solitary'],9:['viruses','virus'],10:['native'],11:['soil'],12:['week'],13:['swarm'],
+14:'v',15:'iii',16:'viii',17:'x',18:'vii',19:'i',20:'iv',21:'B',22:'E',23:['bars'],24:['lamps'],25:['gravity'],26:['weight'],
+27:'A',28:'C',29:'B',30:'D',31:'NO',32:'YES',33:'NOT GIVEN',34:'YES',35:'NO',36:'D',37:'E',38:'A',39:'B',40:'F'},
+explain: {
+  1: 'Paragraph 1: he \u201cplanned to keep\u201d the hive \u201cat his house in the countryside\u201d and put it on the roof only \u201cfor a short time\u201d.',
+  2: 'Paragraph 2: New York \u201chad banned beekeeping\u201d and \u201cmade it legal in 2010\u201d.',
+  3: 'Paragraphs 1 and 2 describe honey from both places, but the amounts are never compared.',
+  4: 'Paragraph 2: the honey is only \u201ca welcome extra\u201d. The \u201creal purpose is scientific\u201d: to find out how clean the air is.',
+  5: 'Paragraph 3: one crop gives food \u201cfor two or three weeks\u201d, but city plants flower \u201cfrom early spring until late autumn\u201d.',
+  6: 'Paragraph 4: there was \u201cslightly more lead and other metals\u201d in samples from the city centre than from the suburbs. It was still safe, but the statement is only about the amount.',
+  7: 'Paragraph 4 talks about the safety and taste of urban honey. The price in shops is not mentioned.',
+  8: 'Paragraph 5: \u201cMost of the others are solitary\u201d and \u201cno honey is made\u201d.',
+  9: 'Paragraph 6: \u201cviruses can be passed to wild bumblebees\u201d when they use the same flower.',
+  10: 'Paragraph 7: they advise people to plant flowers, \u201cparticularly native ones\u201d.',
+  11: 'Paragraph 7: leave \u201ca patch of bare soil where wild bees can dig\u201d. Bare means uncovered.',
+  12: 'Paragraph 8: in spring and summer a colony \u201cneeds to be checked about once a week\u201d.',
+  13: 'Paragraph 8: an overcrowded colony may \u201cleave together in a swarm\u201d.',
+  14: 'Paragraph A shows that France was smaller than maps said, and that \u201cnobody could say how wrong they were\u201d.',
+  15: 'Paragraph B explains how one measured line, the baseline, gave many triangles: \u201conly the first line had actually been measured\u201d.',
+  16: 'Paragraph C: \u201cFour generations of the Cassini family\u201d worked on the map of France, and a son finished it.',
+  17: 'Paragraph D is about a half-tonne instrument, flat land covered with trees, and the towers built to see over them.',
+  18: 'Paragraph E is about heat, moving air and the pull of mountains, and how surveyors avoided mistakes caused by them.',
+  19: 'Paragraph F gives the reasons why governments paid: tax, roads and canals, and defence. Secret maps are not mentioned.',
+  20: 'Paragraph G: \u201ctheir work has not lost all its value\u201d, because old measurements \u201ccan be compared with modern ones\u201d.',
+  21: 'Paragraph D: Lambton, the \u201cfirst leader\u201d, spent several weeks repairing the damaged instrument \u201chimself\u201d. Triangulation had already been used in France, so A is wrong.',
+  22: 'Paragraph D: the height was \u201cwithin ten metres of the one accepted today\u201d. The mountain was observed from more than 150 kilometres away, so nobody climbed it.',
+  23: 'Paragraph E: chains \u201cwere replaced by bars made from two metals\u201d.',
+  24: 'Paragraph E: many angles were measured at night, \u201cwith lamps as targets\u201d.',
+  25: 'Paragraph E: the weight was pulled to one side \u201cby the gravity of the mountains themselves\u201d.',
+  26: 'Paragraph E: instruments were made level with \u201ca weight hanging on a string\u201d.',
+  27: 'Paragraph 1: the mistake is \u201crevealing\u201d because we speak of handwriting \u201cas though it were a single thing\u201d. The writer says Finland did not stop teaching writing by hand, so B is wrong.',
+  28: 'Paragraph 2: the child makes \u201cten slightly different\u201d versions and must work out \u201cwhat they all have in common\u201d. Being neat is not the reason.',
+  29: 'Paragraph 3: it was reported everywhere because \u201cit told many readers what they already wanted to hear\u201d. A is wrong: later work \u201cdoes not prove that the original study was wrong\u201d.',
+  30: 'Paragraph 4: any repetitive task could teach discipline, even ironing, so this is not a good reason for teaching joined-up writing.',
+  31: 'Paragraph 4: the quickest writers \u201cjoin some letters and not others\u201d.',
+  32: 'Paragraph 5: the king was \u201cnot altogether mistaken\u201d, because few people today can recite a long poem.',
+  33: 'Paragraph 5 says few people can recite a long poem today, but the writer does not say if schools should teach this.',
+  34: 'Paragraph 6: the disadvantage \u201cfalls most heavily on those who receive least help at home\u201d.',
+  35: 'Paragraph 6: children who teach themselves type \u201cbadly, and with two fingers\u201d, and typing \u201chas to be taught\u201d.',
+  36: 'Paragraph 2: teachers \u201cwho insisted on neatness might find\u201d this conclusion \u201cuncomfortable\u201d.',
+  37: 'Paragraph 3: when the experiment was repeated, \u201cthe difference in understanding had largely vanished\u201d. This did not prove that typing is harmful.',
+  38: 'Paragraph 4: this is \u201can argument for a few lessons in reading the old script\u201d.',
+  39: 'Paragraph 6: important exams are \u201cstill completed on paper\u201d, and pupils who write slowly have a disadvantage.',
+  40: 'Paragraph 7: the policy is \u201cunlikely to satisfy\u201d those who love the pen or those who think it is out of date.'
+}
 },
 
 /* ============================ READING: GENERAL TRAINING ============================ */
 readingG: { passages: [
 {
   title: 'Section 1',
-  heading: 'Gyms in Eastbridge &amp; Library update',
-  text: '<h4>Five gyms in Eastbridge</h4><p><b>A  Powerhouse Fitness</b> Open 24 hours, 7 days a week. Large weights area. Members can bring one guest free each month. No classes. Monthly fee \u00a335.</p><p><b>B  Riverside Leisure Club</b> Indoor pool, sauna and tennis courts. Family membership available. Free car park for members. Opens 6 a.m. to 10 p.m. Monthly fee \u00a352.</p><p><b>C  Studio Move</b> Small classes only: yoga, pilates and dance. Beginners welcome, and your first class is free. Pay per class (\u00a38) or \u00a340 a month for unlimited classes.</p><p><b>D  Eastbridge Council Sports Centre</b> Gym, swimming pool and sports hall. Reduced prices for students and people over 60. Children\u2019s swimming lessons on Saturday mornings. Monthly fee \u00a324.</p><p><b>E  CoreBox</b> Boxing-based fitness. Every member gets a personal training plan and a progress check every month. Showers but no lockers. Monthly fee \u00a345.</p><h4>Eastbridge Library: changes from 1 April</h4><p>The library will open at 9 a.m. instead of 10 a.m. from Monday to Friday. Saturday hours stay the same. Members can now borrow up to 15 items at a time, up from 10. Fines for late returns on children\u2019s books have been removed, but fines still apply to adult books. The computer room will close for two weeks in April while new equipment is installed. During this time, laptops can be borrowed for use inside the library. The caf\u00e9 is moving to the ground floor and will now be run by a local charity.</p>',
+  heading: 'Keeping fit in Eastbridge &amp; Library changes',
+  text: '<h4>Five places to keep fit in Eastbridge</h4><p><b>A  The Engine Shed</b><br>This old railway building is now the largest gym in the area, and it never closes: members use a code to let themselves in at any time of the day or night. There are staff in the building only between 9 a.m. and 6 p.m., so it is most suitable for people who already know what they are doing. On Sundays, members may bring one friend at no extra charge. There are no classes. \u00a335 a month, with no contract.</p><p><b>B  Riverside Leisure Club</b><br>Indoor pool, sauna, tennis courts and a caf\u00e9 with a view of the river. A family membership covers two adults and up to three children. Members can use the car park without paying, but it fills up quickly after 5 p.m. \u00a352 a month for one adult. The shortest membership you can buy is twelve months.</p><p><b>C  Stretch Studio</b><br>Yoga, pilates and dance for groups of no more than ten. Beginners are welcome, and there is no charge for your first class. After that, pay \u00a38 each time, or \u00a340 a month for as many classes as you want. Mats are provided, but bring your own water. Please book on the website, as it is not possible to pay at the door.</p><p><b>D  Eastbridge Sports Centre</b><br>Run by the town council, with a gym, a pool and a large sports hall. \u00a324 a month, or \u00a316 for students and anyone over 60. The changing rooms are being rebuilt, so there will be no showers until the end of September. On Saturday mornings the pool is used only for children\u2019s swimming lessons.</p><p><b>E  Ringside</b><br>Fitness training based on boxing, but nobody gets hit! A coach writes a programme for every new member, and meets them once a month to talk about how it is going. There are showers, but there is nowhere to lock up phones and wallets, so it is better to leave them at home. \u00a345 a month. Closed on Sundays.</p><h4>Eastbridge Library: what is changing from 1 April</h4><p><b>Opening hours</b><br>From Monday to Friday we will open at 9 a.m., an hour earlier than now, and close at 6 p.m. as usual. Saturday hours will still be 10 a.m. to 4 p.m. Last autumn we asked library users if they would like us to open on Sundays too. Many of you said yes, but we do not have enough staff to do this at present.</p><p><b>Borrowing</b><br>You will be able to take out fifteen items at a time instead of ten. The loan period will still be three weeks, and you can renew items online or by phone, unless another reader has asked for them. There will no longer be a charge for children\u2019s books that come back late. For adult books, you will still pay 20p a day, up to a maximum of \u00a35 for each book.</p><p><b>Computer room</b><br>The room will be closed from 8 to 22 April while new computers are put in. During this time, you can borrow a laptop from the front desk if you show your library card. Please note that laptops must not be taken out of the building. You will still be able to print documents at the machine near the front desk.</p><p><b>Caf\u00e9</b><br>The caf\u00e9 is moving from the second floor to the ground floor, next to the main entrance. It will be run by a local charity which trains young people for jobs in hotels and restaurants.</p><p><b>Home delivery</b><br>Our volunteers can now bring books, magazines and music to readers who find it hard to leave home. This service is free. We are also looking for more volunteers who have a car and can give us two hours a month. Please speak to any member of staff if you are interested.</p>',
   groups: [
-    { type: 'match', from: 1, to: 7, instructions: 'Look at the five gyms, A\u2013E. For which gym are the following statements true? You may use any letter more than once.', box: ['A  Powerhouse Fitness','B  Riverside Leisure Club','C  Studio Move','D  Eastbridge Council Sports Centre','E  CoreBox'], letters:'ABCDE',
-      items: [{n:1,q:'You can try a session without paying.'},{n:2,q:'It is the cheapest monthly option.'},{n:3,q:'Members can park for free.'},{n:4,q:'You can go there in the middle of the night.'},{n:5,q:'Members get a plan made for them.'},{n:6,q:'There are discounts for older people.'},{n:7,q:'You can bring a friend without paying extra.'}] },
-    { type: 'tfng', from: 8, to: 14, instructions: 'Do the following statements agree with the information about the library? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      {n:8,q:'The library will open earlier on weekdays.'},
-      {n:9,q:'The library will open longer on Saturdays.'},
-      {n:10,q:'Members will be able to borrow more items than before.'},
-      {n:11,q:'There will be no fines for any late books.'},
-      {n:12,q:'The computer room will be closed for a fortnight.'},
-      {n:13,q:'Laptops can be taken home while the computer room is closed.'},
-      {n:14,q:'The caf\u00e9 prices will go down.'}
+    { type: 'match', from: 1, to: 7, instructions: 'Look at the five advertisements, A\u2013E. For which place are the following statements true? Write the correct letter, A\u2013E, next to questions 1\u20137. You may use any letter more than once.', box: ['A  The Engine Shed','B  Riverside Leisure Club','C  Stretch Studio','D  Eastbridge Sports Centre','E  Ringside'], letters:'ABCDE',
+      items: [{n:1,q:'Every new customer can have one session for nothing.'},{n:2,q:'At the moment, people cannot wash here after exercising.'},{n:3,q:'It is possible to exercise here when no employees are present.'},{n:4,q:'Someone will regularly discuss your progress with you.'},{n:5,q:'You cannot join for just a few months.'},{n:6,q:'Some people pay less because of their age.'},{n:7,q:'Visitors are advised not to bring valuable things with them.'}] },
+    { type: 'tfng', from: 8, to: 14, instructions: 'Do the following statements agree with the information given in the notice about Eastbridge Library? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.', items: [
+      {n:8,q:'The library will close at a different time on weekdays.'},
+      {n:9,q:'Many library users were in favour of Sunday opening.'},
+      {n:10,q:'You may be unable to keep an item for longer if another person wants it.'},
+      {n:11,q:'The daily charge for adult books that are returned late is going up.'},
+      {n:12,q:'Readers can use the library\u2019s laptops at home while the computer room is closed.'},
+      {n:13,q:'Food in the new caf\u00e9 will be cheaper than it was in the old one.'},
+      {n:14,q:'Volunteers who deliver books will receive money for petrol.'}
     ]}
   ]
 },
 {
   title: 'Section 2',
-  heading: 'Starting work at Harbourline Logistics',
-  text: '<h4>Your first week</h4><p>On your first morning, please report to reception at 8.30 a.m. and ask for the HR team. You will receive your ID card, which you must wear at all times on site. If you lose it, report this to security immediately; a replacement costs \u00a310.</p><p>Your first two days are spent in induction training, which covers company policies, the IT system and health and safety. You will then be introduced to your team leader, who will act as your mentor for your first three months. At the end of this period, you will have a probation review.</p><p>Working hours are 8.30 a.m. to 5 p.m., with a one-hour lunch break. Staff may start work up to one hour earlier or later by agreement with their team leader. Overtime must be approved in advance and is paid at one and a half times the normal hourly rate.</p><p>Holiday requests should be made through the staff app at least four weeks in advance. During December, when the warehouse is busiest, holiday is only allowed in exceptional circumstances.</p><h4>Manual handling: keeping yourself safe</h4><p>Many injuries at work happen when people lift or carry loads. Before lifting, check the weight of the item, which is usually printed on the box. If a load is over 20 kilograms, ask a colleague to help or use a trolley. Plan your route and remove anything you could trip over.</p><p>When lifting, stand with your feet apart and bend your knees, not your back. Keep the load close to your waist and avoid twisting your body; turn by moving your feet instead. If you feel any pain, stop and report it to your supervisor, even if it seems minor. All injuries, however small, must be recorded in the accident book kept in the staff room.</p>',
+  heading: 'Working at Harbourline Deliveries',
+  text: '<h4>A guide for new staff</h4><p><b>Before you start</b><br>You will receive an email with a link to our staff website. Please use it to give us your bank details at least a week before your first day. If we do not have them by then, your first month\u2019s pay may be late. We also need to know your shoe size, as the company supplies everyone in the warehouse with safety boots.</p><p><b>Your first day</b><br>Come to the main gate at 8.30 a.m. A security officer will check your name and give you a temporary badge. Your photograph will be taken during the morning, and your permanent ID card will be ready before you go home. After that, wear the card whenever you are at work. If you cannot find it, tell the security office at once, even if you think you have only left it at home. The first new card is free, but after that each one costs \u00a310.</p><p><b>Training</b><br>You will spend the first two days in the classroom, learning about company rules, the computer system and what to do in an emergency. From the third day you will work beside an experienced colleague, who will show you how each job is done and will be happy to answer everyday questions. Questions about your wages, however, should go to the payroll team. After twelve weeks, you will meet your team leader to talk about your progress.</p><p><b>Hours and holidays</b><br>The normal working day is from 8.30 a.m. to 5 p.m., with an hour for lunch. You may start up to an hour earlier or later if your team leader agrees. Extra hours are paid at one and a half times the usual rate, but only if they have been approved in advance. Ask for holiday at least four weeks ahead. Please do this on the staff website, as requests sent by email will not be accepted. December is our busiest month, so holiday is not normally allowed then.</p><h4>Lifting and carrying: how to protect your back</h4><p>Back pain is the most common reason for our warehouse staff to miss work. Most of these injuries can be avoided if you follow the advice below.</p><p><b>Think before you lift</b><br>The weight of every box is printed on its label. If it is more than 20 kilograms, never try to move it alone: use a trolley, or ask someone to help. Some boxes are heavier on one side, so push the box gently first to find out, and keep the heavier side next to your body. Make sure that doors are open and that there is nothing on the floor that you could fall over.</p><p><b>Lifting</b><br>Stand close to the box with your feet apart. Bend your knees and keep your back as straight as you can. Take hold of the box with your whole hand, not just your fingers, as it is much less likely to slip. There are gloves with a rubber surface beside the loading doors, and these will improve your grip. Lift slowly and smoothly. Sudden movements often cause injuries, even when the box is light.</p><p><b>Carrying</b><br>Hold the box level with your waist and close to your body. If you need to change direction, do not twist your back; move your feet instead. You should always be able to see over the top of the box. If you cannot, make two journeys.</p><p><b>Putting it down</b><br>Bend your knees again as you lower the box. If you are putting it on a shelf, rest it on the edge first and then slide it back. Do not lean forward while you are still holding the full weight.</p><p><b>If you hurt yourself</b><br>Stop at once, and do not wait to see if the pain goes away. Tell your supervisor, who will write down what happened in the accident book. This has to be done for every injury, however small it seems. You may be given lighter work for a few days. If you are still in pain after a week, the company will pay for you to see a physiotherapist.</p>',
   groups: [
-    { type: 'gap', from: 15, to: 21, instructions: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the text for each answer.',
-      html: '<ol class="pe-ol" start="15"><li>On the first day, new staff should go to [[15]] at 8.30 a.m.</li><li>A lost ID card must be reported to [[16]].</li><li>Induction training lasts for [[17]].</li><li>A team leader acts as a [[18]] for the first three months.</li><li>After three months there is a [[19]].</li><li>Overtime is paid at [[20]] times the normal hourly rate.</li><li>Holiday must be requested through the [[21]].</li></ol>' },
-    { type: 'gap', from: 22, to: 27, instructions: 'Complete the notes below. Choose ONE WORD ONLY from the text for each answer.',
-      html: '<h4>Safe lifting</h4><ul><li>Before lifting: check the [[22]] of the item</li><li>Loads over 20 kg: get help or use a [[23]]</li><li>Bend your [[24]], not your back</li><li>Keep the load close to your [[25]]</li><li>Avoid [[26]] your body</li><li>Record all injuries in the accident [[27]]</li></ul>' }
+    { type: 'gap', from: 15, to: 20, instructions: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the text for each answer.',
+      html: '<ol class="pe-ol" start="15"><li>New employees who do not send their [[15]] in time may be paid late.</li><li>The company gives warehouse staff [[16]] to wear.</li><li>When they arrive on the first day, new employees receive a [[17]].</li><li>Staff who lose their ID card must inform the [[18]] immediately.</li><li>The [[19]] can answer questions about pay.</li><li>Staff must use the [[20]] when they want to ask for holiday.</li></ol>' },
+    { type: 'gap', from: 21, to: 27, instructions: 'Complete the notes below. Choose ONE WORD ONLY from the text for each answer.',
+      html: '<h4>Moving boxes safely</h4><p><b>Before lifting</b></p><ul><li>read the [[21]] to find out how heavy the box is</li><li>over 20 kg: find another person to help, or use a [[22]]</li></ul><p><b>Lifting</b></p><ul><li>wear special [[23]] to hold the box more firmly</li><li>do not move suddenly</li></ul><p><b>Carrying</b></p><ul><li>keep the box at the same height as your [[24]]</li><li>use your [[25]] to turn, not your back</li></ul><p><b>Putting the box on a shelf</b></p><ul><li>rest it on the [[26]] of the shelf before pushing it back</li></ul><p><b>After an injury</b></p><ul><li>the supervisor makes a note of the accident</li><li>if the pain lasts for more than a week, the company pays for a visit to a [[27]]</li></ul>' }
   ]
 },
 {
   title: 'Section 3',
   heading: 'The last lighthouse keepers',
-  text: '<p><b>A</b> For more than two centuries, lighthouses around the coasts of Britain were looked after by keepers who lived beside, or inside, the towers they served. Their main duty was simple to describe but exhausting to carry out: the light had to shine every night, from sunset to sunrise, without fail. A single failure could cost a ship and everyone on board.</p><p><b>B</b> Keepers usually worked in teams of three, taking turns to watch the light through the night. Before electricity, lamps burned oil, and the wick had to be trimmed every few hours to keep the flame bright, which is why keepers were sometimes called \u201cwickies\u201d. The large glass lenses also had to be cleaned every day, because salt and soot quickly reduced the strength of the beam.</p><p><b>C</b> Life on offshore lighthouses, built on rocks far from land, was especially demanding. Keepers spent up to two months at a time on the rock, and bad weather could delay the boat that brought them home by several weeks. Food was stored in tins, and fresh water was collected from rain. Many keepers filled their spare hours with hobbies such as model-making, reading or learning languages by post.</p><p><b>D</b> On shore stations, keepers often lived with their families. Children grew up in cottages beside the tower, sometimes walking several miles to the nearest school. Wives frequently shared the work without being paid for it, and there are records of women who kept the light burning for weeks when their husbands were ill.</p><p><b>E</b> From the 1960s onwards, automation gradually replaced the keepers. Electric lamps, automatic bulb changers and remote monitoring meant that a light could be controlled from an office many miles away. The last keepers left the North Foreland lighthouse in Kent in 1998, ending a way of life that had lasted for generations.</p><p><b>F</b> Many former keepers have mixed feelings about the change. They accept that automation is cheaper and reliable, but some argue that a person on the spot could notice things a machine cannot, such as a small boat in trouble. Several lighthouses are now museums or holiday homes, and former keepers are often invited to share their memories with visitors.</p>',
+  text: '<p><b>A</b> For most of the history of lighthouses, the light was only as reliable as the people who looked after it. Around the coasts of Britain, hundreds of keepers once lived beside, or inside, the towers in their care. Their duty was easy to describe: the lamp had to be lit at sunset and had to go on shining until sunrise. No excuse was accepted for letting it go out, because a ship that could not see the light might be on the rocks within minutes. A keeper who was found asleep on duty could expect to lose his job.</p><p><b>B</b> Keeping the lamp alight meant a surprising amount of ordinary hard work. Before electricity arrived, most lamps burned oil, and somebody had to trim them every few hours to keep the flame bright. The great glass lenses, made up of hundreds of separate pieces, were polished every day, since salt and smoke soon made them dull. In many towers the lens turned round slowly, so that sailors saw a flash instead of a steady light. The machinery that turned it was driven by a heavy weight on a long chain, rather like the weight in a grandfather clock, and it had to be wound up again by hand several times a night. When there was fog, there was also a horn to sound.</p><p><b>C</b> The hardest places to work were the towers built on rocks far out at sea. Three men shared a few small round rooms, one above the other, with curved beds that had been made to fit the walls. They usually spent two months on the rock, followed by one month at home. In rough seas, however, the boat that was supposed to collect them could not come close, and some waited weeks longer than planned. In these conditions, getting on with the others mattered as much as any technical skill. One man\u2019s habit of whistling all day could be harder for the others to bear than a storm. In their free time, keepers read, knitted, studied by post or built model ships inside bottles.</p><p><b>D</b> Life at the stations on the mainland was gentler. There, keepers had cottages with gardens, and their wives and children lived with them. Some grew their own vegetables and kept a few chickens. Even so, few families could feel settled, because keepers were moved to a different lighthouse every few years and the children had to keep changing schools. Wives often helped to clean the buildings and took turns at watching the light, and most of them received nothing for it. Yet many people who grew up at lighthouses remember a happy childhood, with a whole beach as their playground.</p><p><b>E</b> The technology that would one day replace the keepers appeared earlier than most people imagine. In the first years of the twentieth century, a Swedish engineer called Gustaf Dal\u00e9n invented a valve that reacted to sunlight. It turned a gas lamp off in the morning and on again when it grew dark, so that small lights in lonely places could work for months without a visit. The invention helped him to win the Nobel Prize in Physics in 1912. Large lighthouses needed people for much longer. Later in the century, however, electric lamps, machines that could change a broken bulb, and radio links made it possible to control even these from an office on land. Most of Britain\u2019s lighthouses were converted in the 1980s and 1990s. When the keepers left North Foreland, in Kent, in 1998, their profession had almost come to an end.</p><p><b>F</b> Few people would argue that this was the wrong decision. Modern lights rarely fail, and if they do, a second lamp comes on by itself. It also saved a good deal of money, as it is expensive to keep three men, with all their food and fuel, on a rock in the sea. Even so, former keepers often point out that they did more than look after a lamp. They sent in weather reports, and they noticed when a small boat was in difficulty and called for help. No machine that simply switches a lamp on and off can do that. Some also feel sorry for the buildings, because a tower with nobody living in it soon becomes damp.</p><p><b>G</b> Now that ships find their position by satellite, it is sometimes asked whether lighthouses are needed at all. Most sailors would say that they are. Electronic equipment can break down, especially on a small boat, and it is comforting to be able to look up and check that a light is exactly where it ought to be. Meanwhile, the empty cottages have found new uses. Some of them can be rented for holidays by families who want nothing but sea and sky outside the window, and several lighthouses are open to the public. At a few of these, visitors have even been shown round by people who once worked there as keepers, and who can explain, better than any information board, what it was like to stay awake so that others could travel safely.</p>',
   groups: [
-    { type: 'headings', from: 28, to: 33, instructions: 'The text has six paragraphs, A\u2013F. Choose the correct heading for each paragraph from the list of headings below.',
-      list: ['i  Family life on land','ii  The end of an era','iii  The one rule that could not be broken','iv  Routine tasks to keep the beam strong','v  Isolation far out at sea','vi  Different views on the change','vii  How lighthouses were built'],
-      items: [{n:28,q:'Paragraph A'},{n:29,q:'Paragraph B'},{n:30,q:'Paragraph C'},{n:31,q:'Paragraph D'},{n:32,q:'Paragraph E'},{n:33,q:'Paragraph F'}] },
-    { type: 'mcq', from: 34, to: 37, instructions: 'Choose the correct letter, A, B, C or D.', items: [
-      {n:34, q:'Keepers were called \u201cwickies\u201d because they', o:['lit the lamp at sunset.','regularly trimmed the lamp wick.','worked in teams of three.','cleaned the glass every day.']},
-      {n:35, q:'On offshore lighthouses, keepers', o:['always returned home on time.','grew their own vegetables.','got fresh water from rain.','lived with their children.']},
-      {n:36, q:'What does the text say about keepers\u2019 wives?', o:['They were paid half a keeper\u2019s wage.','They often helped with the work.','They were not allowed to live at the station.','They taught at local schools.']},
-      {n:37, q:'Some former keepers believe that', o:['automation is too expensive.','machines are unreliable.','people can notice dangers machines cannot.','lighthouses should not become museums.']}
+    { type: 'headings', from: 28, to: 34, instructions: 'The text has seven paragraphs, A\u2013G. Choose the correct heading for each paragraph from the list of headings below.',
+      list: ['i  Why lighthouses were built in dangerous places','ii  The advantages and disadvantages of replacing people','iii  A family life with good and bad sides','iv  One rule that could never be broken','v  Still of value today','vi  How keepers were chosen and trained','vii  The importance of living peacefully together','viii  From an early invention to the end of a profession','ix  The daily and nightly tasks','x  A sailor who became a keeper'],
+      items: [{n:28,q:'Paragraph A'},{n:29,q:'Paragraph B'},{n:30,q:'Paragraph C'},{n:31,q:'Paragraph D'},{n:32,q:'Paragraph E'},{n:33,q:'Paragraph F'},{n:34,q:'Paragraph G'}] },
+    { type: 'mcq', from: 35, to: 37, instructions: 'Choose the correct letter, A, B, C or D.', items: [
+      {n:35, q:'What does the writer say about the lenses in many lighthouses?', o:['They were made from a single piece of glass.','They were cleaned once a week.','They produced a steady light.','They were turned by a machine that needed winding.']},
+      {n:36, q:'Keepers on rock towers sometimes had to stay longer than two months because', o:['there were not enough men to replace them.','bad weather prevented them from leaving.','they needed the extra money.','repairs had to be finished first.']},
+      {n:37, q:'What was special about Gustaf Dal\u00e9n\u2019s invention?', o:['It allowed large lighthouses to work without keepers.','It was the first electric lamp used in a lighthouse.','It responded to changes in the amount of daylight.','It could replace a broken bulb automatically.']}
     ]},
-    { type: 'gap', from: 38, to: 40, instructions: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the text for each answer.',
-      html: '<ol class="pe-ol" start="38"><li>Keepers on offshore stations could stay on the rock for up to [[38]].</li><li>Some keepers learned [[39]] by post in their spare time.</li><li>The last keepers left North Foreland lighthouse in [[40]].</li></ol>' }
+    { type: 'gap', from: 38, to: 40, instructions: 'Complete the summary below. Choose ONE WORD ONLY from the text for each answer.',
+      html: '<h4>Lighthouses without keepers</h4><p>Automatic lighthouses are reliable and cost less to run. However, keepers did other useful jobs: for example, they regularly sent information about the [[38]] to the land. The buildings have also suffered, because towers become [[39]] when nobody lives in them. Although modern ships can use a [[40]] to find out where they are, most sailors still like to see a light.</p>' }
   ]
 }
 ],
-answers: {1:'C',2:'D',3:'B',4:'A',5:'E',6:'D',7:'A',8:'TRUE',9:'FALSE',10:'TRUE',11:'FALSE',12:'TRUE',13:'FALSE',14:'NOT GIVEN',
-15:['reception'],16:['security'],17:['two days','2 days'],18:['mentor'],19:['probation review'],20:['one and a half','1.5','one-and-a-half'],21:['staff app','app'],22:['weight'],23:['trolley'],24:['knees'],25:['waist'],26:['twisting'],27:['book'],
-28:'iii',29:'iv',30:'v',31:'i',32:'ii',33:'vi',34:'B',35:'C',36:'B',37:'C',38:['two months','2 months'],39:['languages'],40:['1998']}
+answers: {1:'C',2:'D',3:'A',4:'E',5:'B',6:'D',7:'E',8:'FALSE',9:'TRUE',10:'TRUE',11:'FALSE',12:'FALSE',13:'NOT GIVEN',14:'NOT GIVEN',
+15:['bank details'],16:['safety boots','boots'],17:['temporary badge','badge'],18:['security office'],19:['payroll team'],20:['staff website','website'],21:['label'],22:['trolley'],23:['gloves'],24:['waist'],25:['feet'],26:['edge'],27:['physiotherapist'],
+28:'iv',29:'ix',30:'vii',31:'iii',32:'viii',33:'ii',34:'v',35:'D',36:'B',37:'C',38:['weather'],39:['damp'],40:['satellite']},
+explain: {
+  1: 'Stretch Studio: \u201cthere is no charge for your first class\u201d. At The Engine Shed, only friends of members are free, and only on Sundays.',
+  2: 'Eastbridge Sports Centre: \u201cthere will be no showers until the end of September\u201d.',
+  3: 'The Engine Shed \u201cnever closes\u201d, but staff are there \u201conly between 9 a.m. and 6 p.m.\u201d.',
+  4: 'Ringside: a coach meets every new member \u201conce a month to talk about how it is going\u201d.',
+  5: 'Riverside Leisure Club: \u201cThe shortest membership you can buy is twelve months.\u201d',
+  6: 'Eastbridge Sports Centre: the price is \u00a316 instead of \u00a324 for \u201canyone over 60\u201d.',
+  7: 'Ringside: \u201cthere is nowhere to lock up phones and wallets\u201d, so leave them at home.',
+  8: 'The opening time changes, but the library will \u201cclose at 6 p.m. as usual\u201d.',
+  9: 'The library asked about Sundays, and \u201cMany of you said yes\u201d. It will not happen now because there are not enough staff.',
+  10: 'You can renew items \u201cunless another reader has asked for them\u201d.',
+  11: 'For adult books \u201cyou will still pay 20p a day\u201d, so the charge stays the same.',
+  12: 'Laptops \u201cmust not be taken out of the building\u201d.',
+  13: 'The notice gives the new place and who will run the caf\u00e9. It says nothing about prices.',
+  14: 'The notice says volunteers need a car and two hours a month. It does not say if petrol is paid for.',
+  15: 'Before you start: without your \u201cbank details\u201d a week before, \u201cyour first month\u2019s pay may be late\u201d.',
+  16: 'Before you start: the company \u201csupplies everyone in the warehouse with safety boots\u201d.',
+  17: 'Your first day: at the gate you get \u201ca temporary badge\u201d. The permanent ID card comes later in the day.',
+  18: 'Your first day: if you cannot find the card, \u201ctell the security office at once\u201d.',
+  19: 'Training: questions about wages \u201cshould go to the payroll team\u201d, not to your colleague.',
+  20: 'Hours and holidays: ask \u201con the staff website\u201d. Requests by email are not accepted.',
+  21: 'Think before you lift: the weight \u201cis printed on its label\u201d.',
+  22: 'Think before you lift: over 20 kilograms, \u201cuse a trolley, or ask someone to help\u201d.',
+  23: 'Lifting: the gloves with a rubber surface \u201cwill improve your grip\u201d.',
+  24: 'Carrying: \u201cHold the box level with your waist\u201d.',
+  25: 'Carrying: to change direction, \u201cdo not twist your back; move your feet instead\u201d.',
+  26: 'Putting it down: \u201crest it on the edge first and then slide it back\u201d.',
+  27: 'If you hurt yourself: after a week of pain, \u201cthe company will pay for you to see a physiotherapist\u201d.',
+  28: 'Paragraph A: the lamp had to shine all night, and \u201cNo excuse was accepted for letting it go out\u201d.',
+  29: 'Paragraph B is a list of jobs: trimming lamps, polishing lenses, winding the machinery and sounding the horn.',
+  30: 'Paragraph C: \u201cgetting on with the others mattered as much as any technical skill\u201d.',
+  31: 'Paragraph D: families had cottages and a beach, but they moved often and wives were not paid.',
+  32: 'Paragraph E starts with Dal\u00e9n\u2019s valve and ends in 1998, when the keepers\u2019 profession \u201chad almost come to an end\u201d.',
+  33: 'Paragraph F gives good points (reliable, cheaper) and bad points (no reports or help, damp towers).',
+  34: 'Paragraph G: most sailors say lighthouses are still needed, and the buildings \u201chave found new uses\u201d.',
+  35: 'Paragraph B: the machinery that turned the lens \u201chad to be wound up again by hand\u201d. Sailors saw a flash \u201cinstead of a steady light\u201d.',
+  36: 'Paragraph C: \u201cIn rough seas\u201d the boat could not come close, so some men waited for weeks.',
+  37: 'Paragraph E: the valve \u201creacted to sunlight\u201d. It was used for small gas lights, not for large lighthouses.',
+  38: 'Paragraph F: keepers \u201csent in weather reports\u201d.',
+  39: 'Paragraph F: \u201ca tower with nobody living in it soon becomes damp\u201d.',
+  40: 'Paragraph G: ships now \u201cfind their position by satellite\u201d.'
+}
 },
 
 /* ============================ WRITING ============================ */
 writing: {
   academic: {
-    t1: { prompt: 'The chart below shows the percentage of households with internet access in four countries in 2000, 2010 and 2020.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br><br>Write at least 150 words.',
-      chart: { title: 'Households with internet access (%)', years: ['2000','2010','2020'], series: [['Canada',[42,79,94]],['Brazil',[6,38,83]],['India',[1,8,51]],['UK',[25,73,96]]] } },
-    t2: { prompt: 'Some people believe that unpaid community service should be a compulsory part of high school programmes (for example, working for a charity, improving the neighbourhood or teaching sports to younger children).<br><br>To what extent do you agree or disagree?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.' }
+    t1: { prompt: 'The line graph below shows the percentage of adults in one country who regularly used four different sources of news between 2000 and 2025.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br><br>Write at least 150 words.',
+      chart: { type: 'line', title: 'Adults using each source of news (%)', unit: '%', x: ['2000','2005','2010','2015','2020','2025'], series: [['Television',[78,76,72,64,55,48]],['Newspapers',[60,54,41,28,17,11]],['Radio',[45,45,42,38,34,31]],['Internet',[12,24,43,58,72,81]]], max: 100 } },
+    t2: { prompt: 'Some people believe that children learn more from visits to places such as farms, museums and factories than they do from lessons in a classroom.<br><br>To what extent do you agree or disagree?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.' }
   },
   gt: {
-    t1: { prompt: 'Your employer recently sent you on a training course.<br><br>Write a letter to your manager. In your letter<ul><li>describe the course you attended</li><li>explain how it has helped you in your work</li><li>suggest one way the course could be improved</li></ul>Write at least 150 words. You do NOT need to write any addresses.<br><br>Begin your letter as follows: <i>Dear ...,</i>' },
-    t2: { prompt: 'In many countries, more and more people now work from home for some or all of the week.<br><br>Do the advantages of this development outweigh the disadvantages?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.' }
+    t1: { prompt: 'A local company recently did some work in your home, and you were very pleased with the result.<br><br>Write a letter to the manager of the company. In your letter<ul><li>describe the work that was done</li><li>explain what you were especially pleased with</li><li>ask about another job you would like the company to do</li></ul>Write at least 150 words. You do NOT need to write any addresses.<br><br>Begin your letter as follows: <i>Dear Sir or Madam,</i>' },
+    t2: { prompt: 'Some companies now allow their employees to choose what time they start and finish work each day.<br><br>Do you think this is a positive or a negative development?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.' }
   }
 },
 
@@ -268,17 +474,22 @@ speaking: {
   part1: [
     'Let\u2019s talk about where you live. Do you live in a house or an apartment?',
     'What do you like most about the area where you live?',
+    'Is there anything you would like to change about your home?',
     'Now let\u2019s talk about the weather. What kind of weather do you enjoy most?',
-    'Does the weather ever change your plans? Why?',
-    'Do you prefer to spend time indoors or outdoors when it\u2019s hot?'
+    'Does the weather ever change your plans?',
+    'Would you like to live in a country with very different weather? Why?',
+    'Now let\u2019s talk about photographs. How often do you take photographs?',
+    'Do you prefer to take photographs of people or of places? Why?',
+    'Do you think it is better to print photographs or to keep them on a phone?'
   ],
   topic: 'learning skills',
-  part2: { card: 'Describe a skill you learned as an adult.', points: ['what the skill is','when and how you learned it','how difficult it was to learn'], last: 'and explain how this skill has been useful to you.' },
+  part2: { card: 'Describe a useful skill that you learned outside school.', points: ['what the skill is','how you learned it','how long it took you to learn it'], last: 'and explain why this skill is useful to you.', follow: 'Would you like to teach this skill to somebody else?' },
   part3: [
-    'Why do you think some adults find it hard to learn new skills?',
-    'Is it better to learn a skill from a teacher or from online videos? Why?',
-    'Which skills do you think will be most important for young people in the future?',
-    'Should employers pay for their staff to learn new skills? Why or why not?'
+    'Which practical skills should every young person learn before they leave home?',
+    'Why do some adults find it difficult to start learning something new?',
+    'How is learning from a teacher different from learning from online videos?',
+    'Do you think employers should be responsible for teaching new skills to their staff?',
+    'How might the skills that society values most change over the next thirty years?'
   ]
 }
 };

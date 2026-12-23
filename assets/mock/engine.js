@@ -134,8 +134,26 @@ function play(name, fallbackText, g) {
     var p = player.play(); if (p) p.catch(function () { if (!done) { done = true; player.onended = player.onerror = null; sayAll(fallbackText, g).then(res); } });
   });
 }
+/* on-screen AI examiner: T.video = { path, clips: [names with a video] }. Any clip without a video plays as sound over the listening loop. */
+var VID = {};
+function stage() { return !T.video ? '' : '<div class="pm-ex"><video id="exi" muted loop autoplay playsinline preload="auto" poster="' + T.video.path + 'poster.jpg" src="' + T.video.path + 'idle.mp4"></video><video id="ext" playsinline preload="auto"></video><span class="pm-ex-tag">AI examiner</span><span class="pm-ex-st" id="exst"></span></div>'; }
+function exState(t) { var e = $('#exst'); if (e) e.textContent = t; }
+function fetchVid(n) { if (T.video && T.video.clips.indexOf(n) >= 0 && !VID[n]) VID[n] = fetch(T.video.path + n + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return ''; }); return VID[n]; }
+function unlockVideo() { var v = $('#ext'), i = $('#exi'); if (i) { var q = i.play(); if (q) q.catch(function () {}); } if (v) { v.muted = true; v.src = T.video.path + 'idle.mp4'; var p = v.play(); if (p) p.then(function () { v.pause(); }, function () {}); } }
+function speakEx(name, text) {
+  var v = $('#ext'), src = fetchVid(name); exState('Speaking');
+  if (!v || !src) return play(name, text, 'F').then(function () { exState(''); });
+  return src.then(function (u) {
+    if (!u) return play(name, text, 'F');
+    return new Promise(function (res) {
+      var done = false, off = function () { v.onended = v.onerror = v.onplaying = null; v.classList.remove('on'); }, bad = function () { if (done) return; done = true; off(); play(name, text, 'F').then(res); };
+      v.onplaying = function () { v.classList.add('on'); }; v.onended = function () { if (done) return; done = true; off(); res(); }; v.onerror = bad;
+      v.muted = false; v.src = u; var p = v.play(); if (p) p.catch(bad);
+    });
+  }).then(function () { exState(''); });
+}
 var CL = T.full ? { start: 's0', intro: function (i) { return 'p' + i + 'i'; }, part: function (i, h) { return 'p' + i + (h || 'a'); }, mid: function (i) { return 'p' + i + 'm'; }, end: function (i) { return 'p' + i + 'e'; }, fin: 's9',
-    x0: 'x0', x1: function (i) { return 'x1_' + (i + 1); }, card: 'x2c', go: 'x2g', follow: 'x2f', x3: 'x3i', q3: function (i) { return 'x3_' + (i + 1); }, bye: 'x9' }
+    x0: 'x0', x1: function (i) { return 'x1_' + (i + 1); }, card: 'x2c', go: 'x2g', follow: 'x2f', x3: 'x3i', q3: function (i) { return 'x3_' + (i + 1); }, bye: 'x9', next: 'xt' }
   : { start: 'narr0', intro: function (i) { return 'narr' + (2 * i - 1); }, part: function (i) { return 'part' + i; }, end: function (i) { return 'narr' + 2 * i; }, fin: 'narr9',
     x0: 'exam0', x1: function (i) { return 'exam' + (1 + i); }, card: 'exam6', go: 'exam7', x3: 'exam8', q3: function (i) { return 'exam' + (9 + i); }, bye: 'exam13' };
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -335,8 +353,9 @@ var recs = [];
 var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 function record(maxSec, label, q) {
   return new Promise(function (res) {
+    exState('Listening to you');
     var box = $('#srec'), tx = '', rec = null, mr = null, chunks = [], noMic = false, stream = null, left = maxSec, done = false, iv;
-    var ac = null, meter = null, t0 = Date.now(), speakMs = 0, started = false, silent = 0, pauses = 0, longest = 0, floor = null, lastVoice = 0;
+    var ac = null, meter = null, t0 = Date.now(), speakMs = 0, started = false, timeUp = false, silent = 0, pauses = 0, longest = 0, floor = null, lastVoice = 0;
     box.className = 'pm-rec'; box.innerHTML = '<span class="pm-audio" style="margin:0;background:none;border:0;padding:0"><span class="dot"></span></span><b>Recording: ' + label + '</b><span id="sleft"></span><button class="pm-btn ghost" id="snext" style="min-height:40px">I have finished</button><div class="pm-tr" id="stx" style="flex-basis:100%">(Your words will appear here as you speak.)</div>';
     function fin() {
       if (done) return; done = true; clearInterval(iv);
@@ -348,11 +367,11 @@ function record(maxSec, label, q) {
         if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
         if (a[0]) recs.push({ part: label.split(' (')[0], q: q, blob: a[0] });
         box.innerHTML = '<span class="pm-note">' + (a[0] ? 'Answer recorded.' : tx.trim() ? 'Answer saved as text only.' : 'No answer was recorded.') + '</span>';
-        res({ text: tx.trim(), m: m });
+        res({ text: tx.trim(), m: m, timeUp: timeUp });
       });
     }
     $('#snext').onclick = fin;
-    iv = setInterval(function () { left--; var el = $('#sleft'); if (el) el.textContent = ' ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); if (left <= 0) fin(); }, 1000);
+    iv = setInterval(function () { left--; var el = $('#sleft'); if (el) el.textContent = ' ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); if (left <= 0) { timeUp = true; fin(); } }, 1000);
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
       stream = s; try { mr = new MediaRecorder(s); mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); }; mr.start(1000); } catch (e) {}
       try {
@@ -378,25 +397,37 @@ function speaking() {
   S.sec = 'S'; save(); secEl.textContent = 'Speaking'; nav.classList.add('pm-hide'); stopTimer(); stopAudio = false; S.speak = [];
   var SP = T.speaking;
   recs = [];
-  screen('<div class="pm-card"><h2 id="sh">Speaking test</h2><p id="sq">The examiner will ask you questions. Answer out loud, as you would in the real test. Allow microphone access when your browser asks.</p><div id="scue"></div><div id="srec" class="pm-rec off"><span class="pm-note">Waiting for the examiner\u2026</span></div><div class="pm-row"><button class="pm-btn" id="sstart">Start Speaking test</button></div></div>');
+  var hideQ = !!T.video, moved = 0;
+  screen('<div class="pm-card"><h2 id="sh">Speaking test</h2>' + stage() + '<p id="sq">The examiner will ask you questions. Answer out loud, as you would in the real test.' + (hideQ ? ' When your time is up, she moves on to the next question.' : '') + ' Allow microphone access when your browser asks.</p>' + (hideQ ? '<button type="button" class="pm-link pm-hide" id="sqt" aria-expanded="false">Show the question</button>' : '') + '<div id="scue"></div><div id="srec" class="pm-rec off"><span class="pm-note">Waiting for the examiner\u2026</span></div><div class="pm-row"><button class="pm-btn" id="sstart">Start Speaking test</button></div></div>');
+  function showQ(t) { var e = $('#sq'), b = $('#sqt'); e.textContent = t; if (b) { b.classList.remove('pm-hide'); e.classList.toggle('pm-hide', hideQ); } }
+  if ($('#sqt')) $('#sqt').onclick = function () { hideQ = !hideQ; this.textContent = hideQ ? 'Show the question' : 'Hide the question'; this.setAttribute('aria-expanded', String(!hideQ)); $('#sq').classList.toggle('pm-hide', hideQ); };
+  function info(t) { var b = $('#sqt'); $('#sq').textContent = t; $('#sq').classList.toggle('pm-hide', !t); if (b) b.classList.add('pm-hide'); }
+  if (T.video) { fetchVid(CL.x0); fetchVid(CL.x1(0)); }
   $('#sstart').onclick = async function () {
-    this.remove(); unlockAudio();
-    async function ask(part, q, sec, clip) { $('#sh').textContent = part; $('#sq').textContent = q; await play(clip, q, 'F'); var t = await record(sec, part, q); S.speak.push({ part: part, q: q, a: t.text, m: t.m }); save(); }
-    await play(CL.x0, 'Good morning. My name is Sarah, and I will be your examiner today. In the first part, I would like to ask you some questions about yourself.', 'F');
-    for (var i = 0; i < SP.part1.length; i++) await ask('Part 1', SP.part1[i], 40, CL.x1(i));
-    $('#sh').textContent = 'Part 2'; $('#sq').textContent = 'You will have one minute to prepare. You can make notes. Then talk for one to two minutes.';
+    this.remove(); unlockAudio(); unlockVideo();
+    var order = [CL.x0].concat(SP.part1.map(function (q, i) { return CL.x1(i); }), [CL.card, CL.go, CL.follow, CL.x3], SP.part3.map(function (q, i) { return CL.q3(i); }), [CL.bye]);
+    function ahead(n) { var i = order.indexOf(n); if (CL.next) fetchVid(CL.next); order.slice(i + 1, i + 3).forEach(function (x) { if (x) fetchVid(x); }); }
+    function hear() { $('#srec').className = 'pm-rec off'; $('#srec').innerHTML = '<span class="pm-note">Listen to the examiner\u2026</span>'; }
+    async function ex(n, t) { hear(); ahead(n); await speakEx(n, t); }
+    async function ask(part, q, sec, clip, last) {
+      $('#sh').textContent = part; showQ(q); await ex(clip, q); var t = await record(sec, part, q); S.speak.push({ part: part, q: q, a: t.text, m: t.m }); save();
+      if (t.timeUp && !last && CL.next && moved++ % 2 === 0) await ex(CL.next, 'Thank you. Let\u2019s move on.');
+    }
+    info(''); await ex(CL.x0, T.full ? 'Good morning. I\u2019m Sarah, your AI examiner for this speaking test. In the first part, I\u2019d like to ask you some questions about yourself.' : 'Good morning. My name is Sarah, and I will be your examiner today. In the first part, I would like to ask you some questions about yourself.');
+    for (var i = 0; i < SP.part1.length; i++) await ask('Part 1', SP.part1[i], T.full ? 30 : 40, CL.x1(i));
+    $('#sh').textContent = 'Part 2'; info('You will have one minute to prepare. You can make notes. Then talk for one to two minutes.');
     $('#scue').innerHTML = '<div class="pm-cue"><b>' + SP.part2.card + '</b><p>You should say:</p><ul>' + SP.part2.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul><p>' + SP.part2.last + '</p><textarea class="pm-ta" style="min-height:110px" placeholder="Your notes (1 minute)"></textarea></div>';
-    $('#srec').className = 'pm-rec off'; $('#srec').innerHTML = '<span class="pm-note">Listen to the examiner\u2026</span>';
-    await play(CL.card, 'Now I am going to give you a topic, and I would like you to talk about it for one to two minutes. You have one minute to think about what you are going to say. ' + SP.part2.card, 'F');
+    await ex(CL.card, 'Now I am going to give you a topic, and I would like you to talk about it for one to two minutes. You have one minute to think about what you are going to say. ' + SP.part2.card);
     var p = 60; $('#srec').className = 'pm-rec off'; $('#srec').innerHTML = '<b>Preparation time: <span id="prep">1:00</span></b>';
     await new Promise(function (r) { var iv = setInterval(function () { p--; var el = $('#prep'); if (el) el.textContent = '0:' + ('0' + p).slice(-2); if (p <= 0) { clearInterval(iv); r(); } }, 1000); });
-    await play(CL.go, 'All right. Remember you have one to two minutes. Please start speaking now.', 'F');
+    await ex(CL.go, 'All right. Remember you have one to two minutes. Please start speaking now.');
     var t2 = await record(120, 'Part 2 (up to 2 minutes)', SP.part2.card); S.speak.push({ part: 'Part 2', q: SP.part2.card, a: t2.text, m: t2.m }); save();
     $('#scue').innerHTML = '';
-    if (SP.part2.follow) await ask('Part 2 follow-up', SP.part2.follow, 25, CL.follow);
-    await play(CL.x3, 'Thank you. We have been talking about ' + (SP.topic || 'this topic') + '. I would like to discuss this topic with you a little more.', 'F');
-    for (var j = 0; j < SP.part3.length; j++) await ask('Part 3', SP.part3[j], 60, CL.q3(j));
-    await play(CL.bye, 'Thank you. That is the end of the speaking test.', 'F');
+    if (SP.part2.follow) await ask('Part 2 follow-up', SP.part2.follow, 25, CL.follow, true);
+    $('#sh').textContent = 'Part 3'; info('');
+    await ex(CL.x3, 'Thank you. We have been talking about ' + (SP.topic || 'this topic') + '. I would like to discuss this topic with you a little more.');
+    for (var j = 0; j < SP.part3.length; j++) await ask('Part 3', SP.part3[j], 60, CL.q3(j), j === SP.part3.length - 1);
+    info(''); await ex(CL.bye, 'Thank you. That is the end of the speaking test.');
     S.done.S = 1; save(); home();
   };
 }

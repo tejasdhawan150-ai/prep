@@ -97,3 +97,11 @@ table.pe-form td:first-child{width:38%;font-weight:600;background:#F8FAFC}
 
 .pm-top .pm-sec{border:0;padding:0;border-radius:0;display:inline;white-space:nowrap}
 @media(max-width:640px){.pm-top .pm-cand{display:none}.pm-top .pm-logo{margin-right:auto}.pm-top{gap:10px}}
+.pm-ex{position:relative;aspect-ratio:16/9;background:#CBD5E1;border-radius:14px;overflow:hidden;margin:4px 0 14px}
+.pm-ex video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pm-ex #ext{opacity:0;transition:opacity .22s}.pm-ex #ext.on{opacity:1}
+.pm-ex-tag,.pm-ex-st{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:.8rem;font-weight:600}
+.pm-ex-st{top:auto;bottom:10px;background:#15803D}.pm-ex-st:empty{display:none}
+.pm-link{border:0;background:none;color:var(--blue);font-weight:600;text-decoration:underline;padding:10px 0;min-height:44px}
+@media(prefers-reduced-motion:reduce){.pm-ex #ext{transition:none}}
+@media(max-width:640px){.pm-ex{aspect-ratio:4/3}}
