@@ -5,7 +5,7 @@
 window.PE_PTE = {
 id: 1,
 title: 'PrepEve PTE Mock Test 1',
-audio: null,
+audio: '/assets/mock-pte/audio/t1/',
 sections: [
 
 /* ============ PART 1 (a): SPEAKING ============ */
@@ -29,7 +29,7 @@ sections: [
   model: 'The lecture was about the shipping container. Before containers, cargo was loaded by hand, which was slow, expensive and led to damage and theft. The key change was making containers a standard size, so that cranes, trucks and trains could all handle the same box. As a result, shipping costs fell sharply and global supply chains became possible. However, container ports needed lots of land and deep water, so they moved away from city centres and many traditional dock jobs were lost.' },
 { id: 'asq1', type: 'asq', rec: 10,
   audio: [['F', 'What is the name of the instrument that is used to measure temperature?']],
-  accept: ['thermometer'], show: 'a thermometer',
+  accept: ['thermometer', 'thermometers'], show: 'a thermometer',
   why: 'A thermometer measures temperature. A barometer, a common wrong answer, measures air pressure.' },
 { id: 'asq2', type: 'asq', rec: 10,
   audio: [['M', 'What do we call a period of one hundred years?']],
@@ -63,7 +63,7 @@ sections: [
 { id: 'rw2', type: 'rwfib',
   html: 'The rapid spread of remote work has forced city planners to [[1]] long-held assumptions about how people use urban space. Office districts that were once crowded from nine to five now stand half empty on [[2]] days, while suburban high streets report more lunchtime customers than before. Public transport operators face a similar puzzle, since demand at peak hours has fallen [[3]] off-peak travel has remained surprisingly stable. Some economists warn that this shift could [[4]] the tax revenue that city centres rely on, but others see an opportunity to convert surplus office buildings [[5]] much-needed housing, bringing residents, and the shops that serve them, back into the heart of the city.',
   blanks: [
-    { o: ['remind', 'reconsider', 'replace', 'refuse'], a: 'reconsider', why: 'You \u201creconsider assumptions\u201d when new facts make you think again. \u201cRemind\u201d needs a person as its object, and \u201creplace\u201d or \u201crefuse\u201d change the meaning.' },
+    { o: ['remind', 'reconsider', 'resemble', 'refuse'], a: 'reconsider', why: 'You \u201creconsider assumptions\u201d when new facts make you think again. \u201cRemind\u201d needs a person as its object, \u201cresemble\u201d means \u201clook like\u201d, and you \u201crefuse\u201d an offer or a request, not an assumption.' },
     { o: ['much', 'little', 'many', 'every'], a: 'many', why: '\u201cDays\u201d is a plural countable noun, so it takes \u201cmany\u201d. \u201cMuch\u201d and \u201clittle\u201d are for uncountable nouns, and \u201cevery\u201d needs a singular noun.' },
     { o: ['because', 'unless', 'while', 'so'], a: 'while', why: 'The sentence contrasts two trends (peak demand fell, off-peak stayed stable), and \u201cwhile\u201d is the contrast linker.' },
     { o: ['reduction', 'reducing', 'reduced', 'reduce'], a: 'reduce', why: 'After the modal verb \u201ccould\u201d you need the base form of the verb: \u201ccould reduce\u201d.' },
@@ -118,8 +118,8 @@ sections: [
   audio: [['F', 'Researchers recently looked at why some online courses keep their students while others lose most of them within a few weeks. They expected the answer to be video quality, course length or price. In fact, none of these made much difference. The strongest predictor was whether students felt that a real person had noticed their progress. Courses in which a tutor sent short weekly messages, or replied to questions within a day, kept far more students than courses with polished videos but no contact. In other words, the key to keeping online learners is not better technology, but a sense of']],
   missing: 'human contact',
   q: 'Which option best completes the recording?',
-  o: ['faster internet', 'human contact', 'shorter videos', 'lower fees'], a: [1],
-  why: 'The whole recording builds to one point: students stayed when a real person noticed them. Video quality and price were said to make little difference, and the sentence contrasts \u201cbetter technology\u201d with the missing words.' },
+  o: ['independence', 'human contact', 'competition', 'urgency'], a: [1],
+  why: 'The whole recording builds to one point: students stayed when a real person noticed them. The speaker contrasts courses with a tutor who writes or replies with \u201cpolished videos but no contact\u201d. Independence, competition and urgency are never mentioned.' },
 { id: 'hw1', type: 'hiw',
   text: 'Many people assume that deserts are completely {empty|lifeless}, but they support a surprising {number|variety} of plants and animals. Some species survive by remaining underground during the {coolest|hottest} part of the day and coming out only at night. Others store water in their {roots|tissues} for months at a time, while certain beetles collect tiny drops of moisture from the morning {wind|fog}. Scientists are now studying these beetles to design better ways of collecting water in dry regions.',
   voice: 'M',

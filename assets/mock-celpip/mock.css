@@ -149,3 +149,16 @@ table.pe-form td:first-child{width:38%;font-weight:600;background:#F8FAFC}
 .pm-ans{font-size:.92rem}.pm-why{font-size:.9rem;color:var(--ink2)}
 .pm-tx{background:#F8FAFC;border-radius:8px;padding:8px 12px;font-size:.92rem}.pm-tx p{margin:0 0 6px}
 @media(max-width:560px){.pm-cand{display:none}.pm-top{gap:10px}.pm-sec{margin-right:auto;font-size:.85rem}.pm-card{padding:18px 16px;margin:12px auto}.pm-diag-g{grid-template-columns:1fr}.pm-main{padding:14px 12px 100px}}
+/* links that act as buttons, and touch sizes */
+.pm-link{min-height:44px;padding:0 6px}.pm-note .pm-link,.pm-warn .pm-link{min-height:32px}
+.pm-row{align-items:center}
+.pm-nums button{width:40px;height:40px;font-size:.9rem}
+.pm-warn[role=status]{margin:0 0 14px}
+.pm-zoom{display:none}
+@media(max-width:700px){.pm-zoom{display:inline-block}.pm-scene-w{overflow-x:auto;margin:10px -10px;-webkit-overflow-scrolling:touch}.pm-scene-w.big .pm-scene{width:210%;max-width:none}.pm-q .opts{margin-left:0}.pm-q .opts label{padding:10px 8px;min-height:44px}.pm-sel{min-height:44px}.pm-blank .pm-sel{min-height:40px}}
+.pm-audio .dot{flex:none}
+.pm-totext{display:none;flex:none;min-height:40px;padding:0 12px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-size:.85rem;font-weight:700}
+@media(max-width:899px){.pm-totext{display:block}}
+/* a chosen option of two lines must fit; the clock stays in view under a large picture */
+@media(max-width:700px){.pm-sel.pm-wide{min-height:64px}.pm-spk .pm-stage{position:sticky;bottom:8px;z-index:5}}
+@media(max-width:420px){.pm-top{gap:8px;padding:10px 12px}.pm-logo{font-size:1rem;gap:6px}.pm-top .pm-sec{font-size:.8rem}.pm-timer{min-width:66px;padding:4px 8px;font-size:1rem}}

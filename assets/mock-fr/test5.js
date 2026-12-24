@@ -119,7 +119,7 @@ window.PE_TEST = {
           ['F', 'Journaliste', "Monsieur Keller, on voit de plus en plus de ruches sur les toits de nos villes. C'est une bonne nouvelle pour les abeilles, non ?"],
           ['M', 'Biologiste', "C'est une belle image, en tout cas ! Mais l'abeille à miel est un animal d'élevage. Installer des ruches pour sauver la nature, c'est un peu comme planter du maïs pour sauver la forêt."],
           ['F', 'Journaliste', "Alors, qui faut-il protéger ?"],
-          ['M', 'Biologiste', "Les abeilles sauvages. Il en existe des centaines d'espèces, souvent minuscules, qui ne font pas de miel et ne vivent pas dans des ruches. Quand on installe vingt ruches dans un quartier où il y a peu de fleurs, elles se retrouvent avec des milliers d'invitées à leur table."],
+          ['M', 'Biologiste', "Les abeilles sauvages. Il en existe des centaines d'espèces, souvent minuscules, qui ne font pas de miel et ne vivent pas dans des ruches. Quand on installe vingt ruches dans un quartier où il y a peu de fleurs, ces abeilles se retrouvent avec des milliers d'invitées à leur table."],
           ['F', 'Journaliste', "Vous voulez donc interdire les ruches en ville ?"],
           ['M', 'Biologiste', "Je n'irais pas jusque-là. Une ruche bien tenue, dans un parc fleuri, ne dérange personne, et les enfants l'adorent. Je dis seulement qu'il faut préparer le repas avant d'inviter tout le monde : davantage de fleurs de la région, moins de gazon tondu, quelques coins de terre nue. Ça fait de moins belles photos qu'une ruche sur un toit, mais c'est ce qui marche."]],
         items: [
@@ -130,7 +130,7 @@ window.PE_TEST = {
             o: ['On détruit leur nid pour les installer.', 'Les abeilles à miel les attaquent.', 'Elles les chassent des toits où elles vivent.', 'Elles réduisent leur nourriture.'], a: 'D',
             why: 'Where there are « peu de fleurs », the wild bees suddenly have « des milliers d’invitées à leur table »: they must share the little food there is. He does not mention attacks or destroyed nests.' },
           { n: 15, lvl: 'B2', q: 'Que recommande-t-il aux villes ?',
-            o: ['De s’occuper d’abord des fleurs et du sol.', 'D’interdire les ruches dans les parcs.', 'De placer toutes les ruches sur les toits.', 'De mieux entretenir les pelouses.'], a: 'A',
+            o: ['De s’occuper d’abord des fleurs et du sol.', 'D’interdire les ruches dans les parcs.', 'De placer toutes les ruches sur les toits.', 'De tondre plus souvent les pelouses.'], a: 'A',
             why: '« Préparer le repas avant d’inviter tout le monde » means more local flowers and « quelques coins de terre nue » before more hives. A ban goes too far (« je n’irais pas jusque-là »), and he wants less mown grass.' }
         ] }
     ]
@@ -168,11 +168,11 @@ window.PE_TEST = {
             why: 'Her list « est restée sur la table de la cuisine », so she asks for « une photo » of it. She has already taken the milk.' }
         ] },
       { title: 'Document 5', type: 'Notices and short texts',
-        html: '<div class="pm-notice"><p class="pm-nh">CAMPING DU LAC BLEU – RÈGLEMENT</p><ul><li>Silence demandé de 22 h à 7 h.</li><li>Il est interdit de brûler des déchets.</li><li>La nuit, laissez votre nourriture dans la voiture : elle attire les animaux.</li></ul></div>',
+        html: '<div class="pm-notice"><p class="pm-nh">CAMPING DU LAC BLEU – RÈGLEMENT</p><ul><li>Silence demandé de 22 h à 7 h.</li><li>Il est interdit de brûler des déchets.</li><li>La nuit, la nourriture attire les animaux : laissez-la dans votre voiture.</li></ul></div>',
         items: [
           { n: 5, lvl: 'A2', q: 'Que doivent faire les campeurs avant de se coucher ?',
             o: ['Brûler leurs déchets.', 'Déplacer leur voiture.', 'Nourrir les animaux.', 'Mettre leur nourriture à l’abri.'], a: 'D',
-            why: 'At night food must stay « dans la voiture », because « elle attire les animaux » (it attracts animals). Burning rubbish is « interdit ».' }
+            why: 'At night food must stay « dans votre voiture », because it « attire les animaux » (attracts animals). Burning rubbish is « interdit ».' }
         ] },
       { title: 'Document 6', type: 'Emails',
         html: '<div class="pm-mail"><p class="pm-mh"><b>De :</b> Rachel Thibault, Festival des Rives<br><b>À :</b> Équipe des bénévoles<br><b>Objet :</b> Votre horaire et notre rencontre du 8 juillet</p><p>Bonjour à toutes et à tous,</p><p>Le festival commence dans deux semaines, et vous êtes 75 à avoir accepté de nous aider. Merci !</p><p>Vous trouverez votre horaire en pièce jointe. Si une date ne vous convient pas, cherchez un autre bénévole avec qui échanger, puis envoyez-moi vos deux noms. S’il vous plaît, ne modifiez pas le document vous-même.</p><p>Notre rencontre de préparation aura lieu le mardi 8 juillet, à 18 h 30, au centre culturel. Vous y recevrez votre carte de bénévole, qui donne accès à tous les spectacles. Même si vous connaissez bien le festival, votre présence est importante : cette année, l’entrée du site et les consignes de sécurité ne sont plus les mêmes.</p><p>Les repas sont offerts pendant vos heures de service. Comme il sera difficile de se garer, venez plutôt à vélo ou en autobus.</p><p>À très bientôt,</p><p>Rachel Thibault</p></div>',
@@ -180,7 +180,7 @@ window.PE_TEST = {
           { n: 6, lvl: 'B1', q: 'À qui ce courriel s’adresse-t-il ?',
             o: ['À des artistes invités au festival.', 'À des gens qui cherchent un emploi d’été.', 'À des bénévoles déjà inscrits.', 'À des employés du centre culturel.'], a: 'C',
             why: 'The readers are « 75 à avoir accepté de nous aider » and already receive their timetable. The word « bénévole » (volunteer) rules out artists and paid staff.' },
-          { n: 7, lvl: 'B1', q: 'Que doit faire une personne qui n’est pas libre à la date prévue ?',
+          { n: 7, lvl: 'B1', q: 'Que doit faire une personne qui n’est pas libre à l’une des dates de son horaire ?',
             o: ['Trouver quelqu’un pour la remplacer.', 'Corriger l’horaire en pièce jointe.', 'Attendre la rencontre du 8 juillet.', 'Téléphoner au centre culturel.'], a: 'A',
             why: '« Cherchez un autre bénévole avec qui échanger », then send Rachel both names. She asks people not to change the document themselves.' },
           { n: 8, lvl: 'B1', q: 'Pourquoi les anciens bénévoles doivent-ils aussi venir à la rencontre ?',
@@ -214,7 +214,7 @@ window.PE_TEST = {
         html: '<h4 class="pm-at">Lettre d’opinion – Cinq étoiles, et alors ?</h4><p>Pendant des années, je n’ai pas mangé une seule soupe sans consulter les avis en ligne. Quatre étoiles et demie ? J’entrais. Trois étoiles ? Je passais mon chemin, affamé mais prudent. J’appelais cela être un consommateur averti.</p><p>Puis, l’été dernier, en vacances, mon téléphone m’a lâché. J’ai poussé au hasard la porte d’un petit restaurant aux rideaux fanés. J’y ai mangé le meilleur poisson de ma vie. De retour à l’hôtel, j’ai vérifié : deux étoiles et demie. Un client se plaignait de la couleur des chaises, un autre de la pluie.</p><p>Je ne prétends pas que tous les avis mentent ; pour choisir un plombier, je les lis encore. Mais à force de ne fréquenter que les endroits approuvés par les autres, nous finirons tous dans la même salle, devant la même assiette. Une mauvaise surprise de temps en temps me semble un prix raisonnable pour en avoir de bonnes.</p><p><i>Marc-André Savoie, Gatineau</i></p>',
         items: [
           { n: 14, lvl: 'B2', q: 'Pourquoi l’auteur parle-t-il des chaises et de la pluie ?',
-            o: ['Pour montrer que certains avis jugent des détails.', 'Pour expliquer pourquoi le restaurant était vide.', 'Pour prouver que les avis négatifs sont inventés.', 'Pour conseiller au restaurant de faire des travaux.'], a: 'A',
+            o: ['Pour montrer que certains avis portent sur des détails.', 'Pour expliquer pourquoi le restaurant était vide.', 'Pour prouver que les avis négatifs sont inventés.', 'Pour conseiller au restaurant de faire des travaux.'], a: 'A',
             why: 'The food was « le meilleur poisson de ma vie », but people gave a low score because of the chairs or the weather. He says clearly that he does not think « que tous les avis mentent ».' },
           { n: 15, lvl: 'B2', q: 'Que pense l’auteur aujourd’hui ?',
             o: ['Il ne faut plus jamais lire les avis en ligne.', 'Les petits restaurants sont toujours les meilleurs.', 'Il est bon de laisser une place au hasard.', 'Il vaut mieux comparer avant de choisir un restaurant.'], a: 'C',

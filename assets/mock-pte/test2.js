@@ -5,7 +5,7 @@
 window.PE_PTE = {
 id: 2,
 title: 'PrepEve PTE Mock Test 2',
-audio: null,
+audio: '/assets/mock-pte/audio/t2/',
 sections: [
 
 /* ============ PART 1 (a): SPEAKING ============ */
