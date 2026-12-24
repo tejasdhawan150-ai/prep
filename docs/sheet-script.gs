@@ -1,6 +1,6 @@
 /**
  * PrepEve Leads — Google Apps Script (Sheet → Extensions → Apps Script).
- * Version: 15 Nov 2026
+ * Version: 24 Dec 2026
  *
  * Sheet1 columns:
  *   A Time | B Name | C Phone | D Email | E Target Band | F Exam Date | G (your notes) | H Source | I Call Time
@@ -21,7 +21,7 @@
  *  - If the "Sheet1" tab is renamed or deleted, a new "Sheet1" tab is created for new leads.
  *  - Every problem is written to the log: Apps Script editor → Executions.
  */
-var VERSION = '15 Nov 2026';
+var VERSION = '24 Dec 2026';
 var SOURCES = {
   'ielts-coaching-lp': 'Google Ads page',
   'webinar': 'Webinar',
@@ -53,7 +53,7 @@ function save_(e) {
   var source = SOURCES[p.source] || p.source || (band.indexOf('Webinar') === 0 ? 'Webinar' : 'Website');
   var time = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd MMM yyyy, H:mm');
   // The apostrophe keeps the phone as text, so a "+" can never turn into #ERROR!
-  var row = [time, p.name || '', "'" + phone, p.email || '', band, p.when || '', '', source, p.slot || ''];
+  var row = [time, safe_(p.name), "'" + phone, safe_(p.email), safe_(band), safe_(p.when), '', safe_(source), safe_(p.slot)];
 
   var lock = LockService.getScriptLock();
   var locked = lock.tryLock(20000);
@@ -111,6 +111,12 @@ function addKeptLeads_(props) {
   var kept = JSON.parse(props.getProperty('kept') || '[]');
   if (!kept.length) return;
   props.setProperty('kept', JSON.stringify(kept.filter(function (row) { return !append_(row); })));
+}
+
+// Text that starts with = + - or @ is kept as plain text, so nobody can put a formula in the sheet through a form.
+function safe_(v) {
+  v = String(v || '');
+  return /^\s*[=+\-@]/.test(v) ? "'" + v : v;
 }
 
 function text_(t) { return ContentService.createTextOutput(t); }
