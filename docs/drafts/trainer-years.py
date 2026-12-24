@@ -1,13 +1,13 @@
-"""Add years of experience to the trainers: Jennifer 6, Ashna 7, Samuel 6, Ritika 7.
+"""Trainer cards: Jennifer 14 years, Ashna 10, Samuel 6, Ritika 7. The founder's years are removed. Same photo size for all.
 Usage: trainer-years.py <site folder>. Safe to run twice."""
 import re, sys, glob, os
 root = sys.argv[1]
-J, A, S, T = '6 years', '7 years', '6 years', '7 years'
+J, A, S, T = '14 years', '10 years', '6 years', '7 years'
 E = ' of experience'
 RULES = [
     # trainer cards
     (r'(<b>Jennifer</b><span>[A-Z]+ trainer)(</span>)', r'\1 · %s\2' % (J + E)),
-    (r'(<b>Ashna</b><span>[A-Z]+ trainer) · (Reading and Speaking specialist</span>)', r'\1 · %s · \2' % (A + E)),
+    (r'(<b>Ashna</b><span>[A-Z]+ trainer · Reading and Speaking specialist)(</span>)', r'\1 · %s\2' % (A + E)),
     (r'(<b>Jennifer</b><small>PrepEve Trainer · IELTS)(</small>)', r'\1 · %s\2' % (J + E)),
     (r'(<b>Ashna</b><small>PrepEve Trainer · IELTS, PTE &amp; CELPIP)(</small>)', r'\1 · %s\2' % (A + E)),
     # homepage cards, same badge as Sanjita
@@ -33,6 +33,18 @@ RULES = [
     (r'(<p>French educator with C1-level French)(?! and 7)', r'\1 and %s' % (T + E)),
     (r'(<li>C1-level French</li>)(?=<li>TEF Canada</li>)', r'\1<li>%s teaching</li>' % T),
     (r'Ritika \(C1-level French, TEF and TCF Canada trainer\)', 'Ritika (C1-level French, %s, TEF and TCF Canada trainer)' % T),
+    # founder: years removed
+    (r'Founded PrepEve\. With 8\+ years of experience, she makes sure', 'Founded PrepEve, which has trained 15,000+ students. She makes sure'),
+    (r'(One of the highest-rated trainers in student reviews), with 8\+ years of experience\.', r'\1.'),
+    (r'(and still teaches\.) 8\+ years of experience\.', r'\1'),
+    (r'(15,000\+ students)\. Still teaches, with 8\+ years of experience\.', r'\1, and still teaches.'),
+    (r'<b>8\+ years</b> of experience', '<b>15,000+</b> students trained'),
+    (r'She has over 8 years of experience and teaches IELTS', 'She still teaches IELTS'),
+    (r'\s*<span class="badge">8\+ years of experience</span>', ''),
+    (r'trainer with over 8 years of experience and a Regulated', 'trainer and a Regulated'),
+    # same photo size for every trainer
+    (r'\.trainer \.avatar-photo\{width:72px;height:72px\}(?!\.x)', '.trainer .avatar-photo{width:96px;height:96px}'),
+    (r'\.trainer\.tr-founder \.avatar-photo\{width:96px;height:96px\}\.trainer\.tr-founder h3\{font-size:1\.35rem\}', '.trainer.tr-founder{position:relative}.trainer.tr-founder .tr-pill{position:absolute;right:16px;top:16px;margin:0;font-size:.68rem;padding:5px 10px}'),
     # llms.txt
     (r'Trainers: Jennifer \(IELTS\)', 'Trainers: Jennifer (IELTS; %s)' % (J + E)),
     (r'(CELPIP; Reading and Speaking specialist)\)', r'\1; %s)' % (A + E)),
@@ -46,6 +58,8 @@ for f in sorted(set(glob.glob(root + '/**/index.html', recursive=True)) | {root 
         if '<div class="tr-stats">' in b and re.search(r'%s</b> of experience</span></div>%s' % (J if 'Jennifer' in a else A, a.strip('()')), s):
             continue
         s, n = re.subn(a, b, s); used[i] += n
+    if 'class="ft2-n"' in s and 'class="trs-av"' in s and 'same-photo' not in s:
+        s = s.replace('</head>', '<style>/* same-photo */.trs-av{flex-basis:96px!important;width:96px!important;height:96px!important;box-sizing:border-box;border:4px solid var(--bg-3)}.ft2 img{box-sizing:border-box;width:96px!important;height:96px!important}</style></head>', 1)
     if s != o:
         open(f, 'w', encoding='utf-8').write(s); files += 1; print('  ', os.path.relpath(f, root))
 print(files, 'files; rules not used:', [RULES[i][0] for i, n in enumerate(used) if not n])
