@@ -1,7 +1,9 @@
 /* Sign-up step for the free mock test: checks the name and number, saves the lead, then opens the test. */
 (function () {
 'use strict';
-var SHEET = 'https://script.google.com/macros/s/AKfycbxV6D1QlPWjlPg7QNH4RBQb3PoyisOElpEaKW_mbFkVkyeBfIJKPi7eiGfO42jUSTYLzg/exec', TEST = '/ielts-mock-test/test-1';
+var SHEET = 'https://script.google.com/macros/s/AKfycbxV6D1QlPWjlPg7QNH4RBQb3PoyisOElpEaKW_mbFkVkyeBfIJKPi7eiGfO42jUSTYLzg/exec';
+var X = document.getElementById('gate').getAttribute('data-exam') || 'ielts', NAMES = { ielts: 'IELTS', pte: 'PTE', celpip: 'CELPIP', french: 'French' }, MAX = X === 'ielts' ? 1 : 3;
+var num = Math.max(1, Math.min(MAX, parseInt((/[?&]t=(\d+)/.exec(location.search) || [])[1], 10) || 1)), TEST = '/' + X + '-mock-test/test-' + num;
   /* [code, flag, name, calling code, example number, national number pattern (without the leading 0)] */
   var C = [
     ['IN', '🇮🇳', 'India', '91', '98765 43210', /^[6-9]\d{9}$/],
@@ -65,7 +67,7 @@ function bad(el, on) { el.setAttribute('aria-invalid', on ? 'true' : 'false'); d
 try { old = JSON.parse(localStorage.getItem('pe_mock_user') || '{}') || {}; } catch (e) {}
 if (old.name) {
   var b = document.getElementById('g-back'); b.hidden = false;
-  b.querySelector('b').textContent = old.name;
+  b.querySelector('b').textContent = old.name; b.querySelector('a').href = TEST;
 } else if (/[?&]need=1/.test(location.search)) { top.textContent = 'Enter your name and WhatsApp number to open the test.'; top.hidden = false; }
 window.addEventListener('pageshow', function () { btn.disabled = false; btn.textContent = 'Start the test'; });
 
@@ -79,10 +81,10 @@ f.addEventListener('submit', function (e) {
   var kept = false; try { localStorage.setItem('pe_mock_user', JSON.stringify({ name: name, phone: phone })); kept = !!localStorage.getItem('pe_mock_user'); } catch (x) {}
   if (old.phone !== phone) {
     /* someone else on the same phone or laptop starts with a clean test */
-    if (old.phone) { try { localStorage.removeItem('pe_mock_1'); } catch (x) {} }
-    var url = SHEET + '?name=' + encodeURIComponent(name) + '&phone=' + encodeURIComponent(phone) + '&band=' + encodeURIComponent('Started free IELTS mock test') + '&source=ielts-mock-test-start&t=' + Date.now();
+    if (old.phone) { try { Object.keys(localStorage).forEach(function (k) { if (/^pe_(mock|pte|celpip)_/.test(k) && k !== 'pe_mock_user') localStorage.removeItem(k); }); } catch (x) {} }
+    var url = SHEET + '?name=' + encodeURIComponent(name) + '&phone=' + encodeURIComponent(phone) + '&band=' + encodeURIComponent('Started free ' + NAMES[X] + ' mock test') + '&source=' + X + '-mock-test-start&t=' + Date.now();
     try { fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (x) { new Image().src = url; }
-    if (typeof window.gtag === 'function') window.gtag('event', 'mock_test_signup', { test_id: 1, transport_type: 'beacon' });
+    if (typeof window.gtag === 'function') window.gtag('event', 'mock_test_signup', { test_id: X + '-' + num, transport_type: 'beacon' });
   }
   setTimeout(function () { location.href = TEST + (kept ? '' : '?go=1'); }, 350);
 });

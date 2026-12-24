@@ -6,7 +6,7 @@
 window.PE_TEST = {
 id: 'celpip-2',
 title: 'PrepEve CELPIP Practice Test 2',
-audio: '',            /* e.g. '/assets/mock-celpip/audio/t2/' once recordings exist */
+audio: '/assets/mock-celpip/audio/t2/',
 scene: '<img src="/assets/mock-celpip/scenes/2.webp" alt="A busy scene with many people doing different things" width="1200" height="675">',
 sceneText: '',
 

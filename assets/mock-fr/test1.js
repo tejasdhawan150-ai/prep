@@ -1,13 +1,13 @@
 /* PrepEve French practice test 1 (TEF Canada / TCF Canada style). Original content written for PrepEve.
    All people, places, companies and figures are fictional.
    Listening scripts are data: each line is [voice, speaker, text], voice F = female, M = male.
-   Recorded audio: set `audio` to a folder (for example '/assets/mock-fr/audio/test1/') holding
+   Recorded audio: set `audio` to a folder (for example '/assets/mock-fr/audio/t1/') holding
    co-intro.mp3 and one file per recording named after its id (co01.mp3 ... co10.mp3, each including
    the "Document N" announcement). Any file that is missing falls back to browser speech. */
 window.PE_TEST = {
   id: 'fr1',
   title: 'French Practice Test 1 (TEF & TCF Canada)',
-  audio: null,
+  audio: '/assets/mock-fr/audio/t1/',
 
   co: {
     intro: "Épreuve de compréhension orale. Vous allez entendre dix documents. Chaque document est diffusé une seule fois. Lisez les questions, écoutez le document, puis choisissez la bonne réponse.",
@@ -17,7 +17,7 @@ window.PE_TEST = {
         script: [['F', 'Réceptionniste', "Bonjour, ici la clinique dentaire du boulevard Saint-Laurent. Ce message est pour madame Sharma. Votre rendez-vous de jeudi à dix heures est annulé, car la dentiste est malade. Nous pouvons vous proposer lundi prochain à quatorze heures. Merci de nous rappeler pour confirmer. Bonne journée !"]],
         items: [
           { n: 1, lvl: 'A2', q: 'Pourquoi la clinique appelle-t-elle madame Sharma ?',
-            o: ['Pour confirmer son rendez-vous de jeudi.', 'Pour lui demander de payer une facture.', 'Pour annuler son rendez-vous et lui proposer une autre date.', 'Pour lui donner les résultats d\u2019un examen.'], a: 'C',
+            o: ['Pour confirmer que son rendez-vous de jeudi est bien maintenu.', 'Pour lui demander de payer la facture de sa dernière visite.', 'Pour annuler son rendez-vous et lui proposer une autre date.', 'Pour lui donner les résultats d\u2019un examen.'], a: 'C',
             why: 'The receptionist says the Thursday appointment \u00ab est annulé \u00bb because the dentist is ill, and offers \u00ab lundi prochain à quatorze heures \u00bb instead.' }
         ] },
       { id: 'co02', title: 'Document 2', type: 'Short messages', acc: 'FR', read: 10, answer: 8,
@@ -58,7 +58,7 @@ window.PE_TEST = {
         intro: 'A phone call about a flat for rent.',
         script: [
           ['F', 'Propriétaire', "Allô ?"],
-          ['M', 'Locataire', "Bonjour, madame. Je vous appelle au sujet de l'appartement à louer sur la rue Laurier. Est-ce qu'il est toujours disponible ?"],
+          ['M', 'Locataire', "Bonjour, madame. Je vous appelle au sujet de l'appartement à louer, rue Laurier. Est-ce qu'il est toujours disponible ?"],
           ['F', 'Propriétaire', "Oui, il est libre à partir du premier juillet. C'est un appartement de deux chambres, au troisième étage, sans ascenseur."],
           ['M', 'Locataire', "D'accord. Et le loyer, c'est combien par mois ?"],
           ['F', 'Propriétaire', "Mille quatre cent cinquante dollars, chauffage inclus. L'électricité est à votre charge."],
@@ -122,7 +122,7 @@ window.PE_TEST = {
         items: [
           { n: 13, lvl: 'B2', q: 'Selon la linguiste, quel avantage les adultes ont-ils sur les enfants ?',
             o: ['Ils progressent souvent plus vite au début.', 'Ils acquièrent plus facilement un accent natif.', 'Ils retiennent mieux le vocabulaire à long terme.', 'Ils ont moins peur de faire des erreurs.'], a: 'A',
-            why: '\u00ab Les adultes progressent souvent plus vite au début \u00bb, because they organise their learning and understand grammar better. A native accent (B) is the children\u2019s advantage, introduced by \u00ab en revanche \u00bb as a contrast.' },
+            why: '\u00ab Les adultes progressent souvent plus vite au début \u00bb, because they organise their learning and understand grammar better. A native accent (B) is the children\u2019s advantage; \u00ab en revanche \u00bb (on the other hand) then introduces the adults\u2019 one.' },
           { n: 14, lvl: 'B2', q: 'D\u2019après elle, qu\u2019est-ce qui compte le plus pour réussir ?',
             o: ['Le talent pour les langues.', 'De longues séances d\u2019étude le week-end.', 'Une pratique régulière, un peu chaque jour.', 'Commencer avant l\u2019âge de trente ans.'], a: 'C',
             why: '\u00ab Moins le talent que la régularité \u00bb means regularity matters more than talent: \u00ab vingt minutes par jour valent mieux que trois heures le samedi \u00bb.' },
@@ -137,14 +137,14 @@ window.PE_TEST = {
     time: 1500,
     docs: [
       { title: 'Document 1', type: 'Notices and short texts',
-        html: '<div class="pm-notice"><p class="pm-nh">AVIS AUX LOCATAIRES</p><p>Le mardi 14 mars, l\u2019eau sera coupée dans tout l\u2019immeuble de 9 h à 13 h en raison de travaux de plomberie.</p><p>Nous vous conseillons de prévoir des réserves d\u2019eau.</p><p>Merci de votre compréhension.<br>La gestion de l\u2019immeuble</p></div>',
+        html: '<div class="pm-notice"><p class="pm-nh">AVIS AUX LOCATAIRES</p><p>Le mardi 14 mars, l\u2019eau sera coupée dans tout l\u2019immeuble de 9 h à 13 h en raison de travaux de plomberie.</p><p>Nous vous conseillons de prévoir des réserves d\u2019eau.</p><p>Merci de votre compréhension.<br>Le gestionnaire de l\u2019immeuble</p></div>',
         items: [
           { n: 1, lvl: 'A2', q: 'Que se passera-t-il le 14 mars ?',
             o: ['L\u2019immeuble sera fermé toute la journée.', 'Il n\u2019y aura pas d\u2019eau pendant quelques heures.', 'Les locataires devront payer les travaux.', 'Les locataires devront quitter leur appartement.'], a: 'B',
             why: '\u00ab L\u2019eau sera coupée\u2026 de 9 h à 13 h \u00bb: four hours without water, not a whole day, and nothing about paying or leaving.' }
         ] },
       { title: 'Document 2', type: 'Notices and short texts',
-        html: '<div class="pm-notice"><p class="pm-nh">À VENDRE</p><p>Vélo pour enfant (6 à 9 ans), très bon état, casque inclus. 80 $.</p><p>À récupérer à Laval. Écrivez-moi à s.tremblay@exemple.ca \u2013 pas d\u2019appels, s\u2019il vous plaît.</p><p>Sophie</p></div>',
+        html: '<div class="pm-notice"><p class="pm-nh">À VENDRE</p><p>Vélo pour enfant (6 à 9 ans), très bon état, casque inclus. 80 $.</p><p>À récupérer à Laval. Écrivez-moi à s.tremblay@example.com \u2013 pas d\u2019appels, s\u2019il vous plaît.</p><p>Sophie</p></div>',
         items: [
           { n: 2, lvl: 'A2', q: 'Comment faut-il contacter Sophie ?',
             o: ['Par téléphone.', 'En passant chez elle à Laval.', 'Par courriel.', 'Par texto.'], a: 'C',
@@ -175,13 +175,13 @@ window.PE_TEST = {
         html: '<div class="pm-mail"><p class="pm-mh"><b>De :</b> Isabelle Gagnon, Ressources humaines<br><b>À :</b> Arjun Mehta<br><b>Objet :</b> Votre première journée chez Logistique Boréal</p><p>Bonjour Monsieur Mehta,</p><p>Nous sommes heureux de vous accueillir dans notre équipe à partir du lundi 3 février. Votre première journée commencera à 8 h 30 à la réception de notre siège social, au 250, rue Principale. Votre superviseure, Mme Nadia Roy, vous fera visiter les locaux et vous présentera à vos collègues.</p><p>La matinée sera consacrée à la formation obligatoire en santé et sécurité au travail ; prévoyez des chaussures fermées. L\u2019après-midi, vous recevrez votre ordinateur portable et vos accès informatiques.</p><p>Merci d\u2019apporter une pièce d\u2019identité avec photo ainsi qu\u2019un spécimen de chèque pour le dépôt direct de votre salaire. Le stationnement est gratuit pour les employés ; vous devrez toutefois demander une vignette à la réception.</p><p>Au plaisir de vous rencontrer,</p><p>Isabelle Gagnon<br>Ressources humaines, Logistique Boréal</p></div>',
         items: [
           { n: 6, lvl: 'B1', q: 'Quel est le but principal de ce courriel ?',
-            o: ['Proposer un entretien d\u2019embauche.', 'Demander des documents pour un contrat de location.', 'Présenter les résultats d\u2019une formation.', 'Expliquer à un nouvel employé le déroulement de sa première journée.'], a: 'D',
+            o: ['Inviter un candidat à un entretien d\u2019embauche au siège social.', 'Demander des documents pour un contrat de location.', 'Présenter à un employé les résultats de sa formation en santé et sécurité.', 'Expliquer à un nouvel employé le déroulement de sa première journée.'], a: 'D',
             why: 'Mr Mehta is already hired (\u00ab heureux de vous accueillir dans notre équipe \u00bb); the email sets out his first day: start time, training, equipment and what to bring.' },
           { n: 7, lvl: 'B1', q: 'Que fera M. Mehta le matin de sa première journée ?',
             o: ['Il recevra son ordinateur portable.', 'Il rencontrera les clients de l\u2019entreprise.', 'Il suivra une formation en santé et sécurité.', 'Il signera son contrat de travail.'], a: 'C',
             why: '\u00ab La matinée sera consacrée à la formation obligatoire en santé et sécurité \u00bb. The computer comes in the afternoon (\u00ab l\u2019après-midi \u00bb).' },
           { n: 8, lvl: 'B1', q: 'Que doit-il faire pour pouvoir se garer ?',
-            o: ['Demander une vignette à la réception.', 'Payer un abonnement mensuel.', 'Envoyer un spécimen de chèque.', 'Se garer dans la rue.'], a: 'A',
+            o: ['Demander une vignette à la réception.', 'Payer un abonnement mensuel.', 'Envoyer un spécimen de chèque.', 'Téléphoner à Mme Roy.'], a: 'A',
             why: 'Parking is free, but \u00ab vous devrez toutefois demander une vignette à la réception \u00bb. The void cheque (\u00ab spécimen de chèque \u00bb) is for his salary.' }
         ] },
       { title: 'Document 7', type: 'Practical information',
@@ -201,10 +201,10 @@ window.PE_TEST = {
             o: ['La productivité doit rester la même.', 'Les salaires baissent de vingt pour cent.', 'Les employés travaillent dix heures par jour.', 'Seules les grandes entreprises peuvent participer.'], a: 'A',
             why: '\u00ab À condition que la productivité reste stable. \u00bb Pay does not fall (\u00ab sans baisse de salaire \u00bb), and 32 hours over four days is 8 hours a day, not 10.' },
           { n: 12, lvl: 'B2', q: 'Quel problème l\u2019article signale-t-il pour les hôpitaux et les commerces ?',
-            o: ['Les employés refusent de travailler moins.', 'La loi interdit ce modèle dans ces secteurs.', 'Les clients préfèrent la semaine de cinq jours.', 'Il faudrait embaucher plus de personnel, ce qui coûte plus cher.'], a: 'D',
+            o: ['Les employés refusent de travailler moins, de peur de gagner moins.', 'La loi interdit ce modèle dans ces secteurs.', 'Les clients préfèrent la semaine de cinq jours.', 'Il faudrait embaucher plus de personnel, ce qui coûte plus cher.'], a: 'D',
             why: 'Where staff must always be present, \u00ab réduire le temps de travail oblige à embaucher davantage, ce qui fait grimper les coûts \u00bb (pushes costs up).' },
           { n: 13, lvl: 'B2', q: 'Que pense la sociologue Marie-Ève Bastien ?',
-            o: ['La semaine de quatre jours devrait devenir obligatoire.', 'Les différents emplois ont besoin de modes d\u2019organisation différents.', 'La semaine de cinq jours reste le meilleur modèle.', 'Il faut attendre d\u2019autres études avant de décider.'], a: 'B',
+            o: ['La semaine de quatre jours devrait devenir obligatoire dans toutes les entreprises.', 'Les différents emplois ont besoin de modes d\u2019organisation différents.', 'La semaine de cinq jours reste le meilleur modèle.', 'Il faut attendre d\u2019autres études avant de décider.'], a: 'B',
             why: '\u00ab Un seul modèle\u2026 ne peut plus répondre à la diversité des emplois \u00bb: one model cannot suit every kind of job, so different jobs need different arrangements.' }
         ] },
       { title: 'Document 9', type: 'Opinion text',
@@ -214,7 +214,7 @@ window.PE_TEST = {
             o: ['Elle l\u2019a approuvée immédiatement.', 'Elle la trouvait trop tardive.', 'Elle a demandé une exception pour son fils.', 'Elle doutait de son utilité.'], a: 'D',
             why: '\u00ab J\u2019étais sceptique \u00bb: taking phones away seemed to her \u00ab aussi vain que de vouloir arrêter la marée \u00bb (as pointless as trying to stop the tide). She changed her mind later.' },
           { n: 15, lvl: 'B2', q: 'Que veut montrer l\u2019auteure avec la phrase \u00ab On n\u2019apprend pas à nager en se jetant dans un torrent \u00bb ?',
-            o: ['On apprend mieux à se contrôler dans un cadre protégé, sans tentation permanente.', 'Les élèves devraient faire plus de sport.', 'La technologie est dangereuse et doit être interdite partout.', 'Les jeunes apprennent mieux seuls, par l\u2019expérience.'], a: 'A',
+            o: ['On apprend mieux à se contrôler dans un cadre protégé, sans tentation permanente.', 'Les élèves devraient faire plus de sport.', 'La technologie est dangereuse et devrait être interdite partout, pas seulement à l\u2019école.', 'Les jeunes apprennent mieux à gérer leur temps d\u2019écran seuls, par leur propre expérience.'], a: 'A',
             why: 'The image means you learn a skill somewhere safe first. She agrees teenagers must learn to manage screen time, but \u00ab cet apprentissage est impossible quand la tentation est permanente \u00bb. She also says school should not \u00ab diaboliser la technologie \u00bb, so C is wrong.' }
         ] }
     ]

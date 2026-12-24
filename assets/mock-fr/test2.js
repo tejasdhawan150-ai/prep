@@ -7,7 +7,7 @@
 window.PE_TEST = {
   id: 'fr2',
   title: 'French Practice Test 2 (TEF & TCF Canada)',
-  audio: null,
+  audio: '/assets/mock-fr/audio/t2/',
 
   co: {
     intro: "Épreuve de compréhension orale. Vous allez entendre dix documents. Chaque document est diffusé une seule fois. Lisez les questions, écoutez le document, puis choisissez la bonne réponse.",
@@ -59,7 +59,7 @@ window.PE_TEST = {
         intro: 'A phone call to a restaurant.',
         script: [
           ['F', 'Employée', "Restaurant Le Vieux Moulin, bonsoir."],
-          ['M', 'Client', "Bonsoir. J'aimerais réserver une table samedi soir, pour douze personnes. On fête la retraite de ma mère."],
+          ['M', 'Client', "Bonsoir. J'aimerais réserver une table pour douze personnes, samedi soir. On fête la retraite de ma mère."],
           ['F', 'Employée', "Samedi, à dix-neuf heures, nous sommes complets. Mais il me reste de la place à dix-sept heures trente ou à vingt heures trente."],
           ['M', 'Client', "Vingt heures trente, c'est trop tard pour les petits. Disons dix-sept heures trente."],
           ['F', 'Employée', "Très bien. Pour les groupes, nous proposons un menu à trente-cinq dollars par personne, boissons non comprises."],
@@ -129,7 +129,7 @@ window.PE_TEST = {
             why: 'They wake up « en pleine forme », then « se mettent à douter » because of a bad score, and in the end they really do sleep badly. The watch creates the worry.' },
           { n: 15, lvl: 'B2', q: 'Quelle habitude lui paraît la plus importante ?',
             o: ['Se coucher tôt tous les soirs.', 'Se lever chaque jour à la même heure.', 'Lire un livre plutôt que de regarder un écran.', 'Dormir dans une chambre fraîche.'], a: 'B',
-            why: 'She would start with the time you get up (« celle du lever »): « la même tous les jours ». The cool bedroom and the book « vient ensuite », and people talk too much about bedtime.' }
+            why: 'She would start with the time you get up (« celle du lever »): « la même tous les jours ». The cool bedroom and the book are less important (« tout cela vient ensuite »), and people talk too much about bedtime.' }
         ] }
     ]
   },
@@ -173,7 +173,7 @@ window.PE_TEST = {
             why: 'Watering is allowed « avant 9 h et après 18 h seulement », so not at noon. The tools are « à la disposition de tous » (everyone can use them).' }
         ] },
       { title: 'Document 6', type: 'Emails',
-        html: '<div class="pm-mail"><p class="pm-mh"><b>De :</b> Marc-Antoine Lévesque, enseignant<br><b>À :</b> Parents de la classe de 3<sup>e</sup> année<br><b>Objet :</b> Notre journée à la ferme</p><p>Bonjour à tous,</p><p>Le jeudi 22 mai, notre classe visitera la ferme des Trois Collines. Les enfants découvriront le travail des producteurs de lait et participeront à un atelier de fabrication de fromage.</p><p>L’autobus partira de l’école à 8 h 45 précises. Nous serons de retour vers 15 h, avant la fin des cours.</p><p>Chaque enfant doit apporter un repas froid, une bouteille d’eau et des bottes, car le terrain est souvent boueux. Inutile de prévoir de l’argent : l’école paie toute la sortie.</p><p>Il nous manque encore deux parents pour accompagner le groupe. Si vous êtes disponible, répondez à ce courriel avant le 9 mai. Pour les autres, il suffit de signer l’autorisation ci-jointe et de la glisser dans l’agenda de votre enfant.</p><p>Merci de votre collaboration,</p><p>Marc-Antoine Lévesque</p></div>',
+        html: '<div class="pm-mail"><p class="pm-mh"><b>De :</b> Marc-Antoine Lévesque, enseignant<br><b>À :</b> Parents de la classe de 3<sup>e</sup> année<br><b>Objet :</b> Notre journée à la ferme</p><p>Bonjour à tous,</p><p>Le jeudi 22 mai, notre classe visitera la ferme des Trois Collines. Les enfants découvriront le travail des producteurs de lait et participeront à un atelier de fabrication de fromage.</p><p>L’autobus partira de l’école à 8 h 45 précises. Nous serons de retour vers 15 h, avant la fin des cours.</p><p>Chaque enfant doit apporter un repas froid, une bouteille d’eau et des bottes, car le terrain est souvent boueux. Inutile de prévoir de l’argent : l’école paie toute la sortie.</p><p>Il nous manque encore deux parents pour accompagner le groupe. Si vous êtes disponible, répondez à ce courriel avant le 9 mai. Pour les autres, il suffit de signer l’autorisation ci-jointe et de la glisser dans l’agenda de leur enfant.</p><p>Merci de votre collaboration,</p><p>Marc-Antoine Lévesque</p></div>',
         items: [
           { n: 6, lvl: 'B1', q: 'Pourquoi l’enseignant écrit-il aux parents ?',
             o: ['Pour leur demander de payer une visite.', 'Pour leur annoncer qu’une visite est reportée.', 'Pour leur donner les détails d’une sortie scolaire.', 'Pour les remercier d’avoir accompagné la classe.'], a: 'C',

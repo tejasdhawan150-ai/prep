@@ -7,7 +7,7 @@
 window.PE_TEST = {
   id: 'fr3',
   title: 'French Practice Test 3 (TEF & TCF Canada)',
-  audio: null,
+  audio: '/assets/mock-fr/audio/t3/',
 
   co: {
     intro: "Épreuve de compréhension orale. Vous allez entendre dix documents. Chaque document est diffusé une seule fois. Lisez les questions, écoutez le document, puis choisissez la bonne réponse.",
@@ -87,7 +87,7 @@ window.PE_TEST = {
           ['F', 'Nadia', "La mienne est en réparation jusqu'à la fin du mois. On pourrait prendre la tienne pour commencer, et je m'occuperais de l'essence."],
           ['M', 'Paul', "Ça me va. Je passe te prendre lundi, à sept heures et quart."]],
         items: [
-          { n: 8, lvl: 'B1', q: 'Que va changer Nadia pour voyager avec Paul ?',
+          { n: 8, lvl: 'B1', q: 'Qu’est-ce que Nadia va changer pour voyager avec Paul ?',
             o: ['La garderie de sa fille.', 'Son lieu de travail.', 'Sa voiture.', 'Ses horaires.'], a: 'D',
             why: 'Paul starts at eight, not nine, and Nadia says « je peux commencer plus tôt ». The childcare centre stays the same; she will just finish in time to collect her daughter.' },
           { n: 9, lvl: 'B1', q: 'Comment vont-ils s’organiser au début ?',
@@ -198,13 +198,13 @@ window.PE_TEST = {
             why: 'You can send someone else for the other items, but not for skis and skates, « car il est important de les essayer » (to try them on).' }
         ] },
       { title: 'Document 8', type: 'Article',
-        html: '<h4 class="pm-at">Bureaux partagés : quand plus personne n’a sa place</h4><p>Chez l’assureur Clairval, les photos de famille ont disparu des bureaux. Depuis le printemps, aucun des trois cents employés n’a plus de place attitrée : le matin, chacun s’installe là où il trouve une table libre.</p><p>Pour la direction, le calcul est simple. À cause du télétravail, un bureau sur deux restait vide. En supprimant les places fixes, l’entreprise a pu quitter deux étages sur cinq. Elle espérait aussi que le hasard ferait naître des conversations entre des services qui ne se parlaient jamais.</p><p>Sur ce dernier point, le bilan est décevant. Les membres d’une même équipe arrivent de plus en plus tôt pour s’asseoir ensemble, et les vieilles habitudes sont vite revenues. « On m’avait promis la liberté, soupire Karine, comptable. En fait, je commence chaque journée par une chasse au trésor. »</p><p>L’ergonome Philippe Tran ne condamne pas la formule pour autant. Selon lui, elle peut convenir aux gens qui se déplacent beaucoup, à condition de consulter les employés avant de déplacer les meubles. « Trop d’entreprises annoncent une révolution, dit-il, alors qu’elles veulent surtout payer moins de loyer. »</p>',
+        html: '<h4 class="pm-at">Bureaux partagés : quand plus personne n’a sa place</h4><p>Chez l’assureur Clairval, les photos de famille ont disparu des bureaux. Depuis le printemps, aucun des trois cents employés n’a plus de place attitrée : le matin, chacun s’installe là où il trouve une table libre.</p><p>Pour la direction, le calcul est simple. À cause du télétravail, un bureau sur deux restait vide. En supprimant les places fixes, l’entreprise a pu quitter deux étages sur cinq. Elle espérait aussi que le hasard ferait naître des conversations entre des services qui ne se parlaient jamais.</p><p>Sur ce dernier point, le bilan est décevant. Les membres d’une même équipe arrivent de plus en plus tôt pour s’asseoir ensemble, et les vieilles habitudes sont vite revenues. « On m’avait promis la liberté, soupire Karine, comptable. En fait, je commence chaque journée par une chasse au trésor. »</p><p>L’ergonome Philippe Tran ne condamne pas la formule pour autant. Selon lui, elle peut convenir aux gens qui sont souvent sur la route, à condition que l’on consulte les employés avant de déplacer les meubles. « Trop d’entreprises annoncent une révolution, dit-il, alors qu’elles veulent surtout payer moins de loyer. »</p>',
         items: [
           { n: 11, lvl: 'B2', q: 'Quel objectif de la direction n’a pas été atteint ?',
             o: ['Occuper moins d’étages.', 'Rapprocher les différents services.', 'Développer le télétravail.', 'Faire venir les employés plus tôt.'], a: 'B',
             why: 'The company hoped for conversations « entre des services qui ne se parlaient jamais », but « sur ce dernier point, le bilan est décevant »: teams still sit together. It did give up two floors out of five.' },
           { n: 12, lvl: 'B2', q: 'De quoi Karine se plaint-elle ?',
-            o: ['Elle perd du temps à trouver une place.', 'Elle ne peut plus travailler chez elle.', 'Elle égare souvent ses affaires.', 'Elle doit partager son bureau avec une collègue.'], a: 'A',
+            o: ['Elle perd du temps à chercher une place.', 'Elle ne peut plus travailler chez elle.', 'Elle égare souvent ses affaires.', 'Elle doit partager son bureau avec une collègue.'], a: 'A',
             why: 'She starts each day with « une chasse au trésor » (a treasure hunt): she has to look for a free table. « On m’avait promis la liberté » shows she is disappointed.' },
           { n: 13, lvl: 'B2', q: 'Que reproche Philippe Tran à certaines entreprises ?',
             o: ['De refuser les nouvelles formes d’organisation.', 'De demander trop souvent l’avis des employés.', 'De cacher leurs vraies raisons.', 'De ne pas acheter de meubles adaptés.'], a: 'C',
@@ -241,7 +241,7 @@ window.PE_TEST = {
       open: "Club de randonnée Les Grands Pas, bonjour ! Que puis-je faire pour vous ?",
       matches: 'Matches TEF Canada Speaking Section A (obtenir des informations) and TCF Canada Speaking Task 2 (exercice en interaction).' },
     t2: { label: 'Task 2', title: 'Donner son opinion et la défendre', prep: 60, speak: 150, reply: 90,
-      topic: '« Il vaut mieux louer son logement que l’acheter. »',
+      topic: '« Il vaut mieux louer son logement que de l’acheter. »',
       task: 'Êtes-vous d’accord ? Donnez votre opinion et défendez-la avec des arguments et des exemples.',
       help: 'Speak for up to 2½ minutes. The examiner will then challenge you, and you have up to 1½ minutes to defend your view.',
       open: "Je vous écoute. Qu'en pensez-vous ?",

@@ -432,7 +432,7 @@
       ]
     },
     {
-      "source": "/((?!practice-room|ielts-mock-test/test-).*)",
+      "source": "/((?!practice-room|ielts-mock-test/test-|pte-mock-test/test-|celpip-mock-test/test-|french-mock-test/test-).*)",
       "headers": [
         {
           "key": "Permissions-Policy",
@@ -468,6 +468,33 @@
       ]
     },
     {
+      "source": "/pte-mock-test/test-(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/celpip-mock-test/test-(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/french-mock-test/test-(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -477,7 +504,7 @@
       ]
     },
     {
-      "source": "/assets/mock/(audio|video)/(.*)",
+      "source": "/assets/(mock|mock-pte|mock-celpip|mock-fr)/(audio|video|scenes)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

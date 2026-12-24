@@ -100,7 +100,7 @@ window.PE_TEST = {
         items: [
           { n: 10, lvl: 'B1', q: 'Quelle est la nouveauté à partir du premier mai ?',
             o: ['Le jour de la collecte change.', 'Les sacs en plastique sont interdits.', 'Le camion passe plus souvent.', 'Les bacs deviennent payants.'], a: 'C',
-            why: 'The lorry will come « chaque semaine, et non plus toutes les deux semaines ». It is still Wednesday, plastic bags « restent interdits » (already banned), and a second bin is free.' }
+            why: 'The lorry will come « chaque semaine, et non plus toutes les deux semaines ». It is still Wednesday, plastic bags « restent interdits » (already banned), and another bin is free.' }
         ] },
       { id: 'co09', title: 'Document 9', type: 'News report', acc: 'CA', read: 20, answer: 15,
         intro: 'A radio news report.',
@@ -119,7 +119,7 @@ window.PE_TEST = {
           ['M', 'Journaliste', "Madame Okoye, vous étudiez le gaspillage alimentaire. Qui jette le plus : les magasins, les restaurants ou nous ?"],
           ['F', 'Chercheuse', "On montre volontiers du doigt les supermarchés, parce que leurs poubelles se voient. Mais une grande partie du gaspillage a lieu à la maison, en silence : un yaourt oublié, une salade fanée, un reste de pâtes. Et quand j'interroge les familles, chacune est persuadée que ce sont les voisins qui jettent."],
           ['M', 'Journaliste', "Les dates sur les emballages y sont-elles pour quelque chose ?"],
-          ['F', 'Chercheuse', "Tout à fait. La mention meilleur avant nous parle de qualité, pas de danger. Passé cette date, un biscuit sera peut-être moins croustillant, c'est tout. Pourtant, beaucoup de gens le jettent sans même ouvrir le paquet."],
+          ['F', 'Chercheuse', "Tout à fait. La mention meilleur avant, c'est une question de qualité, pas de danger. Passé cette date, un biscuit sera peut-être moins croustillant, c'est tout. Pourtant, beaucoup de gens le jettent sans même ouvrir le paquet."],
           ['M', 'Journaliste', "Que conseillez-vous aux familles ?"],
           ['F', 'Chercheuse', "On recommande toujours de faire une liste avant d'aller au magasin. Très bien, mais encore faut-il savoir ce qu'on a déjà ! Moi, je propose une soirée par semaine sans courses et sans recette : on ouvre le réfrigérateur et on se débrouille avec ce qui reste. On découvre vite tout ce qu'on achète pour rien."]],
         items: [
@@ -175,7 +175,7 @@ window.PE_TEST = {
             why: 'The room is open « de 7 h à 22 h » and « un lavage dure une heure », so the wash would not be finished before closing time. He already has a card.' }
         ] },
       { title: 'Document 6', type: 'Emails',
-        html: '<div class="pm-mail"><p class="pm-mh"><b>De :</b> Josée Bergeron, Meubles Horizon<br><b>À :</b> David Kowalski<br><b>Objet :</b> Votre commande du 4 avril</p><p>Bonjour Monsieur Kowalski,</p><p>La table que vous avez commandée devait vous être livrée ce vendredi. Malheureusement, au moment de l’emballer, nous avons remarqué qu’un des pieds était abîmé. Notre atelier vous en fabrique une nouvelle, ce qui prendra environ trois semaines.</p><p>Vos six chaises, elles, sont prêtes. Souhaitez-vous les recevoir vendredi, comme prévu, ou préférez-vous attendre et tout recevoir en même temps ? Merci de nous répondre d’ici mercredi.</p><p>Pour nous faire pardonner, nous vous rendons les 60 $ que vous avez payés pour le transport. Cette somme sera versée sur votre carte de crédit ; vous n’avez rien à faire.</p><p>Bien sûr, si vous préférez annuler votre commande, nous vous rembourserons la totalité.</p><p>Avec toutes nos excuses,</p><p>Josée Bergeron<br>Service à la clientèle</p></div>',
+        html: '<div class="pm-mail"><p class="pm-mh"><b>De :</b> Josée Bergeron, Meubles Horizon<br><b>À :</b> David Kowalski<br><b>Objet :</b> Votre commande du 4 avril</p><p>Bonjour Monsieur Kowalski,</p><p>La table que vous avez commandée devait vous être livrée ce vendredi. Malheureusement, au moment de l’emballer, nous avons remarqué qu’un des pieds était abîmé. Notre atelier vous en fabrique une nouvelle, ce qui prendra environ trois semaines.</p><p>Vos six chaises, elles, sont prêtes. Souhaitez-vous les recevoir vendredi, comme prévu, ou préférez-vous attendre et tout recevoir en même temps ? Merci de nous répondre d’ici mercredi.</p><p>Pour nous faire pardonner, nous vous rendons les 60 $ que vous avez payés pour le transport. Cette somme sera versée sur votre carte de crédit ; vous n’avez rien à faire.</p><p>Bien sûr, si vous préférez annuler votre commande, nous vous rembourserons la totalité du montant.</p><p>Avec toutes nos excuses,</p><p>Josée Bergeron<br>Service à la clientèle</p></div>',
         items: [
           { n: 6, lvl: 'B1', q: 'Pourquoi la table n’arrivera-t-elle pas vendredi ?',
             o: ['Elle avait un défaut.', 'Elle n’a pas été payée.', 'Elle n’est plus fabriquée.', 'Elle a été vendue à un autre client.'], a: 'A',
@@ -193,7 +193,7 @@ window.PE_TEST = {
           { n: 9, lvl: 'B1', q: 'À quoi sert la photo demandée ?',
             o: ['À vérifier que l’endroit convient.', 'À choisir l’espèce de l’arbre.', 'À prouver qu’on est propriétaire.', 'À participer à un concours.'], a: 'A',
             why: 'The photo shows « l’endroit prévu » so that an employee can check « que l’arbre aura assez d’espace ». Tenants prove they have permission with a written agreement, not with the photo.' },
-          { n: 10, lvl: 'B1', q: 'Que devront faire les personnes qui reçoivent un arbre ?',
+          { n: 10, lvl: 'B1', q: 'Que devront faire les personnes qui recevront un arbre ?',
             o: ['Payer la livraison.', 'Le planter elles-mêmes.', 'Attendre la visite d’un jardinier.', 'Aider à la distribution.'], a: 'B',
             why: 'The town « ne livre pas les arbres et ne les plante pas ». Gardeners will only show how to do it, on 3 May, behind the town hall.' }
         ] },
@@ -204,7 +204,7 @@ window.PE_TEST = {
             o: ['La protection de l’environnement.', 'La qualité des vêtements proposés.', 'La rapidité de la livraison.', 'La variété à un prix raisonnable.'], a: 'D',
             why: 'They mainly talk about « changer de style sans se ruiner » (without spending a fortune). The environment comes « loin derrière » (far behind).' },
           { n: 12, lvl: 'B2', q: 'Selon l’article, dans quel cas la location est-elle peu écologique ?',
-            o: ['Quand un vêtement est porté par vingt personnes.', 'Quand on garde un vêtement tout un mois.', 'Quand un vêtement voyage pour être porté une fois.', 'Quand les clientes choisissent des vêtements chers.'], a: 'C',
+            o: ['Quand un vêtement est porté par vingt personnes.', 'Quand on garde un vêtement tout un mois.', 'Quand un vêtement voyage pour être porté une seule fois.', 'Quand les clientes choisissent des vêtements chers.'], a: 'C',
             why: 'Bringing a dress by lorry « pour une seule soirée » can pollute more than buying one and wearing it for years. Sharing one jacket between twenty people is the good side of the idea.' },
           { n: 13, lvl: 'B2', q: 'Que pense Anaïs Ferrand ?',
             o: ['La location est préférable à l’achat.', 'Il faudrait d’abord porter ce que l’on a déjà.', 'La mode durable reste trop chère pour beaucoup de gens.', 'Il faut inventer d’autres façons de consommer.'], a: 'B',

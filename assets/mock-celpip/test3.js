@@ -6,7 +6,7 @@
 window.PE_TEST = {
 id: 'celpip-3',
 title: 'PrepEve CELPIP Practice Test 3',
-audio: '',            /* e.g. '/assets/mock-celpip/audio/t3/' once recordings exist */
+audio: '/assets/mock-celpip/audio/t3/',
 scene: '<img src="/assets/mock-celpip/scenes/3.webp" alt="A busy scene with many people doing different things" width="1200" height="675">',
 sceneText: '',
 
@@ -296,4 +296,4 @@ speaking: [
 /* scene set by install */
 window.PE_TEST.scene = "<img class=\"pm-scene\" src=\"/assets/mock-celpip/scenes/3.webp\" width=\"1200\" height=\"675\" alt=\"An outdoor skating rink in a snowy city park.\" decoding=\"async\">";
 /* What the picture shows, for the AI marker only. */
-window.PE_TEST.sceneText = "An outdoor skating rink in a snowy city park. A boy in a blue jacket and yellow hat is skating on the left. Behind him are a snowman with a black hat and red scarf, and a man on one knee tying a little girl's skate at a bench. In the middle a girl in a red hat, skating with a tray of hot drinks, is about to bump into a boy in an orange jacket, and the drinks are spilling. On the right a dog in a red scarf is running across the ice and a man in a brown jacket and ordinary shoes is chasing it. A woman in a red coat takes a photo while the wind blows her blue hat away. A string of lights is coming loose from its pole.";
+window.PE_TEST.sceneText = "An outdoor skating rink in a snowy city park. A boy in a blue jacket and yellow hat is skating on the left. Behind him are a snowman with a black hat and red scarf, and a man on one knee tying a little girl's skate at a bench. In the middle a girl in a red hat, skating with a tray of hot drinks, is about to bump into a boy in an orange jacket, and the drinks are spilling. On the right a dog in a red scarf is running across the ice and a man in a brown jacket and ordinary shoes is chasing it. A woman in a red coat and a purple hat takes a photo while a blue hat flies past in the wind. A string of lights is coming loose from its pole.";
