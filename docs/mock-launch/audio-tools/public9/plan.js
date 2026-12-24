@@ -1,0 +1,12 @@
+// node plan.js -> items.json + {pte,celpip,fr}-{M,F}{k}.txt chunks. Clip files are built per item (PTE), per section (CELPIP), per document (French).
+const fs=require('fs');global.window={};const R='/home/user/prep/assets/mock-';const load=f=>{window={};delete require.cache[f];require(f);return window.PE_PTE||window.PE_TEST;};
+const items=[];const add=(x,out,v,t)=>items.push({x,out,v,t:String(t).replace(/<[^>]+>/g,'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim()});
+for(const n of [1,2,3]){let T=load(R+'pte/test'+n+'.js');T.sections.forEach(s=>s.items.forEach(i=>{if(i.type==='hiw')add('pte','t'+n+'/'+i.id,i.voice||'M',i.text.replace(/\{([^|}]*)\|([^}]*)\}/g,'$2'));else (i.audio||[]).forEach(a=>add('pte','t'+n+'/'+i.id,a[0],a[1]));}));
+T=load(R+'celpip/test'+n+'.js');T.listening.parts.forEach(p=>p.sections.forEach(s=>s.script.forEach(l=>add('celpip','t'+n+'/'+s.clip,p.speakers[l[0]].g,l[1]))));
+T=load(R+'fr/test'+n+'.js');T.co.clips.forEach(c=>c.script.forEach(l=>add('fr','t'+n+'/'+c.id,l[0],l[2])));add('fr','t'+n+'/eo-t1-open','F',T.eo.t1.open);add('fr','t'+n+'/eo-t2-open','M',T.eo.t2.open);add('fr','t'+n+'/eo-t2-push','M',T.eo.t2.push);}
+const P=load(R+'celpip/test1.js').listening;P.parts.forEach((p,i)=>add('celpip','n'+(i+1),'M',p.intro));
+add('pte','check','F','This is a sound check. If you can hear this sentence clearly, you are ready to start.');add('celpip','check','F','This is a sound check. If you can hear this clearly, you are ready to start.');
+add('fr','check','F','Bonjour ! Si vous entendez bien cette phrase, vous pouvez commencer.');add('fr','co-intro','F',load(R+'fr/test1.js').co.intro);add('fr','eo-end','M','Merci. L’épreuve d’expression orale est terminée.');
+items.forEach((x,i)=>x.id='i'+String(i).padStart(3,'0'));fs.writeFileSync('items.json',JSON.stringify(items));
+const G=' <#2#> ',ch={};let tot=0;for(const x of ['pte','celpip','fr'])for(const v of ['M','F']){const L=items.filter(i=>i.x===x&&i.v===v),sum=L.reduce((a,i)=>a+i.t.length+G.length,0),n=Math.ceil(sum/9000);let k=1,b=[],len=0;const fl=()=>{if(!b.length)return;const s=b.map(i=>i.t).join(G),nm=x+'-'+v+k;ch[nm]=b.map(i=>i.id);fs.writeFileSync(nm+'.txt',s);console.log(nm,b.length,'lines',s.length,'chars');tot+=s.length;k++;b=[];len=0;};L.forEach(i=>{if(len+i.t.length>sum/n+200&&k<n)fl();b.push(i);len+=i.t.length+G.length;});fl();}
+fs.writeFileSync('chunks.json',JSON.stringify(ch));console.log('total',tot,'cost $'+(tot/10000).toFixed(2));
