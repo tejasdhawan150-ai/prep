@@ -48,6 +48,7 @@ for f in sorted(glob.glob(W+'/**/index.html',recursive=True))+[W+'/llms.txt']:
     s=t=open(f,encoding='utf-8').read()
     if p=='how-to-book-ielts-exam/index.html':
         for a,b,n in H:
+            if a in (H[0][0],H[1][0]) and 'Retake &amp; Refund Fees' in t: continue # new title and description already in place
             k=t.count(a); assert k and (n is None or k==n),(p,k,a[:70]); t=t.replace(a,b)
     for a,b in R: t=re.sub(a,b,t)
     t=t.replace(H[0][0],H[0][1])
