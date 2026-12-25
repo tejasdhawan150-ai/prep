@@ -54,7 +54,7 @@ new = f'''<main id="main" class="art">
 <section class="co" aria-labelledby="courses">
 <h2 id="courses">What you can join</h2>
 {boxes}
-<p class="co-f">Self-Paced is ₹4,999 on its own, and comes with both live courses. Ask us for the Live Coaching and Mentorship fees.</p>
+
 <a class="btn c-wa" href="{ask}" target="_blank" rel="noopener" data-cta="{SL}-course-wa">{WA}Ask which course fits you</a>
 </section>
 
