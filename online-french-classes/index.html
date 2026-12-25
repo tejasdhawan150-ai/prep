@@ -515,6 +515,30 @@ aside.rcic-profile{display:grid;grid-template-columns:150px 1fr;gap:20px;align-i
 .art-body{font-size:1.03rem}
 }
 </style>
+<style id="tr-full">
+/* full trainer profiles */
+@media(max-width:759px){.td-u{display:none}}
+.art-body .td-in{margin:-6px 0 24px;max-width:44em;font-size:1.05rem;line-height:1.6}
+.td{display:grid;gap:18px}
+.td-c{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:18px;background:#fff;padding:24px 20px 20px}
+.td-h{display:flex;align-items:center;gap:18px;margin:0 0 18px}
+.td-h picture{flex:0 0 96px;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#EEF2F8;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--line-2)}
+.art-body .td-h picture img{display:block;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:50% 20%;border:0;border-radius:50%;box-shadow:none}
+.art-body .td-h h3{margin:0;font:800 1.4rem/1.2 var(--f-head);color:var(--ink);letter-spacing:-.015em}
+.art-body .td-h p{margin:4px 0 0;font-size:1rem;line-height:1.4;color:var(--muted)}
+.art-body .td-c dl{display:block;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.art-body .td-c dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none}
+.art-body .td-c dt{margin:0;font:400 1rem/1.45 var(--f-body);color:var(--muted)}.art-body .td-c dd{margin:0;font:600 1rem/1.45 var(--f-body);color:var(--ink)}
+.art-body .td-c h4{margin:0 0 4px;font:700 1.04rem/1.4 var(--f-head);color:var(--ink)}
+.art-body .td-t{margin:0 0 16px;font-size:1rem;line-height:1.55;color:var(--ink-2)}
+.art-body .td-c ul{list-style:none;margin:0 0 18px;padding:0}.art-body .td-c li{position:relative;margin:0 0 7px;padding:0 0 0 27px;line-height:1.5}.art-body .td-c li::before{content:"";position:absolute;left:4px;top:.34em;width:6px;height:11px;border:solid #128C4A;border-width:0 2.4px 2.4px 0;transform:rotate(43deg);background:none;border-radius:0}
+.art-body .td-b{margin:auto 0 18px;padding:12px 16px;border-radius:12px;background:#E8F6EE;color:#0B5F31;font-size:1rem;line-height:1.5}
+.art-body .td-c .btn{display:flex;width:100%;min-width:0;min-height:52px;margin:0;padding:0 14px;font-size:1.02rem;border-radius:12px;box-shadow:none;background:#fff;color:var(--blue)!important;border:1.5px solid var(--blue);text-decoration:none!important}.art-body .td-c .btn:hover{background:var(--blue-lt)}
+.td .nb{white-space:nowrap}
+@media(min-width:760px){.td-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.td-c{padding:28px 26px 24px}}
+@media(min-width:1000px){.td-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.td-3 .td-c{padding:26px 22px 22px}.td-3 .td-h{gap:14px}.td-3 .td-h picture{flex-basis:84px;width:84px;height:84px}.art-body .td-3 .td-c dl div{grid-template-columns:86px minmax(0,1fr);gap:12px}.td-2 .td-h picture{flex-basis:120px;width:120px;height:120px}.art-body .td-2 .td-h h3{font-size:1.6rem}
+@supports (grid-template-rows:subgrid){.td{grid-template-rows:repeat(6,auto);row-gap:0}.td .td-c{display:grid;grid-row:1/-1;grid-template-rows:subgrid}.art-body .td .td-b{align-self:end;margin-top:0}}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -572,9 +596,20 @@ aside.rcic-profile{display:grid;grid-template-columns:150px 1fr;gap:20px;align-i
 
 <section class="trs" aria-labelledby="ftr-h">
 <h2 id="ftr-h">Who are your online French teachers?</h2>
-<div class="trs-list">
-<div class="trs-card"><picture class="trs-av"><source srcset="/assets/img/samuel-240.webp" type="image/webp"><img src="/assets/img/samuel-240.jpg" alt="Samuel, native French-speaking trainer at PrepEve" width="120" height="120" loading="lazy"></picture><div><b>Samuel</b><span>Native French speaker · 6 years of experience</span><p>Switches easily into English, so beginners never feel lost. You speak French from the very first class.</p></div></div>
-<div class="trs-card"><picture class="trs-av"><source srcset="/assets/img/ritika-480.webp 2x, /assets/img/ritika-240.webp 1x" type="image/webp"><img src="/assets/img/ritika-240.jpg" alt="Ritika, TEF and TCF Canada trainer at PrepEve" width="120" height="120" loading="lazy"></picture><div><b>Ritika</b><span>TEF and TCF Canada specialist · 7 years of experience</span><p>C1-level French. Teaches the language and the exam strategy together, task by task, so you know what the examiner wants.</p></div></div>
+<p class="td-in">Every class is one-to-one with one of these two trainers, and your free demo class is with one of them.</p>
+<div class="td td-2">
+<article class="td-c"><div class="td-h"><picture><source srcset="/assets/img/samuel-240.webp" type="image/webp"><img src="/assets/img/samuel-240.jpg" alt="Samuel, native French-speaking trainer at PrepEve" width="120" height="120" loading="lazy"></picture><div><h3>Samuel</h3><p>Native French speaker, fluent in English</p></div></div>
+<dl><div><dt>Experience</dt><dd>6 years of teaching French</dd></div><div><dt>Teaches</dt><dd>A1 to C1, from complete beginner to advanced</dd></div><div><dt>Exams</dt><dd>DELF, TEF Canada and TCF Canada</dd></div><div><dt>Speaks</dt><dd>French (native) and English</dd></div></dl>
+<div><h4>How Samuel teaches</h4><p class="td-t">You learn French the way it is really spoken. Lessons are carefully planned and interactive: you speak from the very first class, while your listening, reading and writing grow alongside. If you get stuck, Samuel switches easily into English, so beginners never feel lost.</p></div>
+<div class="td-u"><h4>You work on</h4><ul><li>Natural pronunciation</li><li>Real conversation</li><li>Speaking confidence</li></ul></div>
+<p class="td-b"><b>Best for you if</b> you are starting from zero, or you want to sound natural when you speak.</p>
+<a class="btn" href="#enquiry">Book a free class with Samuel</a></article>
+<article class="td-c"><div class="td-h"><picture><source srcset="/assets/img/ritika-240.webp 1x, /assets/img/ritika-480.webp 2x" type="image/webp"><img src="/assets/img/ritika-240.jpg" alt="Ritika, TEF and TCF Canada trainer at PrepEve" width="120" height="120" loading="lazy"></picture><div><h3>Ritika</h3><p>TEF and TCF Canada specialist</p></div></div>
+<dl><div><dt>Experience</dt><dd>7 years of teaching French</dd></div><div><dt>French level</dt><dd>C1</dd></div><div><dt>Specialises in</dt><dd>TEF Canada and TCF Canada</dd></div><div><dt>Covers</dt><dd>Listening, reading, writing and speaking</dd></div></dl>
+<div><h4>How Ritika teaches</h4><p class="td-t">You learn the language and the exam strategy together, task by task, in all four skills. You walk into the exam knowing what the examiner wants, and feeling confident in your French.</p></div>
+<div class="td-u"><h4>You work on</h4><ul><li>Structured TEF and TCF preparation</li><li>Exam technique for every task</li><li>A clear road to NCLC 7</li></ul></div>
+<p class="td-b"><b>Best for you if</b> your goal is NCLC 7 for Canada PR.</p>
+<a class="btn" href="#enquiry">Book a free class with Ritika</a></article>
 </div>
 </section>
 
@@ -696,9 +731,6 @@ aside.rcic-profile{display:grid;grid-template-columns:150px 1fr;gap:20px;align-i
 <li><strong>Canada PR applicants</strong> targeting NCLC 7 on TEF Canada or TCF Canada. See <a href="/french-tutor-tef-tcf-canada">one-to-one French tutor for TEF and TCF Canada</a>.</li>
 <li><strong>Students and travellers</strong> who want to speak French with confidence.</li>
 </ul></div></details>
-<details class="fd"><summary><h2 id="profiles">More about Samuel and Ritika</h2></summary><div class="fd-b"><p>Every class is one-to-one with one of these trainers.</p>
-<div class="ft2"><div><p class="ft2-n">Samuel</p><p class="ft2-r">Native French speaker · Bilingual French–English</p><ul class="ft2-b"><li>Native speaker</li><li>6 years teaching</li><li>A1 to C1</li><li>DELF · TEF · TCF</li></ul><p>Learn French the way it is really spoken. Samuel is a native French speaker who switches easily into English, so even complete beginners never feel lost. For six years he has taught learners from A1 to C1 and prepared them for DELF, TEF and TCF. His lessons are carefully planned and interactive: you speak from the very first class, while he builds your listening, reading and writing alongside.</p><div class="ft2-best"><b>Best with Samuel:</b> natural pronunciation, real conversation and speaking confidence.</div><a class="ft2-cta" href="#enquiry">Book a free class with Samuel →</a></div></div>
-<div class="ft2"><div><p class="ft2-n">Ritika</p><p class="ft2-r">TEF &amp; TCF Canada specialist · C1-level French</p><ul class="ft2-b"><li>C1-level French</li><li>7 years teaching</li><li>TEF Canada</li><li>TCF Canada</li><li>Exam strategy</li></ul><p>If your goal is NCLC 7 for Canada PR, Ritika knows the road. She is a French educator with C1-level French and 7 years of experience who specialises in TEF and TCF Canada. Her method combines complete language teaching with targeted exam strategy, task by task, across listening, reading, writing and speaking, so you walk into the exam knowing what the examiner wants and feeling confident in your French.</p><div class="ft2-best"><b>Best with Ritika:</b> structured TEF and TCF preparation and exam technique for NCLC 7.</div><a class="ft2-cta" href="#enquiry">Book a free class with Ritika →</a></div></div></div></details>
 </section>
 
 <section class="fq" aria-labelledby="faq">
