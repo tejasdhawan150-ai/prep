@@ -241,7 +241,7 @@ def build(slug, place, india):
     m_which = "Hi PrepEve! " + (f"I'm in {place}. " if place else "") + \
         "Which IELTS course fits me? Please share the details and fees."
 
-    intro = ("Every IELTS test costs ₹20,900 from 1 January 2027. Find out what is holding your band down before you book again."
+    intro = ("An IELTS test costs ₹20,900 from 1 January 2027. Find out what is holding your band down before you book again."
              if india else
              "Taking the test again does not fix the mistake that costs you marks. Find out what it is before you book again.")
     days = "".join(f"<i>{d}</i>" for d in range(1, 31)) + "<i>Next: your exam</i>"

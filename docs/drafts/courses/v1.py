@@ -242,7 +242,7 @@ def build(slug, place, india):
         'or check your level in a free class')
 
     ask = (f"Hi PrepEve! {at_stop}Which IELTS course fits me? Please share the details and fees.")
-    why = (f'A free class will tell you. Every IELTS test costs {r}20,900 from 1 January 2027, so find out what to fix '
+    why = (f'A free class will tell you. An IELTS test costs {r}20,900 from 1 January 2027, so find out what to fix '
            'before you book again.' if india else
            'A free class will tell you. Find out what to fix before you book your next test.')
     return f'''{OPEN}

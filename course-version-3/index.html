@@ -400,10 +400,14 @@
 .k-p dl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 20px!important;margin:0!important}.art-body .k-p dl div{margin:0;padding:0;border:0}
 .art-body .k-p dt{margin:0;font:800 1.3rem/1.2 var(--f-head);color:var(--ink)}.art-body .k-p dd{margin:3px 0 0;font-size:.97rem;line-height:1.4;color:var(--ink-2)}
 .art-body .k-p p{margin:0;font-size:.97rem;line-height:1.5;color:var(--ink-2)}
-.art-body .co .cb-q{margin:22px 0 0;font-size:1.04rem;line-height:1.6}
+.art-body .k3 .k-b{margin:0 0 16px;padding:12px 15px;border-radius:12px;background:#E8F6EE;color:#0B5F31;font-size:.98rem;line-height:1.5}
+.k-j{display:grid;margin:-8px 0 34px;border-bottom:1px solid var(--line)}.art-body .k-j a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border:0;border-top:1px solid var(--line);color:var(--ink-2);text-decoration:none}.k-j b{color:var(--blue);font-weight:700;white-space:nowrap}.k3 article{scroll-margin-top:calc(var(--nav-h,72px) + 26px)}
+.k-h{display:grid;gap:14px;margin:24px 0 0}.art-body .k-h p{margin:0;font-size:1.04rem;line-height:1.55}.art-body .co .k-h .btn{display:flex;width:100%;min-width:0;min-height:52px;margin:0;border-radius:12px;box-shadow:none;background:#fff;color:var(--blue)!important;border:1.5px solid var(--blue);text-decoration:none!important}
+.k-w{margin:44px 0 0}.art-body .k-w h3{margin:0;font:800 1.32rem/1.25 var(--f-head);color:var(--ink)}.art-body .k-w>p{margin:4px 0 20px;color:var(--ink-2)}.art-body .k-w ol{list-style:none;margin:0;padding:0;counter-reset:k;display:grid;gap:20px}.art-body .k-w li{counter-increment:k;position:relative;margin:0;padding:0 0 0 54px;line-height:1.55;color:var(--ink-2)}.art-body .k-w li::before{content:counter(k);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--blue-lt);color:var(--blue);font:800 1.05rem/38px var(--f-head);text-align:center}.k-w li:first-child::before{background:#128C4A!important;color:#fff!important}.art-body .k-w li b{display:block;font:700 1.05rem/1.4 var(--f-head);color:var(--ink)}
+@media(min-width:641px){.k-j{display:none}}
 @media(min-width:760px){.k-p dl{grid-template-columns:repeat(4,minmax(0,1fr))!important}.k-p{padding:26px 30px}}
-@media(min-width:1000px){.art-body .co .k-in{margin-bottom:38px}.k3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:20px}.k3 article{padding:30px 24px 22px}.k3 .k-main{padding:29px 23px 21px}.art-body .co .cb-q{text-align:center;max-width:none}
-@supports (grid-template-rows:subgrid){.k3{grid-template-rows:repeat(6,auto);row-gap:0}.k3 article{display:grid;grid-row:1/-1;grid-template-rows:subgrid;align-content:start}.art-body .k3 .k-f{align-self:end}}}
+@media(min-width:1000px){.art-body .co .k-in{margin-bottom:38px}.k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.k3 article{padding:30px 24px 22px}.k3 .k-main{padding:29px 23px 21px}.k-h{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px}.art-body .co .k-h .btn{width:auto;padding:0 26px}.k-w{margin-top:60px}.art-body .k-w ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.art-body .k-w li{padding:52px 0 0}
+@supports (grid-template-rows:subgrid){.k3{grid-template-rows:repeat(7,auto);row-gap:0}.k3 article{display:grid;grid-row:1/-1;grid-template-rows:subgrid;align-content:start}.art-body .k3 .k-f{align-self:end}}}
 </style>
 </head>
 <body>
@@ -471,34 +475,38 @@
 <section class="co" aria-labelledby="courses">
 <h2 id="courses">Which IELTS course fits you?</h2>
 <p class="k-in"><b>Your first class is free and one-to-one.</b> A trainer checks your level, shows where you lose marks and gives you a study plan to keep, even if you never join. No payment is asked for in that class.</p>
+<nav class="k-j" aria-label="Go to a course"><a href="#course-live"><span>I'm stuck at 6 or 6.5</span><b>Live Coaching</b></a><a href="#course-booster"><span>My exam is close</span><b>Exam Booster</b></a><a href="#course-selfpaced"><span>I study well on my own</span><b>Self-Paced</b></a></nav>
 <div class="k3">
-<article class="k-main">
+<article class="k-main" id="course-live">
 <div><span class="k-tag">Most popular</span><p class="k-q">Is your Writing or Speaking stuck?</p><h3>Live Coaching</h3><p class="k-s">One-to-one with a trainer for 30 days, so every class is about your mistakes.</p></div>
-<div class="k-n"><b>22 hours</b><span>15 live classes of 1.5 hours, just you and your trainer</span></div>
-<ul><li><b>Unlimited essays marked by a trainer.</b> You see what is wrong, why it costs marks and how to write it better.</li><li><b>Speaking mocks</b> with your trainer, one-to-one</li><li><b>5 full mock tests</b> before exam day</li><li><b>Any class time:</b> morning, evening, late night or weekend</li><li><b>Every class recorded</b> for you to watch again</li><li><b>Self-Paced course included</b></li></ul>
-<p class="k-f"><b>Fee:</b> ask us on WhatsApp. We usually reply in 5 to 15 minutes.</p>
-<a class="btn c-wa" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20I%20want%20to%20join%20Live%20Coaching%20for%20IELTS.%20Please%20share%20the%20fee%20and%20class%20times." target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-join-live"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Get the fee on WhatsApp</a>
-<a class="k-l" href="#enquiry" data-cta="ielts-coaching-delhi-courses-free">or book a free class first</a>
+<div class="k-n"><b>About 22 hours</b><span>15 live classes of 1.5 hours, just you and your trainer</span></div>
+<ul><li><b>Unlimited essays marked by a trainer.</b> You see what is wrong, why it costs marks and how to write it better.</li><li><b>One-to-one speaking mocks</b></li><li><b>5 full mock tests</b></li><li><b>Any class time:</b> morning, evening, late night or weekend</li><li><b>Every class recorded</b> for you to watch again</li><li><b>Self-Paced course included</b></li></ul>
+<p class="k-b"><b>Best for you if</b> you have 30 days and want a trainer to fix what holds your band down.</p>
+<p class="k-f"><b>Fee:</b> we tell you on WhatsApp, usually in 5 to 15 minutes. Your message is ready.</p>
+<a class="btn c-wa" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20I%20want%20to%20know%20about%20Live%20Coaching%20for%20IELTS.%20Please%20share%20the%20fee%20and%20class%20times." target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-join-live"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Get the fee on WhatsApp</a>
+<a class="k-l" href="#enquiry" data-cta="ielts-coaching-delhi-courses-free-live">or book a free class first</a>
 </article>
-<article>
+<article id="course-booster">
 <div><p class="k-q">Is your exam coming up soon?</p><h3>Exam Booster</h3><p class="k-s">A one-to-one IELTS crash course, just before your exam.</p></div>
 <div class="k-n"><b>10 hours</b><span>of revision classes, just you and your trainer</span></div>
 <ul><li><b>Your weak areas first,</b> then the rest</li><li><b>All 4 skills revised:</b> Listening, Reading, Writing and Speaking</li><li><b>2 full mock tests,</b> marked by a trainer</li><li><b>A speaking mock</b> with feedback</li><li><b>Any class time</b> you pick</li></ul>
-<p class="k-f"><b>Fee:</b> ask us on WhatsApp. We usually reply in 5 to 15 minutes.</p>
-<a class="btn c-wa" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20my%20IELTS%20exam%20is%20soon.%20I%20want%20to%20join%20the%20Exam%20Booster%20course.%20Please%20share%20the%20fee%20and%20class%20times.%20My%20exam%20date%20is%3A%20" target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-join-booster"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Get the fee on WhatsApp</a>
-<a class="k-l" href="#enquiry" data-cta="ielts-coaching-delhi-courses-free">or book a free class first</a>
+<p class="k-b"><b>Best for you if</b> you have already prepared and your exam is close. If you have 30 days, choose Live Coaching.</p>
+<p class="k-f"><b>Fee:</b> we tell you on WhatsApp, usually in 5 to 15 minutes. Your message is ready.</p>
+<a class="btn c-wa" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20my%20IELTS%20exam%20is%20soon.%20I%20want%20to%20know%20about%20Exam%20Booster.%20Please%20share%20the%20fee%20and%20class%20times.%20My%20exam%20date%3A%20" target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-join-booster"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Get the fee on WhatsApp</a>
+<a class="k-l" href="#enquiry" data-cta="ielts-coaching-delhi-courses-free-booster">or book a free class first</a>
 </article>
-<article>
+<article id="course-selfpaced">
 <div><p class="k-q">Do you study well on your own?</p><h3>Self-Paced</h3><p class="k-s">A recorded course to watch any time, day or night.</p></div>
 <div class="k-n"><b>₹4,999</b><span>one-time payment, for 30 days</span></div>
-<ul><li><b>30 video lectures</b> on all 4 skills</li><li><b>2 full mock tests</b> to practise under exam time</li><li><b>Study notes</b> to revise from</li><li><b>WhatsApp</b> for your questions</li><li class="no">No essay marking or speaking mocks. You can move to a live course later.</li></ul>
-<p class="k-f"><b>Start today</b> and study at your own pace.</p>
+<ul><li><b>30 video lectures</b> on all 4 skills</li><li><b>2 full mock tests</b></li><li><b>Study notes</b> to revise from</li><li><b>WhatsApp</b> for your questions</li><li class="no">No essay marking or speaking mocks. You can move to a live course later.</li></ul>
+<p class="k-b"><b>Best for you if</b> you are disciplined and mainly need structure and the exam pattern.</p>
+<p class="k-f"><b>One payment.</b> Study at your own pace for 30 days.</p>
 <a class="btn c-sp" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20I%20want%20to%20join%20the%20Self-Paced%20IELTS%20course%20at%20Rs.%204%2C999." target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-join-selfpaced"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Start Self-Paced</a>
-<a class="k-l" href="#enquiry" data-cta="ielts-coaching-delhi-courses-free">or book a free class first</a>
+<a class="k-l" href="#enquiry" data-cta="ielts-coaching-delhi-courses-free-selfpaced">or book a free class first</a>
 </article>
 </div>
 <div class="k-p"><dl><div><dt>6.5 → 8.5</dt><dd>Taranjeet, in 30 days</dd></div><div><dt>6.0 → 8.0</dt><dd>Pratishtha, now at UCL</dd></div><div><dt>6.5 → 7.5</dt><dd>Deepanshu</dd></div><div><dt>4.7★</dt><dd>on Google, 300+ reviews</dd></div></dl><p>Every student starts from a different place, so we never promise a band.</p></div>
-<p class="cb-q">Not sure? Tell us your last score and your exam date, and <a href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20I%20need%20help%20choosing%20an%20IELTS%20course.%20My%20last%20score%20is%3A%20%20and%20my%20exam%20date%20is%3A%20" target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-course-wa">we will tell you which course fits</a>.</p>
+<div class="k-h"><p><b>Not sure?</b> Send us your last score and exam date. Take your free class, and your trainer recommends the course that fits.</p><a class="btn c-sp" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%27m%20in%20Delhi%20and%20I%20need%20help%20choosing.%20Which%20IELTS%20course%20fits%20me%3F%20My%20last%20score%20and%20exam%20date%3A%20" target="_blank" rel="noopener" data-cta="ielts-coaching-delhi-course-wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Ask which one fits me</a></div>
 </section>
 
 <section class="scs" aria-labelledby="sc-h">
