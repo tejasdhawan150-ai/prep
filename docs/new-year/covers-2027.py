@@ -25,7 +25,5 @@ def rep(p,pairs):
     open(f,'w',encoding='utf-8').write(s)
 rep('canada-immigration-consultant-chandigarh',[('The 2026 amounts:','The 2027 amounts:',1),('for Chandigarh applicants, 2026<','for Chandigarh applicants, 2027<',1),('Cost (2026)','Cost (2027)',1),('₹26,000 including GST in 2026.','₹26,000 including GST.',2)])
 rep('ielts-coaching-uae',[('What is the IELTS exam fee in the UAE in 2026?','What is the IELTS exam fee in the UAE?',2)])
-rep('french-online-coaching',[('French course fees in 2026:','French course fees in 2027:',1)])
-rep('french-tutor-tef-tcf-canada',[('French course fees in 2026:','French course fees in 2027:',1)])
 rep('toefl-2026-changes',[('<strong>Use 2026 practice material.</strong>','<strong>Use practice material made for the new test.</strong>',1)])
 rep('ielts-cue-cards-january-april-2027',[('IELTS%20Cue%20Cards%20September%20December%202026%20page','IELTS%20Cue%20Cards%20January%20April%202027%20page',1)])
