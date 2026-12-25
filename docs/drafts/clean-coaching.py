@@ -54,7 +54,7 @@ new = f'''<main id="main" class="art">
 <section class="co" aria-labelledby="courses">
 <h2 id="courses">What you can join</h2>
 {boxes}
-<p class="co-f">Self-Paced is ₹4,999. Ask us for the Live Coaching and Mentorship fees.</p>
+<p class="co-f">Self-Paced is ₹4,999 on its own, and comes with both live courses. Ask us for the Live Coaching and Mentorship fees.</p>
 <a class="btn c-wa" href="{ask}" target="_blank" rel="noopener" data-cta="{SL}-course-wa">{WA}Ask which course fits you</a>
 </section>
 
@@ -95,6 +95,9 @@ EXTRA = '''
 .art-body .related .card p{display:none}
 @media(min-width:1000px){.tp-h .city-banner{--pos:90%}.art-body .co-f{text-align:center;max-width:none}.nr{max-width:820px}}
 </style>'''
-o = s.replace(main, new); o = re.sub(r'("dateModified": ?")[^"]*', r'\g<1>2026-12-25', o)
+new, k = re.subn(r'(<tr><th scope="row">Mock tests</th>)', r'<tr><th scope="row">Self-Paced course</th><td>Yes</td><td>Included</td><td>Included</td></tr>\n\1', new); assert k == 1, k
+o = s.replace(main, new)
+A = 'and WhatsApp support for queries, with 30-day access. Live Coaching classes are recorded too'; assert o.count(A) == 2, o.count(A)
+o = o.replace(A, 'and WhatsApp support for queries, with 30-day access. If you join Live Coaching or 1-on-1 Mentorship, the Self-Paced course is included. Live Coaching classes are recorded too'); o = re.sub(r'("dateModified": ?")[^"]*', r'\g<1>2026-12-25', o)
 o = o.replace('<style id="cgc">', '<style id="cln">\n' + css.replace('</style>', '') + '</style>\n<style id="cgc">', 1); i = o.index('<style id="cgc">'); j = o.index('</style>', i); o = o[:j] + EXTRA + o[j + 8:]
 open(f, 'w', encoding='utf-8').write(o); print('clean coaching page built; FAQ', len(fq))
