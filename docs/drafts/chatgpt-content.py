@@ -82,6 +82,9 @@ def coaching():
 <div><dt>One-to-one</dt><dd>Good if you are stuck in Writing or Speaking, work full time or have a test date soon. The whole class is about your mistakes. This is how PrepEve teaches live.</dd></div>
 </dl>
 ''' + s[w:]
+    # CLB 10 earns slightly more than CLB 9 (34 v 31 per skill), so CLB 9 is not 'the most'
+    s = s.replace('CLB 9 (8777) earns the most language points in Express Entry', 'CLB 9 (8777) is the target for many Express Entry applicants').replace('CLB 9 is 8777, which earns the most language points', 'CLB 9 is 8777, the target for many Express Entry applicants')
+    assert 'most language points' not in s
     open(f, 'w', encoding='utf-8').write(s); print('coaching: done')
 def home():
     f = os.path.join(R, 'index.html'); s = open(f, encoding='utf-8').read()
