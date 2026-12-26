@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Prices outside India: 15% above the Indian price, in the visitor's own currency (HELD). Indian visitors see the same rupee prices as today.
+Rates in rupees, December 2026. Rounded down, so nobody pays more than 15% extra. Usage: python3 -I prices.py <site>   (safe to run again with new rates)"""
+import glob, html, os, re, sys
+from urllib.parse import quote
+R = sys.argv[1]; UP = 1.15
+RATE = {'usd': 92.35, 'cad': 63.86, 'aed': 25.15, 'gbp': 118.61, 'aud': 60.21}
+NAME = {'usd': 'USD\u00a0', 'cad': 'CAD\u00a0', 'aed': 'AED\u00a0', 'gbp': '£', 'aud': 'AUD\u00a0'}   # the space never breaks across two lines
+BASE = [4999, 5999, 9500, 19999, 89999, 49999, 26499]                     # every price PrepEve publishes
+P = {b: {c: int(b * UP / r + 1e-9) for c, r in RATE.items()} for b in BASE}
+P[99998] = {c: 2 * P[49999][c] for c in RATE}; P[105996] = {c: 4 * P[26499][c] for c in RATE}     # two instalments, four levels
+P[15997] = {c: P[105996][c] - P[89999][c] for c in RATE}; P[5998] = {c: P[105996][c] - P[99998][c] for c in RATE}  # savings shown on the French boxes
+def inr(n):
+    s = str(n)
+    if len(s) <= 3: return s
+    h, t = s[:-3], s[-3:]; g = []
+    while len(h) > 2: g.insert(0, h[-2:]); h = h[:-2]
+    return ','.join([h] + g + [t])
+def span(n): return '<span class="px"' + ''.join(f' data-{c}="{NAME[c]}{P[n][c]:,}"' for c in RATE) + f'>₹{inr(n)}</span>'
+if __name__ == '__main__':
+    pte = open(os.path.join(R, 'pte-coaching/index.html'), encoding='utf-8').read()
+    S1 = re.search(r"<script>\(function\(\)\{var d=document\.documentElement,u=navigator\.userAgent\|\|'';if\(.*?</script>", pte, re.S).group()
+    ST = '<style>.px-wait .px,.px-wait [data-inr-only]{visibility:hidden}</style>'; assert ST in pte
+    S2 = re.search(r"<script>\(function\(\)\{var d=document\.documentElement,u=navigator\.userAgent\|\|'';function done\(\).*?</script>", pte, re.S).group()
+    a = "var cur=cc==='CA'?'cad':cc==='AE'?'aed':'usd';"; b = "var cur={CA:'cad',AE:'aed',GB:'gbp',AU:'aud'}[cc]||'usd';"
+    N2 = S2.replace(a, b).replace("var v=e[i].getAttribute('data-'+cur);", "var v=e[i].getAttribute('data-'+cur)||e[i].getAttribute('data-usd');")
+    if 'Rs' not in N2:   # the ready-made WhatsApp message must not say the rupee price either
+        k = "var h=document.querySelectorAll('[data-inr-only]');"; assert k in N2
+        sp = {c: NAME[c].replace('\u00a0', ' ') + str(P[4999][c]) for c in RATE}
+        N2 = N2.replace(k, "var w={" + ','.join(f"{c}:'{quote(v)}'" for c, v in sp.items()) + "}[cur],l=document.querySelectorAll('a[href*=\"wa.me\"][href*=\"Rs\"]');for(var q=0;q<l.length;q++)l[q].href=l[q].getAttribute('href').replace(/Rs\\.?(%20)?4(%2C|,)?999/,w);" + k)
+    assert b in N2 and "'data-usd')" in N2
+    n = w = 0
+    for f in glob.glob(os.path.join(R, '*/index.html')) + [os.path.join(R, 'index.html')]:
+        s = o = open(f, encoding='utf-8').read(); m = re.search(r'<main.*?</main>', s, re.S)
+        if not m: continue
+        t = m.group()
+        t = re.sub(r'<span class="px"[^>]*>₹([\d,]+)</span>', lambda x: span(int(x.group(1).replace(',', ''))), t)
+        bits = re.split(r'(<span class="px".*?</span>|<script.*?</script>|<style.*?</style>|<[^>]+>)', t, flags=re.S)
+        for i in range(0, len(bits), 2): bits[i], k = re.subn(r'₹\s?4,999(?!\d)', lambda x: span(4999), bits[i]); w += k
+        t = ''.join(bits); s = s.replace(m.group(), t)
+        if 'class="px"' in s:
+            if S2 in s: s = s.replace(S2, N2)
+            elif N2 not in s:
+                if S1 not in s: s = s.replace('</head>', S1 + '\n' + ST + '\n</head>', 1)
+                s = s.replace('</main>', '</main>\n' + N2, 1)
+        # offers in other currencies in the page data (PTE coaching: three plans, in this order) follow the same table
+        if f.endswith('pte-coaching/index.html'):
+            seen = {}
+            def offer(x):
+                c = x.group(3).lower()
+                if c not in RATE: return x.group()
+                k_ = seen[c] = seen.get(c, 0) + 1; return x.group(1) + str(P[[5999, 9500, 19999][(k_ - 1) % 3]][c]) + x.group(2) + x.group(3)
+            s = re.sub(r'("price": ?"?)\d+("?,?\s*"priceCurrency": ?")([A-Z]{3})', offer, s)
+        if s != o: open(f, 'w', encoding='utf-8').write(s); n += 1
+    f = os.path.join(R, 'llms.txt'); s = open(f, encoding='utf-8').read()
+    tri = lambda c: ' / '.join(f'{P[b_][c]:,}' for b_ in (5999, 9500, 19999))
+    s = re.sub(r'Canada: CAD \d+ / \d+ / \d+;(?: UK: GBP [\d /]+; Australia: AUD [\d /]+;)? UAE: AED \d+ / \d+ / \d+', f"Canada: CAD {tri('cad')}; UK: GBP {tri('gbp')}; Australia: AUD {tri('aud')}; UAE: AED {tri('aed')}", s); s = re.sub(r'USD \d+ / \d+ / \d+', f"USD {tri('usd')}", s); open(f, 'w', encoding='utf-8').write(s)
+    print(f'prices abroad set on {n} pages; {w} rupee prices got a local price')
+    for b_ in BASE: print('  ₹' + inr(b_), {c: NAME[c] + f'{P[b_][c]:,}' for c in RATE}, {c: f'{(P[b_][c] * RATE[c] / b_ - 1) * 100:+.1f}%' for c in RATE})
