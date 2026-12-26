@@ -411,6 +411,11 @@
       "source": "/ielts-coaching-online",
       "destination": "/online-ielts-coaching-india",
       "permanent": true
+    },
+    {
+      "source": "/ielts-pte-classes-uk",
+      "destination": "/ielts-coaching-for-uk",
+      "permanent": true
     }
   ],
   "headers": [
