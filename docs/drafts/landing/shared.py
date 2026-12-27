@@ -23,10 +23,10 @@ HEAD = '''<script>if(/chatgpt|openai/i.test(document.referrer+location.search)||
 @media(min-width:420px){.cv-chips{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.cv-row .cv-chips{grid-template-columns:repeat(4,1fr)}}
 .art-body .cv-safe{display:grid;gap:14px;list-style:none;margin:0;padding:0}.art-body .cv-safe li{position:relative;margin:0;padding:0 0 0 32px;line-height:1.5;color:var(--ink-2)}.cv-safe b{display:block;color:var(--ink)}.cv-safe li::before{content:"";position:absolute;left:6px;top:.28em;width:7px;height:13px;border:solid #128C4A;border-width:0 2.6px 2.6px 0;transform:rotate(43deg)}
 @media(min-width:760px){.art-body .cv-safe{grid-template-columns:repeat(3,1fr);gap:28px}}
-.mcta-wa .mcta-lbl{font-size:.95rem}.mcta-wa .btn-wa{display:flex;align-items:center;justify-content:center;gap:9px;background:#128C4A;border-color:#128C4A;color:#fff;font-size:1.05rem}
+.mcta-wa .mcta-lbl{font-size:.95rem}.mcta-wa .btn-wa{display:flex;flex-direction:row;padding:6px 18px;align-items:center;justify-content:center;gap:9px;background:#128C4A;border-color:#128C4A;color:#fff;font-size:1.05rem}
 @media(max-width:899px){.cv-top .mcta{transform:translateY(120%)!important}}
 </style>
 '''
-FOOT = '''<script>(function(){var d=document,h=d.documentElement,t=d.querySelector('.tp-c');if(t&&window.IntersectionObserver){h.classList.add('cv-top');new IntersectionObserver(function(e){h.classList.toggle('cv-top',e[0].isIntersecting||e[0].boundingClientRect.top>0)}).observe(t)}
+FOOT = '''<script>(function(){var d=document,h=d.documentElement,b=d.body,t=d.querySelector('.tp-c');if(t&&window.IntersectionObserver){b.classList.add('cv-top');new IntersectionObserver(function(e){b.classList.toggle('cv-top',e[0].isIntersecting||e[0].boundingClientRect.top>0)}).observe(t)}
 if(/from-gpt/.test(h.className)){var a=d.querySelectorAll('a[href*="wa.me/"]');for(var i=0;i<a.length;i++){var u=a[i].getAttribute('href');if(u.indexOf('ChatGPT')<0)a[i].setAttribute('href',u.replace(/Hi(%20| )PrepEve(%21|!)(%20| )?/,'Hi%20PrepEve%21%20ChatGPT%20suggested%20you.%20'))}}})();</script>
 '''
