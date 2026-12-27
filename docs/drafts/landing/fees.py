@@ -60,22 +60,15 @@ form = re.sub(r'<h3>.*?</h3>', '<h3>Try a free class before you pay</h3>', form,
 form = re.sub(r'<p class="lb-sub">.*?</p>', '<p class="lb-sub">A trainer checks your level and tells you which course fits. After you tap the button, WhatsApp opens with your message ready. Tap Send.</p>', form, count=1)
 
 # ---------------------------------------------------------------- top
-# the first paragraph: A trainer first, B a small fee list, C free class first (PARA picks one)
-PARA = os.environ.get('PARA', 'C')
-TOP = {
- 'A': f'<p class="city-ans"><b class="fa">Get your own IELTS trainer.</b> Your trainer teaches only you, marks every essay and shows why you lose marks. Message us for the fee. Prefer to study alone? The recorded course is {k.PX}.</p>',
- 'B': f'<ul class="city-ans fl"><li><span><b>Live one-to-one classes</b>About 22 hours with your own trainer</span><strong>Fee on WhatsApp</strong></li><li><span><b>Recorded course</b>30 lectures, learn on your own</span><strong>{k.PX}</strong></li></ul>',
- 'C': f'<p class="city-ans"><b class="fa">Try a free class first. Pay only if you want to join.</b> Live one-to-one classes: we send the fee on WhatsApp, usually in 5 to 15 minutes. Recorded course: {k.PX}, one time.</p>',
-}[PARA]
 top = f'''<div class="ct-l">
 {crumbs}
 <div class="tp-h">
 {h1}
 <p class="city-banner"><img {img.replace(' decoding="async"', ' fetchpriority="high" decoding="async"')}></p>
 </div>
-{TOP}
-{k.gpt('Asked ChatGPT about IELTS fees? Ask us for the exact fee.')}<div class="tp-c">{wa('What is the fee for Live Coaching? Please send it here.', 'top-wa', 'Send me the Live Coaching fee', 'c-wa')}<a class="btn c-sp" href="#enquiry" data-cta="{S}-top-book">Book my free class</a></div>
-{k.proof([f'<a href="{k.REVIEWS}" target="_blank" rel="noopener"><b>4.7★</b> on Google, 300+ reviews</a>', '<b>15,000+</b> IELTS students'])}<p class="answer">IELTS coaching fees in India depend mainly on three things: live or recorded classes, how much feedback a trainer gives you, and how many <span class="nw">one-to-one</span> hours you get. Recorded courses cost the least. <span class="nw">One-to-one</span> <span class="nw">(1-on-1)</span> coaching costs the most, because the trainer works only with you.</p>
+<p class="city-ans"><b class="fa">Try a free class first. Pay only if you want to join.</b> Live one-to-one classes: we send the fee on WhatsApp, usually in 5 to 15 minutes. Recorded course: {k.PX}, one time.</p>
+{k.gpt('ChatGPT does not know our Live Coaching fee. Ask us here.')}<div class="tp-c">{wa('What is the fee for Live Coaching? Please send it here.', 'top-wa', 'Send me the Live Coaching fee', 'c-wa')}<a class="btn c-sp" href="#enquiry" data-cta="{S}-top-book">Book my free class</a></div>
+{k.proof([f'<a href="{k.REVIEWS}" target="_blank" rel="noopener"><b>4.7★</b> on Google, 300+ reviews</a>', '<b>15,000+</b> IELTS students'])}<p class="answer">IELTS coaching fees in India depend mainly on three things: live or recorded teaching, how much trainer feedback you get, and how much <span class="nw">one-to-one</span> time you get with a trainer. Recorded courses cost least, <span class="nw">one-to-one</span> coaching costs most. Compare courses by price per trainer hour and per marked essay.</p>
 <p class="answer ex"><b>The IELTS exam fee is separate</b> and paid to the test centre (IDP): ₹20,900 from <span class="nw">1 January 2027</span>.</p>
 </div>
 '''
@@ -95,7 +88,7 @@ def box(name, line, big, small, items, fee, fee_line, button):
 
 boxes = f'''<section class="co" aria-labelledby="fees">
 <h2 id="fees">What does each fee buy?</h2>
-<p class="co-f">The Self-Paced fee is on this page. We send the Live Coaching and Exam Booster fees on WhatsApp, usually in 5 to 15 minutes.</p>
+<p class="co-f"><b>Nothing is hidden.</b> The Self-Paced fee is on this page. We tell you the Live Coaching and Exam Booster fees on WhatsApp, usually in 5 to 15 minutes.</p>
 <div class="cb">
 ''' + box('Live Coaching', 'One-to-one with a trainer, for 30 days', '22 hours', 'of live one-to-one classes',
           ['Pick any class time', 'Watch every class again', 'Unlimited essays marked', '5 full mocks, speaking mocks', '<b>Self-Paced course included</b>'],
@@ -125,16 +118,15 @@ compare = '''<section class="cmpr" aria-labelledby="compare">
 
 promises = '<section class="prm" aria-labelledby="safe">\n<h2 id="safe">What if I pay and do not like it?</h2>\n' + k.safe([
     ('Your first class is free', 'A trainer checks your level. You keep the study plan even if you never join.'),
-    ('Full refund', 'Within 3 days of payment, if you attended no more than one live class or watched no more than one recorded lecture. <a href="/refund"><span class="nw">Refund policy</span></a>'),
-    ('We reply on WhatsApp', 'Usually in 5 to 15 minutes.')]) + '</section>\n'
+    ('Full refund within 3 days', 'If you join and change your mind after no more than one live class. <a href="/refund"><span class="nw">Refund policy</span></a>'),
+    ('Reply in 5 to 15 minutes', 'Usually, on WhatsApp.')]) + '</section>\n'
 
 # ---------------------------------------------------------------- proof
 reviews = f'''<section class="gr" aria-labelledby="gr-h">
 <h2 id="gr-h">What PrepEve students say on Google</h2>
 <div class="qu"><blockquote>“…for speaking and writing, human feedback and <span class="nw">real-time</span> guidance are irreplaceable, and I understood the reason behind that while preparing with Prepeve.”</blockquote><p>Meera Bhatia, IELTS student · <a href="{k.REVIEWS}" target="_blank" rel="noopener">Google reviews</a></p></div>
-<h3 class="rs-h">Results of three students</h3>
 <ul class="rs"><li><b>6.5 to 8.5</b><span>Taranjeet, 30 days, Canada PR</span></li><li><b>6.0 to 8.0</b><span>Pratishtha, now at UCL, UK</span></li><li><b>6.5 to 7.5</b><span>Deepanshu</span></li></ul>
-<p class="rs-n">Every student starts from a different place, so we never promise a band. <a href="/#scorecards">See the scorecards</a></p>
+<p class="rs-n">Every student starts from a different place, so we never promise a band. <a href="/#results">See the scorecards</a></p>
 </section>
 '''
 
@@ -192,7 +184,7 @@ plans = '''<p>Our courses cover IELTS Academic and General Training. Classes are
     ['Speaking', 'No', 'One-to-one speaking mocks', 'A speaking mock with feedback'],
     ['Full mock tests', '2', '5', '2, marked'],
     ['Study plan', 'Fixed course', 'Built from your assessment', 'Your weak areas first'],
-    ['Questions', 'On WhatsApp', 'On WhatsApp', 'Ask us']]) + '''
+    ['Questions', 'On WhatsApp', 'On WhatsApp', 'On WhatsApp']]) + '''
 <p>There are no per-essay charges and no paid add-ons for mocks. You can get a full refund within 3 days of payment if you have attended no more than one class: see the <a href="/refund">refund policy</a>. The IELTS exam fee (₹20,900 from 1 January 2027) is paid separately to IDP: see <a href="/how-to-book-ielts-exam">IELTS exam fee and booking</a>.</p>
 <p>15,000+ students trained and 4.7★ on Google from 300+ reviews. Taranjeet went from 6.5 to 8.5 in 30 days for Canada PR. Pratishtha went from 6.0 to 8.0 and got into UCL in the UK. Deepanshu went from 6.5 to 7.5.</p>'''
 
@@ -275,7 +267,7 @@ CSS = r'''<style id="cln">
 .tp-c .btn{width:100%;min-height:54px;padding:0 12px;font-size:1.06rem;border-radius:12px;box-shadow:none}
 .c-wa{background:#128C4A;color:#fff!important;text-decoration:none!important}.c-wa:hover{background:#0E733C}.c-wa svg,.c-sp svg{flex:0 0 20px}
 .art-body .c-sp{background:#fff;color:var(--blue)!important;border:1.5px solid var(--blue);text-decoration:none!important}.art-body .c-sp:hover{background:var(--blue-lt)}
-.art-body .answer{margin:26px 0 0;font-size:1.03rem;line-height:1.65;color:var(--ink)}.art-body .answer.ex{margin-top:12px}.rs-h{margin:32px 0 12px;font-size:1.15rem}.art-body .fl{list-style:none;margin:20px 0 18px;padding:0;border-top:1px solid var(--line)}.art-body .fl li{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.4;color:var(--ink-2)}.fl b{display:block;color:var(--ink);font-size:1.08rem}.fl strong{flex:none;color:var(--blue);font:700 1.05rem/1.3 var(--f-head)}.nw{white-space:nowrap}
+.art-body .answer{margin:26px 0 0;font-size:1.03rem;line-height:1.65;color:var(--ink)}.art-body .answer.ex{margin-top:12px}.nw{white-space:nowrap}
 /* form: white, two fields, one button, one quiet way out */
 .art-body .lead-box{margin:64px 0 0;border:1px solid var(--line-2);border-radius:18px;box-shadow:none;background:#fff}
 .art-body .lead-box .lb-head{background:none;padding:22px 20px 0;color:var(--ink)}
