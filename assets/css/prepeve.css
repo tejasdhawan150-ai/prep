@@ -210,15 +210,22 @@ table.cmp{width:100%;min-width:620px;border-collapse:collapse;font-size:.93rem}
 @media(min-width:800px){.cta-band{padding:64px 48px}}
 
 /* Footer */
-.foot{background:var(--navy);color:#94A3B8;padding:56px 0 28px;font-size:.92rem}
-.foot-grid{display:grid;gap:32px;grid-template-columns:1fr}
-@media(min-width:640px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}}
-.foot .logo{color:#fff}.foot .logo span{color:#8FB0F5}
-.foot h4,.foot .foot-h{color:#fff;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;font-family:var(--f-head);font-weight:800;line-height:1.3}
-.foot ul{list-style:none;display:grid;gap:10px}
-.foot a:hover{color:#fff}
-.foot-bot{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.84rem}
+.foot{background:var(--navy);color:#A9B6C9;padding:52px 0 26px;font-size:1rem}
+.foot .logo{display:inline-flex;align-items:center;gap:9px;min-height:0;line-height:1;color:#fff}.foot .logo span{margin-left:-9px;color:#8FB0F5}
+.foot-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}.foot-brand{grid-column:1/-1}
+.foot-brand p{margin:10px 0 18px;max-width:24em;line-height:1.55}
+.foot .foot-wa{display:inline-flex;align-items:center;gap:9px;min-height:46px;line-height:1.2;padding:0 20px;border:1px solid rgba(255,255,255,.28);border-radius:99px;color:#fff;font-weight:600}.foot .foot-wa:hover{background:rgba(255,255,255,.08)}.foot-wa svg{color:#4ADE80;flex:none}
+.foot .foot-h{margin:0 0 6px;color:#fff;font:700 1.02rem/1.4 var(--f-head);letter-spacing:0;text-transform:none}
+.foot ul{list-style:none;margin:0;padding:0}.foot a:hover{color:#fff}
+.foot-more{border-top:1px solid rgba(255,255,255,.12)}.foot-top+.foot-more{margin-top:34px}
+.foot-more summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;color:#E2E8F0;font-weight:600;cursor:pointer;list-style:none}.foot-more summary::-webkit-details-marker{display:none}
+.foot-more summary::after{content:"";width:9px;height:9px;margin:0 6px 4px 12px;border:solid #A9B6C9;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}.foot-more[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.foot-more nav{padding:0 0 22px}.foot-more h3{margin:14px 0 2px;color:#E2E8F0;font:600 1rem/1.4 var(--f-body)}.foot-more ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px}
+.foot .foot-more a{min-height:0;padding:9px 0;line-height:1.35}.foot .foot-more a[aria-current]{color:#fff;font-weight:600}
+.foot-bot{margin-top:0;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:.95rem}
+.foot-legal{display:flex;gap:22px}.foot-tm{flex-basis:100%;font-size:.88rem;line-height:1.5;color:#8292A9}
+@media(max-width:899px){.foot .foot-top li a{min-height:40px;line-height:40px}}
+@media(min-width:900px){.foot .foot-more a{padding:6px 0}.foot-top{grid-template-columns:1.7fr repeat(4,minmax(0,1fr));gap:28px}.foot-brand{grid-column:auto}.foot-more ul{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}}
 
 /* Sticky mobile CTA */
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,27,51,.08);display:flex;gap:10px;transform:translateY(110%);transition:transform .25s}
@@ -238,11 +245,6 @@ small,.src,.form-note,.stat span,.quote-by small{font-size:max(.8rem,13px)}
 .foot a,.form-alt a,.src,.nav-links a{display:inline-block;min-height:32px;line-height:32px}
 @media(max-width:899px){.foot a{min-height:44px;line-height:44px}}
 /* Footer city row: compact inline links */
-.foot-cities{margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
-.foot-cities p{margin-top:4px;line-height:32px;max-width:none}
-.foot-cities b{color:#E2E8F0;font-weight:700;margin-right:6px}
-.foot .foot-cities a{min-height:32px;line-height:32px}
-.foot .foot-cities a[aria-current]{color:#fff}
 @media(max-width:959px){.nav-right .nav-cta{display:none}}
 
 /* Alignment: paragraphs keep a readable measure, but centre themselves in centred contexts */
