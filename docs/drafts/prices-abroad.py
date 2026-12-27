@@ -6,9 +6,10 @@ from urllib.parse import quote
 R = sys.argv[1]
 RATE = {'usd': 92.35, 'cad': 63.86, 'aed': 25.15, 'gbp': 118.61, 'aud': 60.21}
 NAME = {'usd': 'USD\u00a0', 'cad': 'CAD\u00a0', 'aed': 'AED\u00a0', 'gbp': '£', 'aud': 'AUD\u00a0'}   # the space never breaks across two lines
-BASE = [4999, 5999, 9500, 19999, 89999, 49999, 26499]                     # every price PrepEve publishes
+BASE = [4999, 5999, 9500, 19999, 6899, 10900, 22999, 89999, 49999, 26499]                     # every price PrepEve publishes
 # round figures chosen by hand, 10 to 15% above the Indian price wherever a round figure fits
 ROUND = {4999: (60, 90, 225, 50, 95), 5999: (75, 105, 270, 60, 110), 9500: (115, 170, 430, 90, 180), 19999: (250, 350, 900, 190, 380),
+         6899: (85, 120, 310, 65, 130), 10900: (135, 195, 490, 105, 205), 22999: (280, 400, 1050, 220, 430),   # CELPIP: 15% above PTE (owner, 27 Dec 2026)
          89999: (1100, 1600, 4100, 850, 1700), 49999: (600, 900, 2250, 475, 950), 26499: (325, 475, 1200, 250, 500)}
 P = {b: dict(zip(('usd', 'cad', 'aed', 'gbp', 'aud'), v)) for b, v in ROUND.items()}
 P[99998] = {c: 2 * P[49999][c] for c in RATE}; P[105996] = {c: 4 * P[26499][c] for c in RATE}     # two instalments, four levels
