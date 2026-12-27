@@ -364,11 +364,8 @@ document.querySelectorAll('.rv-wall').forEach(function (w) {
     var hint = document.createElement('p');
     hint.className = 'lb-hint'; hint.textContent = 'Using an Indian WhatsApp number? Tap the flag and choose India.';
     ph.parentNode.parentNode.insertBefore(hint, ph.parentNode.nextSibling);
-    /* Most people who start a form never finish it, often for fear of sales calls. Say plainly that we only
-       message on WhatsApp, and offer WhatsApp in one tap as an equal choice next to the form button. */
-    var safe = document.createElement('p');
-    safe.className = 'lb-safe'; safe.textContent = 'No calls, no spam. We reply only on WhatsApp.';
-    hint.parentNode.insertBefore(safe, hint.nextSibling);
+    /* Most people who start a form never finish it, so offer WhatsApp in one tap as an equal choice
+       next to the form button. */
     var wa = document.createElement('a');
     wa.className = 'lb-wa'; wa.target = '_blank'; wa.rel = 'noopener';
     wa.href = WA + enc(box.getAttribute('data-intro') || 'Hi PrepEve!');
