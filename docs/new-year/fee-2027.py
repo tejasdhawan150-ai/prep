@@ -26,7 +26,7 @@ R=[
 ]
 H=[ # the main fee page
  ('IELTS Exam Fee in India 2027: ₹20,900 (₹19,000 in 2026)','IELTS Exam Fee in India 2027: ₹20,900, UKVI ₹21,150',3),
- ('IELTS exam fee in India for 2027: ₹20,900 from 1 January, or ₹19,000 if booked by 31 December 2026. UKVI, retake and refund fees, and how to book.','IELTS exam fee in India for 2027: ₹20,900, and ₹21,150 for UKVI. See retake, transfer and refund charges, and how to book with IDP.',None),
+ ('IELTS exam fee in India for 2027: ₹20,900 from 1 January, or ₹19,000 if booked by 31 December 2026. UKVI, retake and refund fees, and how to book.','IELTS exam fee in India for 2027: ₹20,900 including GST, and ₹21,150 for UKVI. See retake, transfer and refund charges, and how to book with IDP.',None),
  ('IELTS Exam Fee in India 2027: ₹20,900 From 1 January (₹19,000 Until 31 December 2026)','IELTS Exam Fee in India 2027: ₹20,900 for Academic and General Training',None),
  ('New IELTS fee from 1 January 2027','New IELTS fee for 2027',1),
  ('IDP lists <b>₹20,900</b> (UKVI <b>₹21,150</b>) from 1 January 2027, up from ₹19,000. IDP says a test booked by <b>31 December 2026</b> keeps the ₹19,000 fee, even if the test date is in 2027.','IDP now charges <b>₹20,900</b> (UKVI <b>₹21,150</b>), up from ₹19,000. Every new booking pays the new fee.',1),
