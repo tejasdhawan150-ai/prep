@@ -62,7 +62,7 @@ def fact(p, rules):
     s = read(p)
     for a, b, n in rules: assert s.count(a) == n, (p, s.count(a), a); s = s.replace(a, b)
     write(p, s)
-fact('index.html', [('<b>22 hours</b>of live one-to-one teaching in 30 days', '<b>22 hours</b>of live one-to-one teaching, within 2 months', 1), ('with 30-day access', 'with 6-month access', 2),
+fact('index.html', [('<b>22 hours</b>of live one-to-one teaching in 30 days', '<b>22 hours</b>of live one-to-one teaching, within 2\u00a0months', 1), ('with 30-day access', 'with 6-month access', 2),
                     ('>30-day access · One-time payment', '>6-month access · One-time payment', 1), ('30-day intensive · Trainer marks all your work', 'Up to 2 months · Trainer marks all your work', 1)])
 fact('refund/index.html', [('IELTS Self-Paced (30-day access)', 'IELTS Self-Paced (6-month access)', 1), ('IELTS Live Coaching (30-day intensive)', 'IELTS Live Coaching (22 hours, within 2 months)', 1)])
 fact('terms/index.html', [('30-day access for Self-Paced', '6-month access for Self-Paced', 1)])
