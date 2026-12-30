@@ -11,7 +11,7 @@ css = re.search(r'#courses \.cw\{display:none\}@media.*?\}\}', home, re.S).group
 LEVEL = lambda p: f'@media(min-width:1000px){{{p} .cw thead th{{vertical-align:bottom}}}}'  # buttons stay level whatever wraps above them
 css = css.replace(P + ' .cb{display:none}', P + ' .cb.cb{display:none}').replace('width:100%;border-collapse', 'width:100%;margin:0 0 32px;border-collapse')
 # narrower tables: the small line under each name stays on one line, so prices and buttons stay level
-def tidy(p, top): return f'@media(min-width:1000px){top}{{{p} .cw th,{p} .cw td{{padding-left:18px;padding-right:16px}}{p} .cw thead td{{width:21%;padding-left:24px;font-size:1.05rem}}{p} .cw tbody th{{padding-left:24px;font-size:.92rem}}{p} .cw thead th,{p} .cw thead th:nth-child(2){{width:auto}}{p} .cw .sb{{font-size:.88rem;white-space:nowrap}}{p} .cw{{font-size:.97rem}}}}'
+def tidy(p, top): return f'@media(min-width:1000px){top}{{{p} .cw th,{p} .cw td{{padding-left:18px;padding-right:16px}}{p} .cw thead td{{width:21%;padding-left:24px;font-size:1.05rem}}{p} .cw tbody th{{padding-left:24px;font-size:.92rem}}{p} .cw thead th,{p} .cw thead th:nth-child(2){{width:auto;padding-left:18px;padding-right:16px}}{p} .cw .sb{{font-size:.88rem;white-space:nowrap}}{p} .cw{{font-size:.97rem}}}}'
 CSS = '<style>\n/* course table on computers, same as the homepage */\n' + css + '\n' + tidy(P, '') + LEVEL(P) + '\n</style>\n'
 assert home.count('</head>') == 1 and tidy('#courses', '') not in home
 open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(home.replace('</head>', '<style>' + tidy('#courses', ' and (max-width:1219px)') + LEVEL('#courses') + '</style>\n</head>'))
