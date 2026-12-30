@@ -36,10 +36,11 @@ RULES = [
     (rf',? and (?:every|each) {C} is recorded(?: for you| in case work runs late)?(?=[.<"])', ''),
     (r', and live sessions are recorded(?: for the weeks when work wins)?', ''),
     # a whole sentence
+    (r' Miss one for work and the recording is waiting\.', ''), (r' Recordings cover any you miss\.', ''), (r'<td>Anywhere in Oman, with recordings</td>', '<td>Anywhere in Oman</td>'),
     (rf' (?:Every|Each) {C} is (?:also )?recorded(?:, so [^.<"]*)?\.', ''),
     (r' Sessions are recorded,? so a (?:missed )?class [^.<"]*\.', ''),
 ]
-LEFT = re.compile(rf'(?i)(?:every|each|live|one-to-one|coaching|missed) (?:class|classes|session|sessions) (?:is|are) (?:also )?recorded|every class again|recordings? of (?:every|each)|class recordings?|every class recorded|watch the recording|miss(?:ed)? (?:a|any)? ?class|class (?:is|are) never lost')
+LEFT = re.compile(rf'(?i)(?:every|each|live|one-to-one|coaching|missed) (?:class|classes|session|sessions) (?:is|are) (?:also )?recorded|every class again|recordings? of (?:every|each)|class recordings?|every class recorded|watch the recording|miss(?:ed)? (?:a|any)? ?class|class (?:is|are) never lost|recordings? (?:is waiting|cover)|, with recordings')
 count = [0] * len(RULES); pages = []
 for f in sorted(glob.glob(os.path.join(R, '**/index.html'), recursive=True)):
     p = os.path.relpath(f, R)
