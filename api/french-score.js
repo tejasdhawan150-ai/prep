@@ -53,7 +53,7 @@ module.exports = async (req, res) => {
   if (!full && !open.take(req)) return open.deny(res, 429);
 
   try {
-    const msg = await client.beta.messages.create({
+    const out = await open.mark(client, {
       model: 'claude-opus-5-5',
       max_tokens: 8000,
       betas: ['server-side-fallback-2026-07-01'],
@@ -61,8 +61,7 @@ module.exports = async (req, res) => {
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
       system: SYSTEM,
       messages: [{ role: 'user', content: task + '\n\nScore these criteria, in this order: ' + names.join('; ') + '.\n\n<task>\n' + prompt + '\n</task>\n\n<candidate_answer>\n' + text + '\n</candidate_answer>' }]
-    });
-    const out = open.reply(msg, names.length);
+    }, names.length);
     if (!out) return open.deny(res, 502);
     const crit = {};
     names.forEach((n, i) => { const c = (out.criteria || []).find(x => x.name === n) || (out.criteria || [])[i]; crit[n] = lvl(c ? c.nclc : 1); });

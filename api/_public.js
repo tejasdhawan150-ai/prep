@@ -105,8 +105,18 @@ exports.reply = (msg, n) => {
   if (msg.stop_reason !== 'end_turn' || !block) return null;
   const out = JSON.parse(block.text);
   if (!Array.isArray(out.criteria) || out.criteria.length < n) return null;
-  out.feedback = (Array.isArray(out.feedback) ? out.feedback : []).slice(0, 5).map(f => String(f).slice(0, 600));
+  out.feedback = (Array.isArray(out.feedback) ? out.feedback : []).filter(f => String(f).trim()).slice(0, 5).map(f => String(f).slice(0, 600));
   return out;
+};
+
+// Marks an answer. When the scores come back without any feedback, asks once more; the first scores are kept if that fails.
+exports.mark = async (client, params, n) => {
+  const start = Date.now(), first = exports.reply(await client.beta.messages.create(params), n);
+  if (!first || first.feedback.length || Date.now() - start > 25000) return first;
+  try {
+    const again = exports.reply(await client.beta.messages.create(params, { timeout: 25000, maxRetries: 0 }), n);
+    return again && again.feedback.length ? again : first;
+  } catch (e) { return first; }
 };
 
 exports.deny = (res, status) => {
