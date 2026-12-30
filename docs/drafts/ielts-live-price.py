@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""IELTS Live Coaching: show the fee in place of "fee on WhatsApp" (HELD until the owner agrees the figure). Only fee wording changes.
+"""IELTS Live Coaching (HELD until the owner says publish): the fee in place of "fee on WhatsApp", up to 3 extra classes free, start any day, any number of weeks or months in place of "30 days".
+Homepage, refund page, titles, H1s and Google descriptions are not touched; 1-on-1 Mentorship, Exam Booster and Self-Paced keep their own wording.
 Visitors abroad see a round figure 10 to 15% higher in their own currency. Homepage and pages for cities abroad are not touched. Usage: python3 -I ielts-live-price.py <site>"""
 import glob, os, re, sys
-R = sys.argv[1]; FEE = 14999
-ABROAD = {14999: ('USD 185', 'CAD 265', 'AED 675', '£140', 'AUD 280'), 16500: ('USD 205', 'CAD 290', 'AED 745', '£155', 'AUD 310')}[FEE]
+R = sys.argv[1]; FEE = 16500
+ABROAD = {14999: ('USD 185', 'CAD 265', 'AED 675', '£140', 'AUD 280'), 16500: ('USD 205', 'CAD 290', 'AED 750', '£155', 'AUD 310')}[FEE]
 T = f'₹{FEE // 1000},{FEE % 1000:03d}'
 PX = '<span class="px"' + ''.join(f' data-{c}="{v}"' for c, v in zip(('usd', 'cad', 'aed', 'gbp', 'aud'), [a.replace(' ', '\u00a0') for a in ABROAD])) + f'>{T}</span>'
 S = r'(<span class="px"[^>]*>₹4,999</span>|₹4,999)'
@@ -25,18 +26,18 @@ edit('ielts-coaching-fees-india', [
     ('=Send me the Live Coaching fee', 'Ask about Live Coaching', 1),
     ('=What%20is%20the%20fee%20for%20Live%20Coaching%3F%20Please%20send%20it%20here.', 'I%20want%20to%20know%20more%20about%20Live%20Coaching.', 1),
     ('=The Self-Paced fee is on this page. ' + BOTH, 'The Live Coaching and Self-Paced fees are on this page. We tell you the Exam Booster fee on WhatsApp, usually in 5 to 15 minutes.', 1),
-    (r'(<b>Self-Paced course included</b></li></ul>)<div class="cb-f"><b>Fee on WhatsApp</b><span>usually in 5 to 15 minutes</span></div>', lambda m: f'{m.group(1)}<div class="cb-f"><b>Fee {PX}</b><span>for the full 30 days</span></div>', 1),
+    (r'(<b>Self-Paced course included</b></li></ul>)<div class="cb-f"><b>Fee on WhatsApp</b><span>usually in 5 to 15 minutes</span></div>', lambda m: f'{m.group(1)}<div class="cb-f"><b>Fee {PX}</b><span>for all 22 hours</span></div>', 1),
     ('=What%20is%20the%20fee%20for%20Live%20Coaching%3F%20Please%20share%20the%20class%20times%20too.', 'I%20want%20to%20join%20Live%20Coaching%20for%20IELTS.%20Please%20share%20the%20class%20times.', 1),
     ('=Ask the Live Coaching fee', 'Join on WhatsApp', 1),
     ('=, one time. Live Coaching and Exam Booster: fee on WhatsApp, usually in 5 to 15 minutes.</dd>', f', one time. Live Coaching {PX}. Exam Booster: fee on WhatsApp, usually in 5 to 15 minutes.</dd>', 1),
     (r'(<th scope="row">Fee</th><td data-l="Self-Paced">[^\n]*?</td>)<td data-l="Live Coaching">On WhatsApp</td>', lambda m: f'{m.group(1)}<td data-l="Live Coaching">{PX}</td>', 1),
     (S + r', one time\. For Live Coaching \(one-to-one, with unlimited essays marked\) and Exam Booster \(10 hours of one-to-one revision before your exam\), we send the current fee on WhatsApp', lambda m: f'{m.group(1)}, one time. Live Coaching (one-to-one, with unlimited essays marked) is {live(m)}. For Exam Booster (10 hours of one-to-one revision before your exam), we send the current fee on WhatsApp', 2),
-    (re.escape(BOTH) + r' The recorded Self-Paced course is ' + S, lambda m: f'Live Coaching is {live(m)} for about 22 hours. We tell you the Exam Booster fee on WhatsApp, usually in 5 to 15 minutes. The recorded Self-Paced course is {m.group(1)}', 2),
+    (re.escape(BOTH) + r' The recorded Self-Paced course is ' + S, lambda m: f'Live Coaching is {live(m)} for about 22 hours, and up to 3 extra classes are free if your trainer says you need them. We tell you the Exam Booster fee on WhatsApp, usually in 5 to 15 minutes. The recorded Self-Paced course is {m.group(1)}', 2),
 ])
 # 2. coaching page
 edit('online-ielts-coaching-india', [
     (SHARE, share, 2),
-    (r'(?<=<b>Self-Paced course included</b></li></ul>)(?=<a class="btn c-wa")', f'<div class="cb-f"><b>Fee {PX}</b><span>for the full 30 days</span></div>', 1),
+    (r'(?<=<b>Self-Paced course included</b></li></ul>)(?=<a class="btn c-wa")', f'<div class="cb-f"><b>Fee {PX}</b><span>for all 22 hours</span></div>', 1),
     ('=Live%20Coaching%20for%20IELTS.%20Please%20share%20the%20fee%20and%20class%20times.', 'Live%20Coaching%20for%20IELTS.%20Please%20share%20the%20class%20times.', 1),
     ('= · Live Coaching and 1-on-1 Mentorship: fees on request', f' · Live Coaching {PX} · 1-on-1 Mentorship: fee on request', 1),
     (r'(<th scope="row">Fee</th><td>[^\n]*?</td>)<td>On request</td>', lambda m: f'{m.group(1)}<td>{PX}</td>', 1),
@@ -68,5 +69,49 @@ for f in sorted(glob.glob(os.path.join(R, 'ielts-coaching-*/index.html'))):
     open(f, 'w', encoding='utf-8').write(s); n += 1
 f = os.path.join(R, 'llms.txt'); s = open(f, encoding='utf-8').read()
 old = 'Live Coaching and 1-on-1 Mentorship fees are shared on request on WhatsApp.'; assert s.count(old) == 1
-open(f, 'w', encoding='utf-8').write(s.replace(old, f'Live Coaching {T} (about 22 hours, one-to-one). The 1-on-1 Mentorship fee is shared on request on WhatsApp.'))
+open(f, 'w', encoding='utf-8').write(s.replace(old, f'Live Coaching {T} (about 22 hours, one-to-one, over as many weeks or months as the student wants; up to 3 extra classes free if the trainer says they are needed). The 1-on-1 Mentorship fee is shared on request on WhatsApp.'))
+# 5. flexible length instead of "30 days", only where the line is about Live Coaching
+ANY = 'over as many weeks or months as you want'; PACE = 'at your own pace'
+BOX = [(r'(1-on-1|One-to-one) with a trainer, for 30 days', rf'\1 with a trainer, {PACE}'),
+       (r'<li>Pick any class time</li><li>Watch every class again</li>', '<li>Start any day, pick any class time</li><li>Take any number of weeks or months</li><li>Watch every class again</li>'),
+       (r'<li><b>Self-Paced course included</b></li>', '<li>Up to 3 extra classes free, if your trainer says you need them</li><li><b>Self-Paced course included</b></li>')]
+TEXT = [
+    (r'(Live Coaching(?:</strong>)?) \(30 days\)((?::| gives you)) alternate-day (live sessions of 1\.5 hours|1\.5-hour sessions)', rf'\1 (22 hours, {PACE})\2 \3 on the days you choose'),
+    (r'Live Coaching \(30 days\)', f'Live Coaching (22 hours, {PACE})'),
+    (r'Live Coaching and Self-Paced run for 30 days, and Exam Booster is 10 hours', f'Live Coaching is 22 hours {PACE}, Self-Paced runs for 30 days, and Exam Booster is 10 hours'),
+    (r'(about 22 hours of live teaching) in 30 days', rf'\1, {PACE}'),
+    (r'Live Coaching runs about every other day for 30 days\. That is about 15 classes', 'Live Coaching is about 15 classes'),
+    (r'<td data-l="Live Coaching">30 days</td>', '<td data-l="Live Coaching">Any number of weeks or months</td>'),
+    (r'<td data-l="Fee">On WhatsApp \(30 days\)</td>', f'<td data-l="Fee">{PX} (22 hours)</td>'),
+    (r'(?:Each plan runs for 30 days|Each is a 30-day program)\.', 'Self-Paced and 1-on-1 Mentorship run for 30 days; you can take Live Coaching ' + ANY + '.'),
+    (r'(<td>30-day access</td><td>)30 days(</td>)', r'\1Any number of weeks or months\2'),
+    (r'What does the 30-day (IELTS )?course cover\?', r'What does the \1course cover?'), (r'What the 30 days cover', 'What the course covers'),
+    (r'30-day intensive: alternate-day live one-to-one sessions of 1\.5 hours', f'22 hours {PACE}: live one-to-one sessions of 1.5 hours'),
+    (r'Alternate-day live one-to-one sessions \(1\.5 hrs\) at times you choose(.{0,120}?) · 30 days', r'Live one-to-one sessions (1.5 hrs) on days and times you choose\1 · any number of weeks or months'),
+    (r'All three plans are for Academic or General Training and run for 30 days\.', 'All three plans are for Academic or General Training. Self-Paced and 1-on-1 Mentorship run for 30 days; you can take Live Coaching ' + ANY + '.'),
+    (r'(<th scope="row">Length</th><td>)30 days(</td></tr>\s*<tr><th scope="row">Live teaching)', r'\1Any number of weeks or months\2'),
+    (r'("name": "IELTS Live Coaching",(?:(?!"name": "IELTS).)*?"courseWorkload": ")P30D', r'\1PT22H'),
+    (r'(15 (?:one-to-one )?(?:live )?classes[^.<"]{0,12}(?:\.5)? hours|22 hours of (?:live )?(?:classes|teaching)|live classes) (?:over|in) 30 days', rf'\1 {ANY}'),
+    (r'(1\.5 hours at a time) over 30 days', rf'\1 {ANY}'), (r'(5 full-length mock tests) over 30 days', r'\1'),
+    (r'every other day for 30 days(?!, with a study plan)', f'every other day or {PACE}'),
+    (r'30-day live online IELTS course', 'Live online IELTS course'), (r'The 30-day Live Coaching course', 'The Live Coaching course'), (r'30-day live (online )?course', r'live \1course'),
+    (r'runs for 30 days (on|in) ([A-Z][A-Za-z ]*?(?:time|Time)(?: \(GST\))?)', rf'runs {PACE} \1 \2'), (r'(<p>Live Coaching) runs for 30 days', rf'\1 runs {PACE}'),
+    (r'<dd>30 days, live online', '<dd>Any number of weeks or months, live online'), (r'<dd>30 days of one-to-one live classes', '<dd>22 hours of one-to-one live classes'),
+    (r'<p>Over 30 days you get around 15 one-to-one live classes', '<p>You get around 15 one-to-one live classes'), (r'PrepEve, 30 days online', 'PrepEve, online'),
+]
+KEEP = re.compile(r'<title>.*?</title>|<h1.*?</h1>|<meta[^>]*>|<script(?! type="application/ld\+json").*?</script>', re.S)
+boxes = lines = 0
+for f in sorted(glob.glob(os.path.join(R, '**/index.html'), recursive=True)) + [os.path.join(R, 'llms.txt')]:
+    p = os.path.relpath(f, R)
+    if p in ('index.html', 'refund/index.html') or p.startswith(('docs/', 'node_modules/')) or re.search(r'pte|celpip|french|tef|tcf', p): continue
+    s = o = open(f, encoding='utf-8').read(); held = []
+    if 'Live Coaching' not in s: continue
+    s = KEEP.sub(lambda m: held.append(m.group()) or f'\x00{len(held) - 1}\x00', s)
+    for a, b in BOX: s, k = re.subn(a, b, s); boxes += k
+    if '<li>Up to 3 extra classes free' in s: assert s.count('.cb li{white-space:nowrap}') == 1, p; s = s.replace('.cb li{white-space:nowrap}', '')   # longer lines may wrap on a computer
+    for a, b in TEXT:
+        s, k = re.subn(a, b, s, flags=re.S if 'courseWorkload' in a else 0); lines += k
+    s = re.sub(r'\x00(\d+)\x00', lambda m: held[int(m.group(1))], s)
+    if s != o: open(f, 'w', encoding='utf-8').write(s)
+print(f'{boxes} box lines and {lines} other lines now say the length is flexible')
 print(f'Live Coaching {T} set on 4 main pages, {n} Indian city pages and llms.txt; abroad: {", ".join(ABROAD)}')
