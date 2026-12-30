@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""IELTS practice mock tests and Exam Booster scope, as the owner described them on 30 Dec 2026 (HELD until the owner says publish): 5 to 7 practice mock tests in Live Coaching and in Exam Booster (was 5 and 2),
+"""IELTS practice mock tests and Exam Booster scope, as the owner described them on 30 Dec 2026 (HELD until the owner says publish): 15+ practice mock tests in Live Coaching and in Exam Booster (was 5 and 2),
 and Exam Booster covers only the student's 1 or 2 weakest modules, customized (was all 4 modules). Self-Paced keeps its 2 mock tests. Run live-coaching-box.py first; works before or after ielts-live-price.py.
 Titles, H1s and Google descriptions are not touched. Usage: python3 -I ielts-mocks-booster.py <site>"""
 import glob, os, re, sys
-R = sys.argv[1]; N = '5 to 7'; LIVE = '<li>Unlimited essays marked</li>'
+R = sys.argv[1]; N = '15+'; LIVE = '<li>Unlimited essays marked</li>'
 BOOST = ('<li>All 4 IELTS modules revised</li><li>Your weak areas first</li><li>Pick any class time</li><li>2 full mock tests, marked</li>',
          f'<li>Your 1 or 2 weakest modules</li><li>Classes customized for you</li><li>Pick any class time</li><li>{N} practice mocks, marked</li>')
 NUM = r'(?<!to )\b(?:5|[Ff]ive)'
