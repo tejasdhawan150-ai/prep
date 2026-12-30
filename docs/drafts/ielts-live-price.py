@@ -130,6 +130,7 @@ for f in sorted(glob.glob(os.path.join(R, '*ielts-coaching-*/index.html'))):
         x = re.search(r'<div class="cb-f"><b>Fee (<span class="px"[^>]*>₹4,999</span>)</b><span>[^<]*</span></div>', s); s = s.replace(x.group(), '')
         s, c = re.subn(r'<div class="cb-n"><b>30 lectures</b><span>recorded, for 30 days</span></div>', lambda m: f'<div class="cb-n"><b>{x.group(1)}</b><span><strong>30 lectures</strong>, recorded, for 30 days</span></div>', s)
     assert (a, b, c) == (1, 1, 1) and 'class="cb-f"' not in s, (f, a, b, c)
+    s = re.sub(r'<style id="cb-price">.*?</style>\n', '', s)   # self-paced-price.py may have run first
     open(f, 'w', encoding='utf-8').write(s.replace('</head>', CSS + '\n</head>', 1)); nb += 1
 print(f'price first, hours under it, in the boxes of {nb} pages')
 print(f'{boxes} box lines and {lines} other lines now say the length is flexible')
