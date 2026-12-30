@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
   if (!full && !open.take(req)) return open.deny(res, 429);
 
   try {
-    const msg = await client.beta.messages.create({
+    const out = await open.mark(client, {
       model: 'claude-opus-5-5',
       max_tokens: 8000,
       betas: ['server-side-fallback-2026-07-01'],
@@ -68,8 +68,7 @@ module.exports = async (req, res) => {
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
       system: SYSTEM,
       messages: [{ role: 'user', content }]
-    });
-    const out = open.reply(msg, crit.length);
+    }, crit.length);
     if (!out) return open.deny(res, 502);
     const scores = {};
     crit.forEach(([n, max], i) => {
