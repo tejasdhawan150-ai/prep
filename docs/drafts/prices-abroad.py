@@ -6,7 +6,7 @@ from urllib.parse import quote
 R = sys.argv[1]
 RATE = {'usd': 92.35, 'cad': 63.86, 'aed': 25.15, 'gbp': 118.61, 'aud': 60.21}
 NAME = {'usd': 'USD\u00a0', 'cad': 'CAD\u00a0', 'aed': 'AED\u00a0', 'gbp': '£', 'aud': 'AUD\u00a0'}   # the space never breaks across two lines
-BASE = [4999, 5999, 10500, 22000, 6899, 12000, 25500, 99000, 55000, 29000]                     # every price PrepEve publishes
+BASE = [4999, 5999, 10500, 22000, 6899, 12000, 25500, 99000, 55000, 29000, 14999]                     # every price PrepEve publishes
 # round figures chosen by hand, 10 to 15% above the Indian price wherever a round figure fits
 ROUND = {4999: (60, 90, 225, 50, 95), 5999: (75, 105, 270, 60, 110), 6899: (85, 120, 310, 65, 130),
          10500: (130, 185, 470, 100, 200),
@@ -15,7 +15,8 @@ ROUND = {4999: (60, 90, 225, 50, 95), 5999: (75, 105, 270, 60, 110), 6899: (85, 
          25500: (310, 450, 1150, 240, 480),
          99000: (1200, 1750, 4500, 950, 1850),
          55000: (675, 975, 2500, 525, 1050),
-         29000: (350, 500, 1300, 275, 550)}
+         29000: (350, 500, 1300, 275, 550),
+         14999: (185, 265, 675, 140, 280)}                                                   # IELTS Live Coaching (draft)
 P = {b: dict(zip(('usd', 'cad', 'aed', 'gbp', 'aud'), v)) for b, v in ROUND.items()}
 P[110000] = {c: 2 * P[55000][c] for c in RATE}; P[116000] = {c: 4 * P[29000][c] for c in RATE}     # two instalments, four levels
 P[17000] = {c: P[116000][c] - P[99000][c] for c in RATE}; P[6000] = {c: P[116000][c] - P[110000][c] for c in RATE}  # savings shown on the French boxes
