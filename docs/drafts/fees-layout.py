@@ -39,7 +39,7 @@ CSS = '''<style id="fee-lay">
 @media(max-width:759px){.ct,.ct thead,.ct tbody{display:block}.ct tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .ct th,.ct td{display:block;padding:0;border:0;font-size:.95rem}.ct thead td{display:none}.ct thead th{font-size:.95rem}.ct thead b,.ct thead b .px{font-size:1.16rem}
 .ct tbody th{grid-column:1/-1;margin:0 0 4px;font-size:.88rem;color:var(--muted)}}
-@media(min-width:760px){@supports(grid-template-rows:subgrid){.cb{grid-template-rows:auto auto auto 1fr auto;row-gap:0}.cb article{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}}}
+@media(min-width:760px){@supports(grid-template-rows:subgrid){.cb{grid-template-rows:auto auto auto 1fr auto;row-gap:0}.cb article{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.art-body .cb ul{align-content:start}}.ct thead td{width:21%}.ct th,.ct td{padding-right:20px}}
 </style>
 '''
 one('</head>', CSS + '</head>')
