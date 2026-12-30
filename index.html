@@ -153,7 +153,7 @@
    "name": "Will someone look at my individual mistakes?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. On Live Coaching and 1-on-1 Mentorship, a trainer marks every essay you submit (unlimited evaluations) and shows you the exact sentences costing you marks. Speaking is practised in 1-on-1 mock interviews with a trainer, not with an app."
+    "text": "Yes. On Live Coaching, a trainer marks every essay you submit (unlimited evaluations) and shows you the exact sentences costing you marks. Speaking is practised in 1-on-1 mock interviews with a trainer, not with an app."
    }
   },
   {
@@ -161,7 +161,7 @@
    "name": "Is this just another recorded course?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Live Coaching and Mentorship are taught live and one-to-one by a trainer, with 1-on-1 speaking mocks and trainer-marked writing. If you only want recorded lessons, the Self-Paced program is the lower-cost option, and we will tell you honestly if it fits."
+    "text": "No. Live Coaching and Exam Booster are taught live and one-to-one by a trainer, with 1-on-1 speaking mocks and trainer-marked writing. If you only want recorded lessons, the Self-Paced program is the lower-cost option, and we will tell you honestly if it fits."
    }
   },
   {
@@ -233,7 +233,7 @@
    "name": "Do you offer one-to-one IELTS coaching?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, for Academic or General Training and any target band. 1-on-1 Mentorship gives you a dedicated coach and a 1.5-hour one-to-one session every other day for 30 days, with a study plan built for you and priority feedback within 4 hours. It includes everything in Live Coaching."
+    "text": "Yes, for Academic or General Training and any target band. Every live class is one student and one trainer. Live Coaching gives you 22 hours of classes, with a study plan built for you. If your exam is close, Exam Booster gives you 10 hours on your 1 or 2 weakest modules."
    }
   },
   {
@@ -518,6 +518,25 @@ section.hero.hx #top-form{margin-top:26px;background:#fff!important;border:1px s
 </style>
 <script>(function(){var d=document.documentElement,u=navigator.userAgent||'';if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|gptbot|chatgpt|openai|claude|anthropic|perplexity|facebookexternalhit|lighthouse/i.test(u))return;var c=null;try{c=sessionStorage.getItem('pe-cc')}catch(e){}if(c==='IN'||c==='-')return;d.className+=' px-wait';setTimeout(function(){d.className=d.className.replace(' px-wait','')},1500)})();</script>
 <style>.px-wait .px,.px-wait [data-inr-only]{visibility:hidden}</style>
+<style>
+/* IELTS course boxes, same as the course pages */
+#courses .cb{display:grid;gap:16px}
+#courses .cb article{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:16px;padding:26px 24px;background:#fff}
+#courses .cb h3{margin:0;font:800 1.22rem/1.25 var(--f-head);color:var(--ink);letter-spacing:-.01em}
+#courses .cb p{margin:3px 0 14px;font-size:.96rem;color:var(--muted)}
+#courses .cb-n{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+#courses .cb-n b{display:block;font:800 1.75rem/1.1 var(--f-head);color:var(--blue);letter-spacing:-.02em}
+#courses .cb-n>span{display:block;margin-top:4px;font-size:.98rem;line-height:1.35;color:var(--ink-2)}
+#courses .cb-n strong{font-weight:700;color:var(--ink)}
+#courses .cb ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px;align-content:start}
+#courses .cb li{margin:0;padding:0 0 0 26px;position:relative;line-height:1.45;color:var(--ink-2)}
+#courses .cb li::before{content:"";position:absolute;left:3px;top:.36em;width:6px;height:11px;border:solid #128C4A;border-width:0 2.4px 2.4px 0;transform:rotate(43deg)}
+#courses .cb li b{font-weight:600;color:#0B5F31}
+#courses .cb .btn{display:flex;width:100%;min-width:0;min-height:50px;margin:auto 0 0;padding:0 14px;font-size:1rem;border-radius:12px;box-shadow:none}
+#courses .cb .c-wa{background:#128C4A;color:#fff}#courses .cb .c-wa:hover{background:#0E733C}#courses .cb .btn svg{flex:0 0 20px}
+#courses .cb .c-sp{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}#courses .cb .c-sp:hover{background:var(--blue-lt)}
+@media(min-width:900px){#courses .cb{grid-template-columns:repeat(3,1fr);gap:24px}#courses .cb article{padding:28px 26px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -700,56 +719,14 @@ section.hero.hx #top-form{margin-top:26px;background:#fff!important;border:1px s
     <div class="sec-head" id="pricing">
       <span class="eyebrow">Courses &amp; plans</span>
       <h2>Choose how much trainer feedback you need</h2>
-      <p>Every plan follows the PrepEve Method. Plans differ in how much a trainer works on your mistakes. Ask a counsellor for Live Coaching and Mentorship fees. Unsure? <a href="https://wa.me/919877714284?text=Hi!%20Help%20me%20choose%20the%20right%20IELTS%20plan" data-cta="pricing-help" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Tell us your goal on WhatsApp</a> and we'll recommend one.</p>
+      <p>Every plan follows the PrepEve Method. Plans differ in how much a trainer works on your mistakes. Unsure? <a href="https://wa.me/919877714284?text=Hi!%20Help%20me%20choose%20the%20right%20IELTS%20plan" data-cta="pricing-help" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Tell us your goal on WhatsApp</a> and we'll recommend one.</p>
     </div>
     <p class="pl-help">Not sure which plan? <b>Your trainer recommends one in your free class.</b> <a href="#top-form" data-cta="plans-help-book">Book my free class →</a></p>
-    <span class="m-hint m-only" aria-hidden="true">Swipe for more →</span>
-    <div class="grid g3 m-scroll" style="align-items:stretch" tabindex="0" role="region" aria-label="Pricing plans, scroll sideways">
-      <div class="card price rv">
-        <h3>Self-Paced</h3>
-        <p class="for"><b>For:</b> disciplined learners who mainly need structure and the exam pattern.</p>
-                <div class="amt"><span class="px" data-usd="USD 60" data-cad="CAD 90" data-aed="AED 225" data-gbp="£50" data-aud="AUD 95">₹4,999</span></div>
-        <span class="per">6-month access · One-time payment</span>
-        <p class="fb"><b>Trainer feedback:</b> answers to your questions on WhatsApp.</p>
-        <ul class="ticks">
-          <li>30 recorded video lectures</li>
-          <li>Covers all 4 IELTS modules</li>
-          <li>2 full-length mock tests</li>
-          <li>Study notes &amp; module guides</li>
-          <li>WhatsApp support for queries</li>
-        </ul>
-        <a href="https://wa.me/919877714284?text=Hi!%20I%20want%20to%20join%20Self-Paced%20program%20at%20Rs.4999" class="btn btn-ghost btn-block" data-cta="pricing-selfpaced" target="_blank" rel="noopener">Start Self-Paced on WhatsApp</a>
-      </div>
-      <div class="card price pop rv">
-        <span class="badge tag" style="background:var(--blue);color:#fff">Most popular</span>
-        <h3>Live Coaching</h3>
-        <p class="for"><b>For:</b> anyone whose Writing or Speaking is stuck and needs a trainer's eyes and ears.</p>
-        <span class="per">Up to 2 months · Trainer marks all your work</span>
-        <p class="fb"><b>Trainer feedback:</b> every essay marked, 1-on-1 speaking mocks, doubts on WhatsApp.</p>
-        <ul class="ticks">
-          <li>22 hours of live one-to-one coaching</li>
-          <li>1-on-1 speaking mock interviews</li>
-          <li>Unlimited writing evaluations</li>
-          <li>15+ practice mock tests</li>
-          <li>WhatsApp doubt support 24/7</li>
-        </ul>
-        <a href="https://wa.me/919877714284?text=Hi!%20I%20want%20to%20know%20the%20fees%20for%20Live%20Coaching" class="btn btn-wa btn-block" data-cta="pricing-live" target="_blank" rel="noopener">Join Live Coaching on WhatsApp</a>
-      </div>
-      <div class="card price rv">
-        <h3>1-on-1 Mentorship</h3>
-        <p class="for"><b>For:</b> tight deadlines, a specific gap, or anyone who wants every session to be about them.</p>
-        <span class="per">30-day program · A dedicated coach, just for you</span>
-        <p class="fb"><b>Trainer feedback:</b> every session built on your mistakes, priority feedback within 4 hours.</p>
-        <ul class="ticks">
-          <li>Everything in Live Coaching</li>
-          <li>Dedicated personal coach</li>
-          <li>Alternate-day 1-on-1 sessions (1.5 hrs each)</li>
-          <li>Custom study plan built for you</li>
-          <li>Priority feedback within 4 hours</li>
-        </ul>
-        <a href="https://wa.me/919877714284?text=Hi!%20I%20want%20to%20know%20about%201-on-1%20Mentorship" class="btn btn-ghost btn-block" data-cta="pricing-mentorship" target="_blank" rel="noopener">Book My Free Mentorship Call</a>
-      </div>
-    </div>
+    <div class="cb">
+<article><h3>Live Coaching</h3><p>1-on-1 with a trainer</p><div class="cb-n"><b><span class="px" data-usd="USD 240" data-cad="CAD 350" data-aed="AED 900" data-gbp="£190" data-aud="AUD 370">₹19,999</span></b><span><strong>22 hours</strong> of live 1-on-1 classes</span></div><ul><li>Start any day, any class time</li><li>Any number of weeks, up to 2 months</li><li>Custom study plan built for you</li><li>Customized classes: more on your weaknesses, less on your strengths</li><li>Unlimited essays marked</li><li>15+ practice mock tests</li><li>Up to 3 extra classes free if you need them, no need to ask</li><li><b>IELTS course recordings, for 6 months</b></li><li><b>Effective Communication and Grammar course, for 6 months</b></li></ul><a class="btn c-wa" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%20want%20to%20join%20Live%20Coaching%20for%20IELTS.%20Please%20share%20the%20class%20times." target="_blank" rel="noopener" data-cta="pricing-live"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Join on WhatsApp</a></article>
+<article><h3>Exam Booster</h3><p>Quick revision before your exam</p><div class="cb-n"><b><span class="px" data-usd="USD 120" data-cad="CAD 175" data-aed="AED 450" data-gbp="£95" data-aud="AUD 190">₹9,999</span></b><span><strong>10 hours</strong> of 1-on-1 revision classes</span></div><ul><li>Your 1 or 2 weakest modules</li><li>Classes customized for you</li><li>Pick any class time</li><li>15+ practice mocks, marked</li><li>Speaking mock with feedback</li></ul><a class="btn c-wa" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20My%20IELTS%20exam%20is%20soon%20and%20I%20want%20to%20join%20the%20Exam%20Booster%20course.%20Please%20share%20the%20details." target="_blank" rel="noopener" data-cta="pricing-booster"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Join on WhatsApp</a></article>
+<article><h3>Self-Paced</h3><p>Recorded, learn on your own</p><div class="cb-n"><b><span class="px" data-usd="USD 60" data-cad="CAD 90" data-aed="AED 225" data-gbp="£50" data-aud="AUD 95">₹4,999</span></b><span>one-time payment, for <strong>6 months</strong></span></div><ul><li>30 recorded video lectures</li><li>All 4 IELTS modules</li><li>2 full mock tests</li><li>Study notes</li><li>WhatsApp for questions</li></ul><a class="btn c-sp" href="https://wa.me/919877714284?text=Hi%20PrepEve%21%20I%20want%20to%20join%20the%20Self-Paced%20IELTS%20course%20at%20Rs.%204%2C999." target="_blank" rel="noopener" data-cta="pricing-selfpaced"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Start Self-Paced</a></article>
+</div>
   </div>
 </section>
 
@@ -816,8 +793,8 @@ section.hero.hx #top-form{margin-top:26px;background:#fff!important;border:1px s
       <details><summary>Which is the best online IELTS coaching in India?</summary><div>Compare five things before you choose: a named trainer who marks every essay, 1-on-1 Speaking practice with a person, enough live time, class times that fit your day, and public reviews. PrepEve offers 22 hours of live one-to-one coaching at times set around you, unlimited essay marking, 1-on-1 speaking mocks and 15+ practice mock tests. It is rated 4.7 on Google from 300+ reviews and has trained 15,000+ students. Your first assessment class is free.</div></details>
       <details><summary>Which are the top online IELTS coaching institutes in India?</summary><div>Well-known options include the British Council, IDP and several online institutes; the right one depends on how much personal feedback you need. PrepEve focuses on one-to-one coaching: a named trainer marks every essay, Speaking is practised 1-on-1 and you get 15+ practice mock tests. Its founder, Sanjita, is a licensed Canadian immigration consultant (RCIC licence R710792), so your band target is planned around what your visa or PR needs.</div></details>
       <details><summary>Will this actually help me improve?</summary><div>It helps when the problem is found and fixed, not just practised. Every PrepEve student goes through the same loop: we assess you, pinpoint the specific weaknesses behind your score, train those, a trainer corrects your work, and you repeat under exam conditions until the mistake is gone. How far you move depends on your starting level and the practice you put in, and in your free assessment class a trainer will tell you honestly what it will take.</div></details>
-      <details><summary>Will someone look at my individual mistakes?</summary><div>Yes. On Live Coaching and 1-on-1 Mentorship, a trainer marks every essay you submit (unlimited evaluations) and shows you the exact sentences costing you marks. Speaking is practised in 1-on-1 mock interviews with a trainer, not with an app.</div></details>
-      <details><summary>Is this just another recorded course?</summary><div>No. Live Coaching and Mentorship are taught live and one-to-one by a trainer, with 1-on-1 speaking mocks and trainer-marked writing. If you only want recorded lessons, the Self-Paced program is the lower-cost option, and we will tell you honestly if it fits.</div></details>
+      <details><summary>Will someone look at my individual mistakes?</summary><div>Yes. On Live Coaching, a trainer marks every essay you submit (unlimited evaluations) and shows you the exact sentences costing you marks. Speaking is practised in 1-on-1 mock interviews with a trainer, not with an app.</div></details>
+      <details><summary>Is this just another recorded course?</summary><div>No. Live Coaching and Exam Booster are taught live and one-to-one by a trainer, with 1-on-1 speaking mocks and trainer-marked writing. If you only want recorded lessons, the Self-Paced program is the lower-cost option, and we will tell you honestly if it fits.</div></details>
       <details><summary>Who gives the feedback?</summary><div>PrepEve's own trainers: Sanjita (founder and trainer, a Regulated Canadian Immigration Consultant), Jennifer (trainer, 14 years of experience) and Ashna (IELTS, PTE and CELPIP trainer, 10 years of experience). No anonymous graders, and you can message them on WhatsApp between sessions.</div></details>
       <details><summary>How do I know the trainers are good?</summary><div>Judge them on evidence. PrepEve is rated 4.7 on Google from 300+ reviews, students like Taranjeet (6.5 to 8.5) and Pratishtha (6.0 to 8.0) tell their stories on video, and the free assessment class lets you sit a live session with a trainer before you pay anything.</div></details>
       <details><summary>Do students actually get high scores?</summary><div>Yes, and they are named on this page: Taranjeet moved from 6.5 to 8.5 for Canada PR, Pratishtha from 6.0 to 8.0 for UCL, Deepanshu from 6.5 to 7.5, and Google reviewers Anooj (8.5), Yashaswini (8.0) and Shashikanth (7.5) link to their original reviews. Every student starts from a different place, so we never promise a band. We show you the method and the results instead.</div></details>
@@ -825,7 +802,7 @@ section.hero.hx #top-form{margin-top:26px;background:#fff!important;border:1px s
       <details><summary>Do you coach IELTS Academic and General Training?</summary><div>Yes, both, for any target band and in every format: live classes, one-to-one or recorded. The same method (assess, diagnose, train, correct, repeat) runs for IELTS Academic, for study abroad, and IELTS General Training, for Canada PR, UK and Australia visas. Tell us your visa or study goal on WhatsApp and we will help you pick the right module.</div></details><details><summary>Does PrepEve also coach PTE, TOEFL and French?</summary><div>Yes. IELTS is the core (about 80% of PrepEve students), and PrepEve also coaches <a href="/pte-coaching">PTE</a>, <a href="/toefl">TOEFL</a>, GRE and <a href="/french-online-coaching">French for Canada PR</a> (TEF Canada and TCF Canada), all live online.</div></details>
       <details><summary>Why PrepEve instead of another provider?</summary><div>Because of the method, not a claim. Most preparation gives you more material. PrepEve finds the specific mistakes behind your score, has a trainer correct your work, and makes you repeat under real exam conditions until those mistakes are gone. Sit the free assessment class and judge it yourself.</div></details>
       <details><summary>I work full-time. Will the timings fit?</summary><div>Yes. Live coaching is one-to-one, so class times are agreed with you around your work, early morning, evening or weekend.</div></details>
-      <details><summary>Do you offer one-to-one IELTS coaching?</summary><div>Yes, for Academic or General Training and any target band. 1-on-1 Mentorship gives you a dedicated coach and a 1.5-hour one-to-one session every other day for 30 days, with a study plan built for you and priority feedback within 4 hours. It includes everything in Live Coaching.</div></details>
+      <details><summary>Do you offer one-to-one IELTS coaching?</summary><div>Yes, for Academic or General Training and any target band. Every live class is one student and one trainer. Live Coaching gives you 22 hours of classes, with a study plan built for you. If your exam is close, Exam Booster gives you 10 hours on your 1 or 2 weakest modules.</div></details>
       <details><summary>Do you have recorded IELTS classes?</summary><div>Yes. Self-Paced is the recorded option, for Academic or General Training: 30 recorded video lectures covering all 4 modules, 2 full-length mock tests, study notes and WhatsApp support for queries, with 6-month access. Trainer-marked writing and 1-on-1 speaking mocks come only with the live plans.</div></details>
       <details><summary>Which target bands do you coach for?</summary><div>Every target: Band 6, 6.5, 7, 7.5, and 8 or above, for Academic and General Training, in live classes, one-to-one or recorded. Your plan starts from where you lose marks today. Students aiming for 7 or more usually choose live or one-to-one coaching, because Writing and Speaking need a trainer's corrections. For Canada PR, CLB 9 means 8 in Listening and 7 in Reading, Writing and Speaking (8777).</div></details>
     </div>
