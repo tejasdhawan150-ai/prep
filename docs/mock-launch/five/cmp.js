@@ -1,2 +1,0 @@
-// node cmp.js fr|celpip N "answers in order"
-const {execSync}=require('child_process');const [,,X,N,A]=process.argv;const k=execSync(`node ${__dirname}/blind.js ${X} ${N} key`).toString().trim().split(' ').map(x=>x.split(':')[1]).join('');const a=A.replace(/[^A-E]/g,'');console.log(X,N,'key',k.length,'mine',a.length);let d=[];for(let i=0;i<k.length;i++)if(k[i]!==a[i])d.push((i+1)+': key '+k[i]+' mine '+a[i]);console.log(d.length?d.join(', '):'ALL MATCH');
