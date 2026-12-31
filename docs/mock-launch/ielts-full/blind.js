@@ -1,0 +1,6 @@
+// node blind.js N L|A|G  -> prints the section without answers; node blind.js N L|A|G key -> prints the key with explanations
+global.window={};const [,,N,S,K]=process.argv;require(__dirname+'/test'+N+'.js');const T=window.PE_TEST,t=h=>String(h||'').replace(/<\/(p|li|tr|h4)>/g,'\n').replace(/<[^>]+>/g,' ').replace(/[ \t]+/g,' ');
+if(K){const src=S==='L'?T.listening.parts:[S==='A'?T.readingA:T.readingG];src.forEach(p=>{for(const n in p.answers)console.log(n,JSON.stringify(p.answers[n]),'-',p.explain[n]);});process.exit();}
+const q=g=>{console.log('\n[Q'+g.from+'-'+g.to+'] '+t(g.instructions));if(g.svg)console.log('SVG:',g.svg);if(g.html)console.log(t(g.html));(g.list||g.box||[]).forEach(x=>console.log('  '+t(x)));if(g.q)console.log(t(g.q));(g.type==='multi'?g.o:[]).forEach((x,i)=>console.log('  '+'ABCDE'[i]+' '+t(x)));(g.items||[]).forEach(i=>{console.log(i.n+'. '+t(i.q));(i.o||[]).forEach((x,j)=>console.log('    '+'ABCD'[j]+' '+t(x)));});};
+if(S==='L')T.listening.parts.forEach(p=>{console.log('\n===== '+p.title+'\n'+p.intro);p.script.forEach((x,i)=>{if(i===p.split)console.log('--- second half: '+p.intro2);console.log(x[0]+': '+x[1]);});p.groups.forEach(q);});
+else (S==='A'?T.readingA:T.readingG).passages.forEach(p=>{console.log('\n===== '+p.title+': '+t(p.heading)+'\n'+t(p.text));p.groups.forEach(q);});
