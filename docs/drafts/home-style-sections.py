@@ -9,20 +9,20 @@ CSS=r'''<style id="hs-css">
 @P,@T{--hw:min(1140px,calc(100vw - 40px));width:var(--hw);max-width:none;margin:64px 0 64px calc(50% - var(--hw)/2);scroll-margin-top:90px}
 @P{background:#F6F8FC;box-shadow:0 0 0 100vmax #F6F8FC;clip-path:inset(0 -100vmax);padding:64px 0}
 @P .hs-h,@T .hs-h{max-width:760px;margin:0 auto 30px;text-align:center}
-@P .hs-e,@T .hs-e{display:block;margin:0 0 10px;font:800 .8125rem/1.3 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-@P h2,@T h2{margin:0;padding:0;border:0;font:800 clamp(1.6rem,4.2vw,2.35rem)/1.18 var(--f-head);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+@P .hs-e,@T .hs-e{display:block;margin:0 0 10px;font:800 .875rem/1.3 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+@P h2,@T h2{margin:0;padding:0;border:0;font:800 clamp(1.6rem,4.2vw,2.35rem)/1.18 var(--f-head);letter-spacing:-.025em;color:var(--ink);text-wrap:balance;scroll-margin-top:118px}
 @P .hs-h p,@T .hs-h p{max-width:none;margin:14px auto 0;font-size:1.05rem;line-height:1.6;color:var(--muted);text-wrap:pretty}
 @P .hs-n{max-width:min(820px,100%);text-wrap:balance;margin:0 auto 20px;padding:12px 18px;border:1px solid #DBEAFE;border-radius:12px;background:#EFF6FF;text-align:center;font-size:1rem;line-height:1.5;color:#0F172A}
 @P .hs-n a{font-weight:700;color:var(--blue);white-space:nowrap;text-decoration:none;border:0}
 @P .px{font:inherit;color:inherit;margin:0;white-space:nowrap}
 @P .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;min-height:50px;margin:0;padding:0 12px;border-radius:12px;box-shadow:none;font-size:1rem;text-decoration:none}
-@P .g{background:#128C4A;color:#fff}@P .g:hover{background:#0E733C}
+@P .g{background:#108545;color:#fff}@P .g:hover{background:#0E733C}
 @P .b{background:var(--blue);color:#fff}@P .b:hover{background:var(--blue-dk)}
 @P .o{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}@P .o:hover{background:var(--blue-lt)}
 @P .btn svg{flex:0 0 20px}
-@P .pill,@T .pill{display:inline-block;border-radius:999px;background:var(--blue);color:#fff;font:800 .74rem/1.2 var(--f-head);letter-spacing:.04em;padding:6px 11px}
+@P .pill,@T .pill{display:inline-block;border-radius:999px;background:var(--blue);color:#fff;font:800 .8rem/1.2 var(--f-head);letter-spacing:.04em;padding:6px 11px}
 @P .save{color:#0B5F31;font-weight:600}
-@P small{font:500 .86rem/1.3 var(--f-body);color:var(--muted);letter-spacing:0}
+@P small{font:500 .9rem/1.3 var(--f-body);color:var(--muted);letter-spacing:0}
 /* phone: three boxes */
 @P .bx{display:grid;gap:16px}
 @P .bx article{position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:18px;background:#fff;padding:24px 22px}
@@ -86,6 +86,14 @@ CSS=r'''<style id="hs-css">
 @T article{padding:28px 26px}
 @T .hd picture{flex-basis:104px;width:104px;height:104px}
 }
+@media(min-width:900px) and (max-width:1139px){
+@P th,@P td{padding-left:14px;padding-right:14px}
+@P thead td,@P tbody th{width:17%;padding-left:18px}
+@P .sb,@P .pu{min-height:2.8em}
+@P .pt small{display:block;margin-top:3px}
+}
+@media(min-width:640px) and (max-width:899px){@T .hs-tg>article{flex-basis:44%}@T .hs-tg.two>article{flex-basis:calc(50% - 7px)}}
+@media(max-width:899px){@T .hs-tg{padding-bottom:40px;margin-bottom:-26px}@P .btn,@T .btn{scroll-margin-bottom:110px;scroll-margin-left:44px;scroll-margin-right:44px}}
 </style>
 '''.replace('@P','.hsp.hsp.hsp').replace('@T','.hst.hst.hst')
 
@@ -94,39 +102,39 @@ def pic(n,alt): return f'<picture><source srcset="/assets/img/{n}-240.webp 1x, /
 def card(n,role,stats,teaches,bio,does,best,cta,top=0):
     N=n.capitalize()
     return (f'<article{" class=top" if top else ""}><div class="hd">{pic(n,N+", trainer at PrepEve")}<div><h3>{N}</h3><p class="ro">{role}</p></div></div>'
-      f'<div class="st">{"".join(f"<span><b>{a}</b>{b}</span>" for a,b in stats)}</div><p class="te"><b>Teaches:</b> {teaches}</p><p class="bi">{bio}</p>'
+      f'<div class="st">{"".join(f"<span><b>{a}</b>{b}</span>" for a,b in stats)}</div><p class="te"><b>Teaches:</b> {teaches}</p><p class="bi">{nb(bio)}</p>'
       f'<h4>You work on</h4><ul>{"".join(f"<li>{x}</li>" for x in does)}</ul><p class="be"><b>Best for you if</b> {best}</p><a class="btn" href="#enquiry" data-cta="{cta}-trainer-{n}">Book a free class</a></article>').replace('class=top','class="top"')
 ALL5='IELTS, PTE, CELPIP, TOEFL and Duolingo'; E3='IELTS, PTE and CELPIP'
 FND=[('15,000+','students trained')]; J=[('14 years','of experience')]; A=[('10 years','of experience')]
-def eng(kind,cta,rcic,two,top=''):
+def eng(kind,cta,rcic,two):
     both=cta in('pte','pte-coaching','pte-coaching-uae')  # pages that teach PTE Academic and PTE Core
     c='Regulated Canadian Immigration Consultant'
     if kind=='celpip':
-        S=('Founder, '+c,'Sanjita founded PrepEve and still teaches. Your plan starts with the CLB level your PR or visa route needs in each skill, so you know what to work on first and why.',
+        S=('Founder and CELPIP trainer','Sanjita founded PrepEve, still teaches, and is a '+c+'. Your plan starts with the CLB level your PR or visa route needs in each skill.',
            ('Your CLB target for each of the four skills','Which CELPIP part to fix first','A plan that fits your PR goal'),'you need a set CLB level and do not know where to start.')
         Je=('CELPIP trainer, Writing and speaking practice','Jennifer marks your email and survey response and shows you exactly what to change. You practise speaking 1-on-1, and every doubt gets a clear explanation, also on WhatsApp.',
            ('Email: the right tone for the reader','Survey response: a clear opinion with reasons','1-on-1 speaking practice with feedback'),'your Writing level is stuck and you do not know why.')
         As=('CELPIP trainer, Reading and Speaking specialist','Ashna brings extensive teaching and academic leadership experience. You learn a clear strategy for each task, get personalised feedback on your own answers, and build fluency and confidence.',
            ('Reading: find the answer faster','Speaking: fill the time without long pauses','Confidence at the microphone'),'you run out of time in Reading or go blank when you speak.')
     elif kind=='core':
-        S=('Founder, '+c,'Sanjita founded PrepEve and still teaches. Your PTE Core plan starts with the CLB level your Canada PR route needs, and your weakest skill comes first.',
+        S=('Founder and PTE trainer','Sanjita founded PrepEve, is a '+c+', and is one of the highest-rated trainers in our student reviews. Your plan starts with the CLB level your PR route needs.',
            ('The PTE Core score you need for your CLB level','Which skill to fix first','A plan that fits your PR goal'),'you need a CLB level for Canada PR and want a clear plan.')
         Je=('PTE Core trainer, Writing and speaking practice','Jennifer marks your emails and summaries, runs your 1-on-1 speaking practice, and explains each mistake until it is clear. Stuck between classes? Send your doubt on WhatsApp.',
            ('Write Email: every point covered, right tone','Summarize Written Text: clear and complete','1-on-1 speaking practice with feedback'),'your emails or summaries lose marks and you do not know why.')
         As=('PTE Core trainer, Reading and Speaking specialist','Ashna brings extensive teaching and academic leadership experience. You learn exam strategies for Reading and Speaking, get personalised feedback, and build fluency and confidence.',
            ('Read Aloud: steady pace, no long pauses','Describe Image: main point first','Reading: finish the questions in time'),'you know the answer but pause or freeze when you speak.')
     else:
-        S=('Founder, '+c if rcic else 'Founder and PTE trainer','Sanjita founded PrepEve and still teaches. Your plan starts with the score you need in each skill, and works on the tasks that cost you marks.',
+        S=('Founder and PTE trainer',('Sanjita founded PrepEve, is a '+c+', and is one of the highest-rated trainers in our student reviews.' if rcic else 'Sanjita founded PrepEve and still teaches.')+' Your plan starts with the score you need in each skill.'+('' if rcic else ' It then works on the tasks that cost you marks.'),
            ('Your target score in all four PTE skills','The tasks that cost you the most marks','A plan that puts weak skills first'),'you need a set score and do not know what to practise first.')
         Je=('PTE trainer, Writing and speaking practice',f'Jennifer marks your {"essays, emails" if both else "essays"} and summaries, runs your 1-on-1 speaking practice, and explains each mistake until it is clear. Stuck between classes? Send your doubt on WhatsApp.',
            ('Essays and emails: clear structure, right tone' if both else 'Write Essay: clear structure, on topic','Summarize Written Text: short, clear and complete','1-on-1 speaking practice with feedback'),'your Writing score is stuck and nobody has told you why.')
         As=('PTE trainer, Reading and Speaking specialist','Ashna brings extensive teaching and academic leadership experience. You learn exam strategies for Reading and Speaking, get personalised feedback, and build fluency and confidence.',
            ('Read Aloud: steady pace, no long pauses','Describe Image: main point first','Reading: finish the questions in time'),'you pause, restart or run out of time.')
-    out=[] if two else [card('sanjita',S[0],FND+([('RCIC','licence R710792')] if rcic else []),ALL5,S[1].replace('and still teaches.',top) if top else S[1],*S[2:],cta,1)]
+    out=[] if two else [card('sanjita',S[0],FND+([('RCIC','licence R710792')] if rcic else []),ALL5,*S[1:],cta,1)]
     return out+[card('jennifer',Je[0],J,ALL5,*Je[1:],cta),card('ashna',As[0],A,E3,*As[1:],cta)]
 def tsec(hid,h2,sub,cards,eye):
     k={1:' one',2:' two'}.get(len(cards),'')
-    return f'<section class="hst" aria-labelledby="{hid}">\n<div class="hs-h"><span class="hs-e">{eye}</span><h2 id="{hid}">{h2}</h2><p>{sub}</p></div>\n<div class="hs-tg{k}" tabindex="0" role="group" aria-label="Trainers">\n'+'\n'.join(cards)+'\n</div>\n</section>'
+    return f'<section class="hst" aria-labelledby="{hid}">\n<div class="hs-h"><span class="hs-e">{eye}</span><h2 id="{hid}">{h2}</h2><p>{sub}</p></div>\n<div class="hs-tg{k}" role="group" aria-label="Trainers">\n'+'\n'.join(cards)+'\n</div>\n<script>document.querySelector(".hs-tg").addEventListener("focusin",function(e){var a=e.target.closest("article");if(a&&this.scrollWidth>this.clientWidth)this.scrollTo({left:a.offsetLeft-this.offsetLeft-20})})</script>\n</section>'
 FR={'samuel':('Native French speaker, fluent in English',[('6 years','of teaching French'),('A1 to C1','levels taught')],'DELF, TEF Canada and TCF Canada'),
     'ritika':('TEF and TCF Canada specialist',[('7 years','of teaching French'),('C1','level of French')],'TEF Canada and TCF Canada, in all four skills')}
 
@@ -160,7 +168,7 @@ P3=('1-on-1 Complete','1-on-1 Starter','Self-Paced')
 def plans(p,t,sec,kind,P,pill,meta):
     L=links(sec); inr='data-inr-only' in sec and '<small' in sec; g=lambda v:v+(' <small data-inr-only>incl. GST</small>' if inr else '')
     s='sessions'; live='live and one-to-one'
-    cols=[(P3[0],'Full course with your own trainer',g(P[0]),f'<strong>22 {s}</strong>, {live}',pill,wa(L['22'],'Join on WhatsApp','g')),
+    cols=[(P3[0],'Live classes with your own trainer',g(P[0]),f'<strong>22 {s}</strong>, {live}',pill,wa(L['22'],'Join on WhatsApp','g')),
           (P3[1],'Shorter, for your weakest '+('parts' if kind=='celpip' else 'tasks'),g(P[1]),f'<strong>10 {s}</strong>, {live}','',wa(L['10'],'Join on WhatsApp','g')),
           (P3[2],'Recorded, learn on your own',g(P[2]),'<strong>One-time payment</strong>','',wa(L['sp'],'Start Self-Paced','o'))]
     if kind=='celpip':
@@ -210,7 +218,7 @@ def done(p,t):
     ids=re.findall(r'\sid="([^"]+)"',re.sub(r'<(script|svg).*?</\1>','',t,flags=re.S)); dup={i for i in ids if ids.count(i)>1}; assert not dup,(p,dup)
     open(f'{R}/{p}/index.html','w',encoding='utf8').write(t)
 TR=r'(<section class="trs".*?</section>)'
-ENG={'celpip':('celpip',0,1),'celpip-preparation-course':('celpip',1,0),'pte':('pte',1,0),'pte-coaching':('pte',1,0),'pte-core-coaching':('core',1,0),'pte-coaching-australia':('pte',0,0),'pte-coaching-new-zealand':('pte',0,0),'pte-coaching-uae':('pte',0,0),'pte-coaching-uk':('pte',0,0)}
+ENG={'celpip':('celpip',1,0),'celpip-preparation-course':('celpip',1,0),'pte':('pte',1,0),'pte-coaching':('pte',1,0),'pte-core-coaching':('core',1,0),'pte-coaching-australia':('pte',0,0),'pte-coaching-new-zealand':('pte',0,0),'pte-coaching-uae':('pte',0,0),'pte-coaching-uk':('pte',0,0)}
 LOC={'pte-coaching-australia':('AUD 420','AUD 200','AUD 110'),'pte-coaching-uk':('£210','£100','£60'),'pte-coaching-uae':('AED 999','AED 469','AED 269'),'pte-coaching-new-zealand':('NZD 499','NZD 239','NZD 135')}
 if 'id="hs-css"' in rd('celpip'): print('no change'); sys.exit()
 n=0
@@ -218,7 +226,10 @@ for p,(kind,rcic,two) in ENG.items():
     t=rd(p); s=one(TR,t); sub=re.findall(r'<p class="trs-sub">(.*?)</p>',s)
     test={'celpip':'CELPIP','core':'PTE Core','pte':'PTE'}[kind]
     sub=sub[0] if sub else f'Every {test} class is one trainer and one student, at a time you choose. Your trainer checks your speaking and your writing, and your first class is free.'
-    t=sub1(t,s,tsec('trs-h',one(r'<h2 id="trs-h">(.*?)</h2>',s),sub,eng(kind,p,rcic,two,'and is one of the highest-rated trainers in our student reviews.' if 'One of the highest-rated trainers in student reviews' in s else ''),'Your trainers'))
+    if kind=='core' or p in('pte','pte-coaching'): assert 'One of the highest-rated trainers in student reviews' in s
+    if p=='celpip':  # all three trainers; the founder's photo moves up from the lower block, so no photo repeats
+        x=one(r'<aside class="rcic-profile"[^>]*>\s*(<picture>.*?</picture>)',t); t=sub1(t,x,''); t=sub1(t,'<aside class="rcic-profile"','<aside class="rcic-profile" style="grid-template-columns:1fr"')
+    t=sub1(t,s,tsec('trs-h',one(r'<h2 id="trs-h">(.*?)</h2>',s),sub,eng(kind,p,rcic,two),'Your trainers'))
     m=dict(id='',foot='')
     if p in('celpip','pte-coaching','pte-core-coaching'):
         s=one(r'(<section (?:class="fees" )?aria-labelledby="fees">.*?</section>)',t); d=spans(s); P=sorted(d.items(),key=lambda x:-int(re.sub(r'\D','',x[0])))
